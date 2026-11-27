@@ -248,7 +248,8 @@ export default defineConfig({
           { text: '并发基础与线程任务', link: '/zh-CN/guide/07-java-advanced/01-concurrency-basics' },
           { text: '线程池队列与拒绝策略', link: '/zh-CN/guide/07-java-advanced/02-thread-pool-queues' },
           { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' },
-          { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' }
+          { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' },
+          { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' }
         ]
       },
       {
@@ -281,6 +282,7 @@ export default defineConfig({
           { text: 'RPC 基础练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/rpc-basics' },
           { text: '中间件综合实践练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware-basics-review' },
           { text: '并发基础练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics' },
+          { text: 'JVM 基础练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
       },
@@ -508,7 +510,8 @@ export default defineConfig({
             { text: '并发基础与线程任务', link: '/zh-CN/guide/07-java-advanced/01-concurrency-basics' },
             { text: '线程池队列与拒绝策略', link: '/zh-CN/guide/07-java-advanced/02-thread-pool-queues' },
             { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' },
-            { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' }
+            { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' },
+            { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' }
           ]
         },
         {
