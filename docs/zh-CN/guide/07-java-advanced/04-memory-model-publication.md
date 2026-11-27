@@ -24,7 +24,7 @@ mvn -B -pl exercises/concurrency-basics/starter -am test
 mvn -B -pl exercises/concurrency-basics/solution -am verify
 ```
 
-模块共 41 项测试，starter 四个测试类各自禁用，完成后移除对应 `@Disabled`。
+加入虚拟线程资源限流后模块共 49 项测试，starter 五个测试类各自禁用，完成后移除对应 `@Disabled`。
 
 ## 可见不等于整个操作原子
 

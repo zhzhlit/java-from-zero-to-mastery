@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.7.4。已经提供从第一个程序到 JVM 内存与运行时诊断的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件组合实践，以及线程任务、锁、安全发布和 JVM 指标采集练习，并提供主项目命令行课程管理入口。
+> 当前学习版本：v0.7.5。已经提供从第一个程序到虚拟线程与资源限流的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件组合实践，以及并发、安全发布、JVM 指标采集和虚拟线程练习，并提供主项目命令行课程管理入口。
 
 ## 三条学习主线
 
@@ -321,6 +321,7 @@ npm run docs:build --prefix website
 - [锁与复合状态](docs/zh-CN/guide/07-java-advanced/03-locks-composite-state.md)
 - [内存模型与安全发布](docs/zh-CN/guide/07-java-advanced/04-memory-model-publication.md)
 - [JVM 内存与运行时诊断](docs/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics.md)
+- [虚拟线程与资源限流](docs/zh-CN/guide/07-java-advanced/06-virtual-thread-limits.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)

@@ -25,7 +25,7 @@ mvn -B -pl exercises/concurrency-basics/starter -am test
 mvn -B -pl exercises/concurrency-basics/solution -am verify
 ```
 
-本章新增 10 项默认测试，加入锁和安全发布后模块共 41 项；starter 的四个测试类分别禁用。
+本章新增 10 项默认测试，加入锁、安全发布和虚拟线程资源限流后模块共 49 项；starter 的五个测试类分别禁用。
 
 ## 固定线程数不限制所有排队
 

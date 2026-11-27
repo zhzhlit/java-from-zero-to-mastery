@@ -249,7 +249,8 @@ export default defineConfig({
           { text: '线程池队列与拒绝策略', link: '/zh-CN/guide/07-java-advanced/02-thread-pool-queues' },
           { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' },
           { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' },
-          { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' }
+          { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' },
+          { text: '虚拟线程与资源限流', link: '/zh-CN/guide/07-java-advanced/06-virtual-thread-limits' }
         ]
       },
       {
@@ -511,7 +512,8 @@ export default defineConfig({
             { text: '线程池队列与拒绝策略', link: '/zh-CN/guide/07-java-advanced/02-thread-pool-queues' },
             { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' },
             { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' },
-            { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' }
+            { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' },
+            { text: '虚拟线程与资源限流', link: '/zh-CN/guide/07-java-advanced/06-virtual-thread-limits' }
           ]
         },
         {

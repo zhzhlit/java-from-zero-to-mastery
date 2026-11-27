@@ -25,7 +25,7 @@ mvn -B -pl exercises/concurrency-basics/starter -am test
 mvn -B -pl exercises/concurrency-basics/solution -am verify
 ```
 
-本章新增 10 项测试，加入安全发布后模块共 41 项。starter 对应四个测试类各自使用 `@Disabled`，完成后移除相应标记。
+本章新增 10 项测试，加入安全发布和虚拟线程资源限流后模块共 49 项。starter 对应五个测试类各自使用 `@Disabled`，完成后移除相应标记。
 
 ## 先写出不变量
 

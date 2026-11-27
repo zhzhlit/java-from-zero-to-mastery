@@ -9,8 +9,9 @@
 - BoundedTaskPools.newFixedPool：配置有界队列，选择显式拒绝或带关闭检查的 CallerRuns。
 - CourseSeatLedger：用同一把锁保护名额、成员集合、转让与容量调整，返回一致快照。
 - PublishedCourseCatalog：完整构造不可变目录后发布 volatile 引用，并串行化写入版本。
+- ResourceLimitedTasks.wrap：为同一资源共享 Semaphore，延迟执行并在真正退出后归还许可。
 
-starter 提供可编译骨架，41 项测试在四个测试类上使用 `@Disabled`；完成后移除对应标记。solution 完整实现并启用全部测试，其中基础任务 13 项、有界队列 10 项、锁与复合状态 10 项、安全发布 8 项。
+starter 提供可编译骨架，49 项测试在五个测试类上使用 `@Disabled`；完成后移除对应标记。solution 完整实现并启用全部测试，其中基础任务 13 项、有界队列 10 项、锁与复合状态 10 项、安全发布 8 项、虚拟线程与资源限流 8 项。
 
 ```bash
 mvn -B -pl exercises/concurrency-basics/starter -am test
@@ -126,6 +127,32 @@ Current title: Java 安全发布
 读者可能跳过中间版本，也可以合法保留旧快照；这不是实时订阅或“永远最新”的承诺。保留快照会保留相应内存；没有通知、持久化、跨进程同步或业务事务。
 
 - [JLS 17.4.5 happens-before](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
+
+## 虚拟线程与资源限流
+
+VirtualThreadDemo 使用 Java 21 正式 API newVirtualThreadPerTaskExecutor，为每个任务创建虚拟线程，再交给已有 BatchTaskRunner 等待结果。不启用 preview，不新建线程池引擎。虚拟线程执行器本身不限制线程数量，也不会替你限制下游连接数。
+
+```bash
+java -cp exercises/concurrency-basics/solution/target/classes io.github.javamastery.exercises.concurrency.VirtualThreadDemo
+```
+
+```text
+Completed tasks: 8
+All tasks virtual: true
+Configured resource limit: 2
+Executor terminated: true
+```
+
+ResourceLimitedTasks 的教学上限为 1 到 32，不是生产调优建议。构造时创建公平 Semaphore；wrap 先拒绝 null，返回 Callable，不立即执行任务。每次调用包装后的 Callable 都获取一个许可，执行原任务，finally 归还；原返回值（包括 null）、异常和 Error 不被改写。
+
+acquire 在 try/finally 之前：被中断而未取得许可时，不会多释放一个。中断遵循 Semaphore.acquire 的语义并向调用方传播。Future.cancel(true) 仅请求中断；任务未真正退出时仍持有许可，不能因 Future 已取消就提前归还。8 项测试以 latch 协调资源持有和退出，覆盖实际虚拟线程、并发上限、失败、等待取消、运行取消、共享/独立实例与输入校验；有限时 get 验证被持有资源时后续任务不能完成，不以 sleep 制造工作负载或宣称性能提升。
+
+同一 ResourceLimitedTasks 实例可跨执行器共享上限，不同实例互不限制。许可只覆盖同步 task.call 的生命周期；任务启动后台异步工作后返回，或绕过包装器访问资源，都不在此上限内。这不是跨进程限流、请求速率限制或入站背压，也不限制等待线程和请求载荷的总内存。不要为每个任务创建独立限流器，也不要在持有许可时递归等待同一个限流器。
+
+本章继续沿用批次最多 1000 项、预算不超过 1 分钟的约定。Semaphore 等待处在任务执行内部，因此计入批次等待预算；超时请求取消不能回滚副作用。ExecutorService.close 仍等待任务结束，忽略中断的任务会拖延关闭，不保证整个 try-with-resources 在预算内返回。任务需要自己的 I/O 超时，虚拟线程不能代替它。
+
+- [Java 21 虚拟线程指南](https://docs.oracle.com/en/java/javase/21/core/virtual-threads.html)
+- [Semaphore](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html)
 
 - [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 - [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html)
