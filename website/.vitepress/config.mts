@@ -251,7 +251,8 @@ export default defineConfig({
           { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' },
           { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' },
           { text: '虚拟线程与资源限流', link: '/zh-CN/guide/07-java-advanced/06-virtual-thread-limits' },
-          { text: 'Java 模块化与依赖边界', link: '/zh-CN/guide/07-java-advanced/07-java-module-boundaries' }
+          { text: 'Java 模块化与依赖边界', link: '/zh-CN/guide/07-java-advanced/07-java-module-boundaries' },
+          { text: 'JFR 事件与性能观察', link: '/zh-CN/guide/07-java-advanced/08-jfr-task-observation' }
         ]
       },
       {
@@ -516,7 +517,8 @@ export default defineConfig({
             { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' },
             { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' },
             { text: '虚拟线程与资源限流', link: '/zh-CN/guide/07-java-advanced/06-virtual-thread-limits' },
-            { text: 'Java 模块化与依赖边界', link: '/zh-CN/guide/07-java-advanced/07-java-module-boundaries' }
+            { text: 'Java 模块化与依赖边界', link: '/zh-CN/guide/07-java-advanced/07-java-module-boundaries' },
+            { text: 'JFR 事件与性能观察', link: '/zh-CN/guide/07-java-advanced/08-jfr-task-observation' }
           ]
         },
         {

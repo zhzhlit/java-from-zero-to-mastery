@@ -87,4 +87,4 @@ starter 的三个目录方法先提供可编译异常骨架；描述符暂时只
 4. exports 与 opens 有什么不同？
 5. 为什么 classpath 行为测试不足以证明模块边界？
 
-本章不涉及全仓库 JPMS 迁移、自动模块、反射框架改造或运行时镜像打包。下一步按[学习路线](../../roadmap/index.md)进入 JFR 事件与性能观察。
+本章不涉及全仓库 JPMS 迁移、自动模块、反射框架改造或运行时镜像打包。下一步进入 [JFR 事件与性能观察](./08-jfr-task-observation.md)，继续按[学习路线](../../roadmap/index.md)推进。

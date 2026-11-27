@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.7.6。已经提供从第一个程序到 Java 模块化与依赖边界的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件组合实践，以及并发、JVM 诊断、虚拟线程和 JPMS 命名模块练习，并提供主项目命令行课程管理入口。
+> 当前学习版本：v0.7.7。已经提供从第一个程序到 JFR 事件与性能观察的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件组合实践，以及并发、JVM 诊断、虚拟线程、JPMS 和 JFR 练习，并提供主项目命令行课程管理入口。
 
 ## 三条学习主线
 
@@ -237,6 +237,7 @@ mvn -B -pl exercises/concurrency-basics/solution -am verify
 mvn -B -pl exercises/jvm-basics/starter -am test
 mvn -B -pl exercises/jvm-basics/solution -am verify
 java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo
+java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.TaskObservationDemo
 ```
 
 验证 Java 模块化练习：
@@ -331,6 +332,7 @@ npm run docs:build --prefix website
 - [JVM 内存与运行时诊断](docs/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics.md)
 - [虚拟线程与资源限流](docs/zh-CN/guide/07-java-advanced/06-virtual-thread-limits.md)
 - [Java 模块化与依赖边界](docs/zh-CN/guide/07-java-advanced/07-java-module-boundaries.md)
+- [JFR 事件与性能观察](docs/zh-CN/guide/07-java-advanced/08-jfr-task-observation.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)
