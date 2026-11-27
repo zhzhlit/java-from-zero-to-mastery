@@ -25,7 +25,7 @@ mvn -B -pl exercises/concurrency-basics/starter -am test
 mvn -B -pl exercises/concurrency-basics/solution -am verify
 ```
 
-本章新增 10 项测试，模块共 33 项。starter 对应三个测试类各自使用 `@Disabled`，完成后移除相应标记。
+本章新增 10 项测试，加入安全发布后模块共 41 项。starter 对应四个测试类各自使用 `@Disabled`，完成后移除相应标记。
 
 ## 先写出不变量
 
@@ -90,4 +90,4 @@ Snapshot 在一次临界区内读取容量、余量与集合，并用 Set.copyOf
 
 多个 Java 实例即使操作同一数据库，各自的 ReentrantLock 也互不认识。真实共享名额仍需要数据库约束、事务和跨进程恢复；不能用本例内存锁取代前面的可靠业务链路。
 
-接下来按[学习路线](../../roadmap/index.md)学习 Java 内存模型与安全发布，再继续 JVM 和虚拟线程。
+下一章：[内存模型与安全发布](./04-memory-model-publication.md)。

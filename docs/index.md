@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/07-java-advanced/03-locks-composite-state
+      link: /zh-CN/guide/07-java-advanced/04-memory-model-publication
 
 features:
   - title: 学习路线
@@ -39,8 +39,8 @@ features:
     details: 组合数据库、可靠事件、搜索和 RPC，验证异步可见性、幂等与失败恢复。
     link: /zh-CN/guide/06-middleware-distributed/11-middleware-basics-review
   - title: Java 高级
-    details: 从线程任务、有界队列进入锁保护，验证名额约束、复合修改和一致快照。
-    link: /zh-CN/guide/07-java-advanced/03-locks-composite-state
+    details: 从线程任务和锁进入内存模型，验证不可变快照、整体替换和安全发布。
+    link: /zh-CN/guide/07-java-advanced/04-memory-model-publication
   - title: 主项目
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap

@@ -8,8 +8,9 @@
 - CompletionCounter.recordCompletion：用原子操作增加完成计数，避免普通 `count++` 的竞争。
 - BoundedTaskPools.newFixedPool：配置有界队列，选择显式拒绝或带关闭检查的 CallerRuns。
 - CourseSeatLedger：用同一把锁保护名额、成员集合、转让与容量调整，返回一致快照。
+- PublishedCourseCatalog：完整构造不可变目录后发布 volatile 引用，并串行化写入版本。
 
-starter 提供可编译骨架，33 项测试在三个测试类上使用 `@Disabled`；完成后移除对应标记。solution 完整实现并启用全部测试，其中基础任务 13 项、有界队列 10 项、锁与复合状态 10 项。
+starter 提供可编译骨架，41 项测试在四个测试类上使用 `@Disabled`；完成后移除对应标记。solution 完整实现并启用全部测试，其中基础任务 13 项、有界队列 10 项、锁与复合状态 10 项、安全发布 8 项。
 
 ```bash
 mvn -B -pl exercises/concurrency-basics/starter -am test
@@ -102,6 +103,29 @@ After cancellation and resize available: 3
 这是同一 JVM 中、同一账本实例的保护，不是跨实例或跨进程不超卖方案。锁不自动回滚异常前的修改，不提供外部 I/O、数据库事务或分布式幂等；不要在锁内调用外部服务或不受控回调。
 
 - [ReentrantLock](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/locks/ReentrantLock.html)
+
+## 内存模型与安全发布
+
+PublishedCourseCatalog 将版本与课程 Map 放入同一个不可变 Snapshot，用 volatile 引用整体替换；读取者只读取一次 snapshot，再使用其中的版本和内容。publish 使用 synchronized 串行化多个写入者，避免版本递增丢失；volatile 不等于复合操作自动原子。
+
+目录最多 1000 项，课程 ID 为正数，标题非空白且最多 200 字符，不接受 null 键或值。Map.copyOf 隔离输入和输出；发布是整体替换，不是合并。版本从 0 开始，失败校验不更新引用或版本，版本溢出会抛异常。调用期间不能并发修改传入的普通 Map。
+
+```bash
+java -cp exercises/concurrency-basics/solution/target/classes io.github.javamastery.exercises.concurrency.SafePublicationDemo
+```
+
+```text
+Retained version: 1
+Retained title: Java 内存模型
+Current version: 2
+Current title: Java 安全发布
+```
+
+8 项测试覆盖复制、不变旧版本、失败不发布、多写者版本及并发快照一致性。测试不能证明所有 JMM 调度都安全，更不能靠多跑几次证明普通字段足以发布；正确性仍依据语言规范与代码中的同步关系。示例 Future.get 也提供同步，不将演示输出冒充 volatile 的独立证明。
+
+读者可能跳过中间版本，也可以合法保留旧快照；这不是实时订阅或“永远最新”的承诺。保留快照会保留相应内存；没有通知、持久化、跨进程同步或业务事务。
+
+- [JLS 17.4.5 happens-before](https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html#jls-17.4.5)
 
 - [ExecutorService](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 - [Future](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Future.html)

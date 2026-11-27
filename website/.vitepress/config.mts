@@ -247,7 +247,8 @@ export default defineConfig({
         items: [
           { text: '并发基础与线程任务', link: '/zh-CN/guide/07-java-advanced/01-concurrency-basics' },
           { text: '线程池队列与拒绝策略', link: '/zh-CN/guide/07-java-advanced/02-thread-pool-queues' },
-          { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' }
+          { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' },
+          { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' }
         ]
       },
       {
@@ -506,7 +507,8 @@ export default defineConfig({
           items: [
             { text: '并发基础与线程任务', link: '/zh-CN/guide/07-java-advanced/01-concurrency-basics' },
             { text: '线程池队列与拒绝策略', link: '/zh-CN/guide/07-java-advanced/02-thread-pool-queues' },
-            { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' }
+            { text: '锁与复合状态', link: '/zh-CN/guide/07-java-advanced/03-locks-composite-state' },
+            { text: '内存模型与安全发布', link: '/zh-CN/guide/07-java-advanced/04-memory-model-publication' }
           ]
         },
         {
