@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.7.5 已提供以下连续学习内容：
+v0.7.6 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -92,5 +92,6 @@ v0.7.5 已提供以下连续学习内容：
 54. [内存模型与安全发布](../guide/07-java-advanced/04-memory-model-publication.md)
 55. [JVM 内存与运行时诊断](../guide/07-java-advanced/05-jvm-memory-diagnostics.md)
 56. [虚拟线程与资源限流](../guide/07-java-advanced/06-virtual-thread-limits.md)
+57. [Java 模块化与依赖边界](../guide/07-java-advanced/07-java-module-boundaries.md)
 
-Java 核心、工程基础、数据库与 Web、企业级开发及中间件组合实践均已有递进练习。Java 高级已提供线程任务、有界队列、锁、原子计数、安全发布、JVM 诊断及虚拟线程资源限流，下一步进入 Java 模块化与依赖边界；性能分析实战随后展开，外部数据库及生产部署在后续云原生阶段展开。
+Java 核心、工程基础、数据库与 Web、企业级开发及中间件组合实践均已有递进练习。Java 高级已提供线程任务、有界队列、锁、原子计数、安全发布、JVM 诊断、虚拟线程资源限流及 Java 模块化，下一步进入 JFR 事件与性能观察；外部数据库及生产部署在后续云原生阶段展开。

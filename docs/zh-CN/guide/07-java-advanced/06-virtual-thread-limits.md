@@ -84,4 +84,4 @@ BatchTaskRunner 的批次预算包含任务内部等待许可的时间，但 Exe
 - [Semaphore API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Semaphore.html)
 - [虚拟线程执行器 API](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/Executors.html#newVirtualThreadPerTaskExecutor())
 
-下一步按[学习路线](../../roadmap/index.md)进入 Java 模块化与依赖边界。
+下一步进入 [Java 模块化与依赖边界](./07-java-module-boundaries.md)，继续按[学习路线](../../roadmap/index.md)推进。

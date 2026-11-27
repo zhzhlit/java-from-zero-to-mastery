@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/07-java-advanced/06-virtual-thread-limits
+      link: /zh-CN/guide/07-java-advanced/07-java-module-boundaries
 
 features:
   - title: 学习路线
@@ -39,8 +39,8 @@ features:
     details: 组合数据库、可靠事件、搜索和 RPC，验证异步可见性、幂等与失败恢复。
     link: /zh-CN/guide/06-middleware-distributed/11-middleware-basics-review
   - title: Java 高级
-    details: 从并发、JVM 诊断进入虚拟线程，验证资源限流、可中断等待和取消边界。
-    link: /zh-CN/guide/07-java-advanced/06-virtual-thread-limits
+    details: 从并发和 JVM 诊断进入 Java 模块化，验证公开 API、可读性与内部包封装。
+    link: /zh-CN/guide/07-java-advanced/07-java-module-boundaries
   - title: 主项目
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
