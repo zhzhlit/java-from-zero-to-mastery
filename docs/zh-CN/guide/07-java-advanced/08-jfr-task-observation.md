@@ -84,4 +84,4 @@ TaskObservationSummary 用 RecordingFile 顺序读取，只累计本事件类型
 
 - [RecordingFile API](https://docs.oracle.com/en/java/javase/21/docs/api/jdk.jfr/jdk/jfr/consumer/RecordingFile.html)
 
-下一步按[学习路线](../../roadmap/index.md)进入 Java 高级综合复盘。
+下一步进入 [Java 高级综合复盘](./09-advanced-basics-review.md)，继续按[学习路线](../../roadmap/index.md)推进。

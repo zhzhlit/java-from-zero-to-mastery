@@ -7,7 +7,7 @@
     <parent>
         <groupId>io.github.javamastery</groupId>
         <artifactId>java-from-zero-to-mastery</artifactId>
-        <version>0.7.7-SNAPSHOT</version>
+        <version>0.7.8-SNAPSHOT</version>
     </parent>
 
     <artifactId>exercises</artifactId>
@@ -44,5 +44,6 @@
         <module>concurrency-basics</module>
         <module>jvm-basics</module>
         <module>modularity-basics</module>
+        <module>advanced-basics-review</module>
     </modules>
 </project>

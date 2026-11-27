@@ -252,7 +252,8 @@ export default defineConfig({
           { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' },
           { text: '虚拟线程与资源限流', link: '/zh-CN/guide/07-java-advanced/06-virtual-thread-limits' },
           { text: 'Java 模块化与依赖边界', link: '/zh-CN/guide/07-java-advanced/07-java-module-boundaries' },
-          { text: 'JFR 事件与性能观察', link: '/zh-CN/guide/07-java-advanced/08-jfr-task-observation' }
+          { text: 'JFR 事件与性能观察', link: '/zh-CN/guide/07-java-advanced/08-jfr-task-observation' },
+          { text: 'Java 高级综合复盘', link: '/zh-CN/guide/07-java-advanced/09-advanced-basics-review' }
         ]
       },
       {
@@ -287,6 +288,7 @@ export default defineConfig({
           { text: '并发基础练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics' },
           { text: 'JVM 基础练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics' },
           { text: 'Java 模块化练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/modularity-basics' },
+          { text: 'Java 高级综合复盘练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced-basics-review' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
       },
@@ -518,7 +520,8 @@ export default defineConfig({
             { text: 'JVM 内存与运行时诊断', link: '/zh-CN/guide/07-java-advanced/05-jvm-memory-diagnostics' },
             { text: '虚拟线程与资源限流', link: '/zh-CN/guide/07-java-advanced/06-virtual-thread-limits' },
             { text: 'Java 模块化与依赖边界', link: '/zh-CN/guide/07-java-advanced/07-java-module-boundaries' },
-            { text: 'JFR 事件与性能观察', link: '/zh-CN/guide/07-java-advanced/08-jfr-task-observation' }
+            { text: 'JFR 事件与性能观察', link: '/zh-CN/guide/07-java-advanced/08-jfr-task-observation' },
+            { text: 'Java 高级综合复盘', link: '/zh-CN/guide/07-java-advanced/09-advanced-basics-review' }
           ]
         },
         {
