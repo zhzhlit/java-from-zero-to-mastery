@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.7.8。已经提供从第一个程序到 Java 高级综合复盘的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件组合实践，以及并发、JVM、虚拟线程、JPMS、JFR 和一致目录预览综合练习，并提供主项目命令行课程管理入口。
+> 当前学习版本：v0.8.0。已经提供从第一个程序到健康检查与就绪状态的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并开始微服务与云原生阶段的存活、就绪探针练习。
 
 ## 三条学习主线
 
@@ -255,6 +255,13 @@ mvn -B -pl exercises/advanced-basics-review/starter -am test
 mvn -B -pl exercises/advanced-basics-review/solution -am verify
 ```
 
+验证健康检查与就绪状态：
+
+```bash
+mvn -B -pl exercises/service-health-basics/starter -am test
+mvn -B -pl exercises/service-health-basics/solution -am verify
+```
+
 验证主项目命令行课程管理：
 
 ```bash
@@ -341,6 +348,7 @@ npm run docs:build --prefix website
 - [Java 模块化与依赖边界](docs/zh-CN/guide/07-java-advanced/07-java-module-boundaries.md)
 - [JFR 事件与性能观察](docs/zh-CN/guide/07-java-advanced/08-jfr-task-observation.md)
 - [Java 高级综合复盘](docs/zh-CN/guide/07-java-advanced/09-advanced-basics-review.md)
+- [健康检查与就绪状态](docs/zh-CN/guide/08-microservices-cloud-native/01-service-health-probes.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)
@@ -371,6 +379,7 @@ npm run docs:build --prefix website
 - [JVM 基础练习](exercises/jvm-basics/README.md)
 - [Java 模块化练习](exercises/modularity-basics/README.md)
 - [Java 高级综合复盘练习](exercises/advanced-basics-review/README.md)
+- [健康检查与就绪状态练习](exercises/service-health-basics/README.md)
 - [命令行课程管理主项目](flagship-project/README.md)
 - [写作规范](docs/zh-CN/writing-guide.md)
 - [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)

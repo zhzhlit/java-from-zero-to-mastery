@@ -87,4 +87,4 @@ java -cp 'exercises/advanced-basics-review/solution/target/classes:exercises/adv
 4. 谁应该关闭执行器和 Recording？
 5. 为什么不能拿这次演示证明虚拟线程更快？
 
-下一步按[学习路线](../../roadmap/index.md)进入微服务与云原生阶段，先学习健康检查与就绪状态。
+下一步进入微服务与云原生阶段，先学习[健康检查与就绪状态](../08-microservices-cloud-native/01-service-health-probes.md)，继续按[学习路线](../../roadmap/index.md)推进。
