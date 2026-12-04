@@ -261,7 +261,8 @@ export default defineConfig({
         items: [
           { text: '健康检查与就绪状态', link: '/zh-CN/guide/08-microservices-cloud-native/01-service-health-probes' },
           { text: '优雅停机与在途请求', link: '/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown' },
-          { text: '可执行 JAR 与外部化配置', link: '/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config' }
+          { text: '可执行 JAR 与外部化配置', link: '/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config' },
+          { text: '容器镜像与非 root 运行', link: '/zh-CN/guide/08-microservices-cloud-native/04-container-nonroot' }
         ]
       },
       {
@@ -538,7 +539,8 @@ export default defineConfig({
           items: [
             { text: '健康检查与就绪状态', link: '/zh-CN/guide/08-microservices-cloud-native/01-service-health-probes' },
             { text: '优雅停机与在途请求', link: '/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown' },
-            { text: '可执行 JAR 与外部化配置', link: '/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config' }
+            { text: '可执行 JAR 与外部化配置', link: '/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config' },
+            { text: '容器镜像与非 root 运行', link: '/zh-CN/guide/08-microservices-cloud-native/04-container-nonroot' }
           ]
         },
         {

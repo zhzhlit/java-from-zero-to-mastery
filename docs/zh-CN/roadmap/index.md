@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.8.2 已提供以下连续学习内容：
+v0.8.3 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -98,5 +98,6 @@ v0.8.2 已提供以下连续学习内容：
 60. [健康检查与就绪状态](../guide/08-microservices-cloud-native/01-service-health-probes.md)
 61. [优雅停机与在途请求](../guide/08-microservices-cloud-native/02-graceful-shutdown.md)
 62. [可执行 JAR 与外部化配置](../guide/08-microservices-cloud-native/03-executable-jar-config.md)
+63. [容器镜像与非 root 运行](../guide/08-microservices-cloud-native/04-container-nonroot.md)
 
-Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、优雅停机及可执行 JAR/外部化配置，下一步进入容器镜像与非 root 运行；外部数据库及生产部署随后展开。
+Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、停机、可执行 JAR 和非 root 容器运行，下一步进入 Compose 与外部 PostgreSQL；生产部署随后展开。

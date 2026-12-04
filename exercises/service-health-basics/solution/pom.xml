@@ -6,7 +6,7 @@
     <parent>
         <groupId>io.github.javamastery</groupId>
         <artifactId>service-health-basics-exercises</artifactId>
-        <version>0.8.2-SNAPSHOT</version>
+        <version>0.8.3-SNAPSHOT</version>
     </parent>
     <artifactId>service-health-basics-solution</artifactId>
     <dependencies>
@@ -50,6 +50,8 @@
                     <systemPropertyVariables>
                         <service.exec.jar>${project.build.directory}/${project.build.finalName}-exec.jar</service.exec.jar>
                         <service.plain.jar>${project.build.directory}/${project.build.finalName}.jar</service.plain.jar>
+                        <service.container.context>${project.basedir}</service.container.context>
+                        <container.it.enabled>${container.it.enabled}</container.it.enabled>
                     </systemPropertyVariables>
                 </configuration>
                 <executions>
@@ -63,4 +65,12 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>container-it</id>
+            <properties>
+                <container.it.enabled>true</container.it.enabled>
+            </properties>
+        </profile>
+    </profiles>
 </project>

@@ -6,10 +6,13 @@
     <parent>
         <groupId>io.github.javamastery</groupId>
         <artifactId>exercises</artifactId>
-        <version>0.8.2-SNAPSHOT</version>
+        <version>0.8.3-SNAPSHOT</version>
     </parent>
     <artifactId>service-health-basics-exercises</artifactId>
     <packaging>pom</packaging>
+    <properties>
+        <container.it.enabled>false</container.it.enabled>
+    </properties>
     <modules>
         <module>starter</module>
         <module>solution</module>

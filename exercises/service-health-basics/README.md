@@ -1,10 +1,10 @@
-# 服务探针、停机与打包练习
+# 服务运行与容器基础练习
 
 使用项目既有 Spring Boot 3.3 基线，新增由 Boot BOM 管理的 spring-boot-starter-actuator。通过框架可用性事件和健康分组暴露探针，不手写健康聚合器或 HTTP 状态映射。
 
 ## 任务与验证
 
-starter 已提供应用、只读课程入口、配置属性和探针配置；依次完成就绪状态、优雅停机和 exec JAR 打包。20 项测试在四个测试类上分别 `@Disabled`，完成后移除对应标记。solution 启用全部测试：普通测试 14 项（探针 6、停机 4、属性校验 4），打包后集成测试 6 项。
+starter 已提供应用、只读课程入口、配置属性和探针配置；依次完成就绪状态、优雅停机、exec JAR 和非 root 镜像。23 项测试在五个测试类上分别 `@Disabled`，完成后移除对应标记。solution 默认运行普通测试 14 项及 JAR 集成测试 6 项；另外 3 项真实容器测试由 container-it profile 显式启用。
 
 ```bash
 mvn -B -pl exercises/service-health-basics/starter -am test
@@ -78,7 +78,7 @@ solution 的 spring-boot-maven-plugin 使用仓库既有 Boot 版本，repackage
 
 ```bash
 mvn -B -pl exercises/service-health-basics/solution -am clean verify
-java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.2-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
+java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.3-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
 ```
 
 不再需要手动拼接运行时依赖；仍需 Java 21。服务维持回环地址绑定、健康端点最小暴露和前章优雅停机配置。打包不等于完成生产加固或漏洞修复。
@@ -88,7 +88,7 @@ CourseDisplayProperties 使用已有 @ConfigurationPropertiesScan 模式绑定 l
 Unix 环境变量示例（Windows 使用终端自己的环境变量语法）：
 
 ```bash
-LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.2-SNAPSHOT-exec.jar --server.port=18080
+LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.3-SNAPSHOT-exec.jar --server.port=18080
 ```
 
 外部 application.properties 可放在启动工作目录中，内容例如 learning.title=From file。只使用自己控制的配置目录，注意工作目录会影响文件发现；不要把不可信上传文件当作应用配置。对本章验证的来源，命令行高于环境变量，环境变量高于外部文件，外部文件高于包内默认值。这不是整个 Spring 配置优先级表。
@@ -103,3 +103,49 @@ JarLaunchIT 在 package 之后由 Failsafe 执行；mvn test 只验证普通测�
 
 - [Boot 可执行打包与 classifier](https://docs.spring.io/spring-boot/3.3/maven-plugin/packaging.html)
 - [Boot 外部化配置](https://docs.spring.io/spring-boot/3.3/reference/features/external-config.html)
+
+## 容器镜像与非 root 运行
+
+先完成前面的 exec JAR 打包，再构建 solution 目录中的 Dockerfile：
+
+```bash
+mvn -B -pl exercises/service-health-basics/solution -am clean verify
+docker build --tag java-mastery-service:local exercises/service-health-basics/solution
+docker run --detach --name java-mastery-service-local --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m --cap-drop ALL --security-opt no-new-privileges --memory 512m --cpus 1 --pids-limit 128 --publish 127.0.0.1:18080:8080 --env LEARNING_TITLE="Container course" java-mastery-service:local
+docker logs java-mastery-service-local
+curl -i http://127.0.0.1:18080/actuator/health/readiness
+docker exec java-mastery-service-local id -u
+```
+
+选择未占用的端口和未使用的容器名字，不覆盖已有资源；服务启动需要时间，以探针为准，不用固定 sleep 假定就绪。启动失败时先查看自己容器的日志。
+
+```bash
+docker stop --time 10 java-mastery-service-local
+docker logs java-mastery-service-local
+docker rm java-mastery-service-local
+```
+
+Dockerfile 固定官方 Java 21 JRE 的多架构摘要，复制构建后的单个 exec JAR，以 10001:10001 运行，使用 exec 形式的 ENTRYPOINT 让 Java 成为 PID 1。摘要固定便于复核，不代表自动获取安全修复或完成漏洞扫描；更新摘要后应重新验证。仅本阶段的本地 Linux ARM64 运行经过实测，不据此宣称所有架构均已运行验证。
+
+容器内用 SERVER_ADDRESS=0.0.0.0 覆盖原回环绑定，才能经发布端口访问；宿主映射仍明确限制为 127.0.0.1。EXPOSE 只是端口说明，不会自动向宿主公开端口。不要为了连通而无意改成公网绑定。
+
+.dockerignore 采用白名单，只发送 Dockerfile、忽略规则和 target 下的 exec JAR；不发送源码、Maven 缓存、测试日志或仓库凭证。COPY 的通配符要求只有一个匹配产物；多个旧 JAR 应先 clean，而不是随机选择一个。镜像中不包含测试端点或测试依赖。
+
+镜像的非 root 用户是默认运行身份；只读根文件系统、临时目录、内存/CPU/PID 限制、丢弃 capabilities 和 no-new-privileges 是运行参数，不是仅写 Dockerfile 就自动具有的性质。本例给 /tmp 提供 64 MiB tmpfs，让 Tomcat/JVM 有临时写入空间；不要把应用目录整体挂载为可写来掩盖权限错误。
+
+starter 的 Dockerfile 仍缺少非 root USER 和复制权限限制，是待完成练习，不能当作生产镜像使用。补全后启用 ContainerImageIT，运行真实容器验证：
+
+```bash
+mvn -B -pl exercises/service-health-basics/solution -am clean verify -Pcontainer-it
+```
+
+普通 verify 不要求 Docker，容器用例明确标为未启用；启用 profile 后，引擎不可达、镜像构建或运行失败都会使构建失败，不静默跳过。CI 单独执行这个 profile，不能用普通测试通过代替容器验证。
+
+3 项用例覆盖实际 UID/Java PID 1 与 HTTP 配置、只读根文件系统和受限运行参数、SIGTERM 与关闭日志。测试随机映射本机端口，使用唯一镜像标签和容器名；只删除自己创建的容器/标签，不 prune，也不重置 Docker context。基础镜像和构建缓存可以保留。失败时保留测试临时输出供定位。
+
+Docker stop 的等待窗口应留出关闭余量；Java 正常处理 SIGTERM 后退出码可能为 143，不能只看非零就断言未执行关闭。本例同时检查关闭日志及非 OOM 状态，不把强制删除当作正常停机证据。没有内置 HEALTHCHECK，容器处于 running 也不代表应用已就绪；测试通过真实 HTTP 探针观察。
+
+这些措施不是完整安全沙箱或生产部署方案。本章不使用 privileged、宿主目录挂载、公开 Docker socket 或自动发布镜像。下一步再组合 Compose 与外部 PostgreSQL。
+
+- [Dockerfile 指令](https://docs.docker.com/reference/dockerfile/)
+- [Eclipse Temurin 官方镜像](https://hub.docker.com/_/eclipse-temurin)

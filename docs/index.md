@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config
+      link: /zh-CN/guide/08-microservices-cloud-native/04-container-nonroot
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从探针和停机进入可运行打包，用真实 JAR 验证配置覆盖与失败启动。
-    link: /zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config
+    details: 从可执行 JAR 进入容器，验证非 root 用户、只读根文件系统和正常终止信号。
+    link: /zh-CN/guide/08-microservices-cloud-native/04-container-nonroot
 ---

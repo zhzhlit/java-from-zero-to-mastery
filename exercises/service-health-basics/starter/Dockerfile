@@ -1,0 +1,8 @@
+FROM eclipse-temurin:21-jre-jammy@sha256:a1f290685211bdddc1bae17d9de360807e6e2c21db84111d9420416786905e9c
+
+WORKDIR /app
+COPY target/*-exec.jar /app/application.jar
+ENV SERVER_ADDRESS=0.0.0.0 SERVER_PORT=8080
+EXPOSE 8080
+STOPSIGNAL SIGTERM
+ENTRYPOINT ["java", "-jar", "/app/application.jar"]
