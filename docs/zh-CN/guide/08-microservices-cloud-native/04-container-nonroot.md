@@ -69,4 +69,4 @@ ENTRYPOINT ["java", "-jar", "/app/application.jar"]
 4. 为什么非 root 容器仍需要可写临时目录？
 5. 为什么不能只看 running 或退出码判断应用状态？
 
-指令和镜像来源参考 [Dockerfile 文档](https://docs.docker.com/reference/dockerfile/)与 [Temurin 官方镜像](https://hub.docker.com/_/eclipse-temurin)。本章没有自动推送镜像、生产编排或秘密管理。下一步按[学习路线](../../roadmap/index.md)进入 Compose 与外部 PostgreSQL。
+指令和镜像来源参考 [Dockerfile 文档](https://docs.docker.com/reference/dockerfile/)与 [Temurin 官方镜像](https://hub.docker.com/_/eclipse-temurin)。本章没有自动推送镜像、生产编排或秘密管理。下一步进入 [Compose 与外部 PostgreSQL](./05-compose-postgres.md)。

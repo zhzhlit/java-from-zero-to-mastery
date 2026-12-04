@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/04-container-nonroot
+      link: /zh-CN/guide/08-microservices-cloud-native/05-compose-postgres
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从可执行 JAR 进入容器，验证非 root 用户、只读根文件系统和正常终止信号。
-    link: /zh-CN/guide/08-microservices-cloud-native/04-container-nonroot
+    details: 用 Compose 连接 PostgreSQL，验证数据库故障恢复、只读账号与命名卷持久化。
+    link: /zh-CN/guide/08-microservices-cloud-native/05-compose-postgres
 ---

@@ -37,6 +37,8 @@ jobs:
         run: mvn -B verify -Predis-it
       - name: Verify container image and non-root runtime
         run: mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it
+      - name: Verify Compose and PostgreSQL persistence
+        run: mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
       - name: Run middleware review runtime smoke test
         run: |
           mvn -B -pl exercises/middleware-basics-review/solution -am package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency

@@ -1,0 +1,41 @@
+services:
+  app:
+    build: .
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      LEARNING_DB_URL: jdbc:postgresql://db:5432/learning?connectTimeout=2&socketTimeout=2
+      LEARNING_DB_USER: course_reader
+      LEARNING_DB_PASSWORD: ${LEARNING_DB_PASSWORD:?Set LEARNING_DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${LEARNING_HTTP_PORT:-18080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+    stop_grace_period: 10s
+  db:
+    build: ./postgres
+    environment:
+      POSTGRES_USER: learning
+      POSTGRES_DB: learning
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      LEARNING_DB_PASSWORD: ${LEARNING_DB_PASSWORD:?Set LEARNING_DB_PASSWORD}
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "learning", "-d", "learning"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+    volumes:
+      - pgdata:/var/lib/postgresql
+volumes:
+  pgdata:
