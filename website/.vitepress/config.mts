@@ -260,7 +260,8 @@ export default defineConfig({
         text: '微服务与云原生',
         items: [
           { text: '健康检查与就绪状态', link: '/zh-CN/guide/08-microservices-cloud-native/01-service-health-probes' },
-          { text: '优雅停机与在途请求', link: '/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown' }
+          { text: '优雅停机与在途请求', link: '/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown' },
+          { text: '可执行 JAR 与外部化配置', link: '/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config' }
         ]
       },
       {
@@ -536,7 +537,8 @@ export default defineConfig({
           text: '微服务与云原生',
           items: [
             { text: '健康检查与就绪状态', link: '/zh-CN/guide/08-microservices-cloud-native/01-service-health-probes' },
-            { text: '优雅停机与在途请求', link: '/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown' }
+            { text: '优雅停机与在途请求', link: '/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown' },
+            { text: '可执行 JAR 与外部化配置', link: '/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config' }
           ]
         },
         {

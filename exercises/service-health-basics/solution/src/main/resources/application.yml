@@ -22,3 +22,5 @@ management:
           include: livenessState
         readiness:
           include: readinessState
+learning:
+  title: 服务健康检查

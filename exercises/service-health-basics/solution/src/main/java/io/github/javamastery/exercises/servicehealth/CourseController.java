@@ -7,9 +7,15 @@ import java.util.List;
 
 @RestController
 public class CourseController {
+    private final CourseDisplayProperties properties;
+
+    public CourseController(CourseDisplayProperties properties) {
+        this.properties = properties;
+    }
+
     @GetMapping("/api/courses")
     public List<Course> courses() {
-        return List.of(new Course(1, "服务健康检查"));
+        return List.of(new Course(1, properties.title()));
     }
 
     public record Course(long id, String title) {

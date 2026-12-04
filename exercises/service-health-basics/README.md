@@ -1,10 +1,10 @@
-# 健康检查与优雅停机练习
+# 服务探针、停机与打包练习
 
 使用项目既有 Spring Boot 3.3 基线，新增由 Boot BOM 管理的 spring-boot-starter-actuator。通过框架可用性事件和健康分组暴露探针，不手写健康聚合器或 HTTP 状态映射。
 
 ## 任务与验证
 
-starter 已提供应用、只读课程入口及探针配置；补全 TrafficReadiness 的两个方法，再配置优雅停机与每阶段 5 秒的等待预算。10 项测试在两个测试类上分别 `@Disabled`，完成后移除对应标记。solution 启用全部测试，其中探针 6 项、优雅停机 4 项。
+starter 已提供应用、只读课程入口、配置属性和探针配置；依次完成就绪状态、优雅停机和 exec JAR 打包。20 项测试在四个测试类上分别 `@Disabled`，完成后移除对应标记。solution 启用全部测试：普通测试 14 项（探针 6、停机 4、属性校验 4），打包后集成测试 6 项。
 
 ```bash
 mvn -B -pl exercises/service-health-basics/starter -am test
@@ -71,3 +71,35 @@ starter 保留上一章配置；先添加这两项，再启用 GracefulShutdownT
 timeout-per-shutdown-phase 是每个生命周期阶段的等待预算，不是进程必须在 5 秒内退出的保证。客户端、后台任务、数据库事务、其他阶段及部署平台也可能有自己的时限；本章不提供这些资源的统一停止协议、请求重试去重或跨实例摘流传播保证。
 
 - [Spring Boot 3.3 优雅停机](https://docs.spring.io/spring-boot/3.3/reference/web/graceful-shutdown.html)
+
+## 可执行 JAR 与外部化配置
+
+solution 的 spring-boot-maven-plugin 使用仓库既有 Boot 版本，repackage 将可执行包附加为 exec classifier，保留原普通 JAR。普通 JAR 仍可供 Maven/classpath 使用；运行独立服务应选择 -exec.jar，不混淆两个产物。
+
+```bash
+mvn -B -pl exercises/service-health-basics/solution -am clean verify
+java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.2-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
+```
+
+不再需要手动拼接运行时依赖；仍需 Java 21。服务维持回环地址绑定、健康端点最小暴露和前章优雅停机配置。打包不等于完成生产加固或漏洞修复。
+
+CourseDisplayProperties 使用已有 @ConfigurationPropertiesScan 模式绑定 learning.title。默认值在包内 application.yml 中；null、空白或超过 200 字符的标题使启动失败，不静默回退。GET /api/courses 返回绑定后的标题。标题仅是非敏感教学配置，不用来演示密码或令牌。
+
+Unix 环境变量示例（Windows 使用终端自己的环境变量语法）：
+
+```bash
+LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.2-SNAPSHOT-exec.jar --server.port=18080
+```
+
+外部 application.properties 可放在启动工作目录中，内容例如 learning.title=From file。只使用自己控制的配置目录，注意工作目录会影响文件发现；不要把不可信上传文件当作应用配置。对本章验证的来源，命令行高于环境变量，环境变量高于外部文件，外部文件高于包内默认值。这不是整个 Spring 配置优先级表。
+
+starter 已配置 Failsafe，但没有配置 Boot repackage；按 solution 中的目标形态添加插件、exec classifier 和主类，再启用对应属性测试与 JarLaunchIT。不要用跳过测试或添加外部 classpath 让“可执行包”测试通过。
+
+JarLaunchIT 在 package 之后由 Failsafe 执行；mvn test 只验证普通测试，不会生成并启动可执行包，必须运行 verify。6 项集成测试检查双 JAR 结构、默认启动、外部文件、环境变量、命令行优先级和无效配置失败。实际用 ProcessBuilder 执行 java -jar，每次使用独立工作目录、随机端口和独立日志。
+
+测试临时通过 Boot 自带 WebServerPortFileWriter 监听器获取端口，端口文件放在 JUnit 临时目录，不解析启动日志，不改变正式应用默认行为。测试只修改子进程的配置环境，最终关闭自己启动的 JVM 与 HTTP 客户端；若必须强制清理子进程，测试会失败而非把它当作优雅退出。测试源码和 JUnit 依赖不会打入可执行包。
+
+默认配置不是秘密管理方案。不要把敏感值放在可被进程列表或 shell 历史查看的命令行中，也不要为了排查覆盖顺序而公开 env/configprops 端点。本章不引入远程配置中心、容器、生产发布或跨平台信号保证。
+
+- [Boot 可执行打包与 classifier](https://docs.spring.io/spring-boot/3.3/maven-plugin/packaging.html)
+- [Boot 外部化配置](https://docs.spring.io/spring-boot/3.3/reference/features/external-config.html)
