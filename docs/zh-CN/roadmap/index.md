@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.8.0 已提供以下连续学习内容：
+v0.8.1 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -96,5 +96,6 @@ v0.8.0 已提供以下连续学习内容：
 58. [JFR 事件与性能观察](../guide/07-java-advanced/08-jfr-task-observation.md)
 59. [Java 高级综合复盘](../guide/07-java-advanced/09-advanced-basics-review.md)
 60. [健康检查与就绪状态](../guide/08-microservices-cloud-native/01-service-health-probes.md)
+61. [优雅停机与在途请求](../guide/08-microservices-cloud-native/02-graceful-shutdown.md)
 
-Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供健康检查与就绪状态，下一步进入优雅停机与在途请求；容器、外部数据库及生产部署随后展开。
+Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、就绪状态及优雅停机，下一步进入可执行 JAR 与外部化配置；容器、外部数据库及生产部署随后展开。

@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.8.0。已经提供从第一个程序到健康检查与就绪状态的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并开始微服务与云原生阶段的存活、就绪探针练习。
+> 当前学习版本：v0.8.1。已经提供从第一个程序到优雅停机与在途请求的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供存活/就绪探针、接流量与关闭边界练习。
 
 ## 三条学习主线
 
@@ -349,6 +349,7 @@ npm run docs:build --prefix website
 - [JFR 事件与性能观察](docs/zh-CN/guide/07-java-advanced/08-jfr-task-observation.md)
 - [Java 高级综合复盘](docs/zh-CN/guide/07-java-advanced/09-advanced-basics-review.md)
 - [健康检查与就绪状态](docs/zh-CN/guide/08-microservices-cloud-native/01-service-health-probes.md)
+- [优雅停机与在途请求](docs/zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)

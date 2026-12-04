@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/01-service-health-probes
+      link: /zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从健康检查开始，区分存活与就绪，验证探针状态和实际 HTTP 请求的边界。
-    link: /zh-CN/guide/08-microservices-cloud-native/01-service-health-probes
+    details: 从探针进入优雅停机，验证拒绝流量、在途请求完成及关闭预算的边界。
+    link: /zh-CN/guide/08-microservices-cloud-native/02-graceful-shutdown
 ---
