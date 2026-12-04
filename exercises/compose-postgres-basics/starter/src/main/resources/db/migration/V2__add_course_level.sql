@@ -1,0 +1,1 @@
+-- Add a non-null level column with a BEGINNER default and a constraint for the three supported levels.

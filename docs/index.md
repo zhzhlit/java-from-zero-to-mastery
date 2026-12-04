@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/05-compose-postgres
+      link: /zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 用 Compose 连接 PostgreSQL，验证数据库故障恢复、只读账号与命名卷持久化。
-    link: /zh-CN/guide/08-microservices-cloud-native/05-compose-postgres
+    details: 通过独立 Flyway 服务管理数据库版本，验证带数据升级、显式 baseline 与失败阻断。
+    link: /zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations
 ---

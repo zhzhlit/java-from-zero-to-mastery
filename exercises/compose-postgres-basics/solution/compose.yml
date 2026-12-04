@@ -8,8 +8,8 @@ services:
       LEARNING_DB_USER: course_reader
       LEARNING_DB_PASSWORD: ${LEARNING_DB_PASSWORD:?Set LEARNING_DB_PASSWORD}
     depends_on:
-      db:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:${LEARNING_HTTP_PORT:-18080}:8080"
     read_only: true
@@ -22,6 +22,25 @@ services:
     mem_limit: 512m
     cpus: 1
     pids_limit: 128
+    stop_grace_period: 10s
+  migrate:
+    build: .
+    command: ["--spring.main.web-application-type=none", "--spring.flyway.enabled=true"]
+    environment:
+      LEARNING_DB_URL: jdbc:postgresql://db:5432/learning?connectTimeout=2&socketTimeout=2
+      LEARNING_DB_USER: learning
+      LEARNING_DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
     stop_grace_period: 10s
   db:
     build: ./postgres

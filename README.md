@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.8.4。已经提供从第一个程序到 Compose 与外部 PostgreSQL 的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供探针、停机、可执行 JAR、受限容器及数据库持久化练习。
+> 当前学习版本：v0.8.5。已经提供从第一个程序到 Flyway 数据库版本迁移的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供探针、停机、可执行 JAR、受限容器、数据库持久化和安全迁移练习。
 
 ## 三条学习主线
 
@@ -360,6 +360,7 @@ npm run docs:build --prefix website
 - [可执行 JAR 与外部化配置](docs/zh-CN/guide/08-microservices-cloud-native/03-executable-jar-config.md)
 - [容器镜像与非 root 运行](docs/zh-CN/guide/08-microservices-cloud-native/04-container-nonroot.md)
 - [Compose 与外部 PostgreSQL](docs/zh-CN/guide/08-microservices-cloud-native/05-compose-postgres.md)
+- [Flyway 与数据库版本迁移](docs/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)

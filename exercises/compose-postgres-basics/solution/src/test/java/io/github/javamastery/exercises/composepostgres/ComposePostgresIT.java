@@ -64,6 +64,12 @@ class ComposePostgresIT {
 
     @Test
     void servesPostgresRowsAsNonRootWithReadOnlyDatabaseRole() throws Exception {
+        var migrator = inspect(ok(true, "ps", "--all", "--quiet", "migrate").strip());
+        assertFalse(migrator.path("State").path("Running").asBoolean());
+        assertEquals(0, migrator.path("State").path("ExitCode").asInt());
+        for (JsonNode value : inspect(app).path("Config").path("Env")) {
+            assertFalse(value.asText().equals("LEARNING_DB_PASSWORD=" + environment.get("POSTGRES_PASSWORD")));
+        }
         assertEquals("10001", ok(true, "exec", "-T", "app", "id", "-u").strip());
         assertEquals("10001:10001", inspect(app).path("Config").path("User").asText());
         var db = inspect(ok(true, "ps", "--quiet", "db").strip());
@@ -77,6 +83,10 @@ class ComposePostgresIT {
                 "-v", "ON_ERROR_STOP=1", "-c", "SET ROLE course_reader; INSERT INTO course VALUES(77, 'Denied')");
         assertNotEquals(0, denied.code());
         assertTrue(denied.stderr().contains("permission denied"));
+        var historyDenied = run(true, "exec", "-T", "db", "psql", "-U", "learning", "-d", "learning",
+                "-v", "ON_ERROR_STOP=1", "-c", "SET ROLE course_reader; SELECT * FROM flyway_schema_history");
+        assertNotEquals(0, historyDenied.code());
+        assertTrue(historyDenied.stderr().contains("permission denied"));
     }
 
     @Test
@@ -109,9 +119,52 @@ class ComposePostgresIT {
         }
     }
 
-    private void sql(String statement) throws Exception {
-        ok(true, "exec", "-T", "db", "psql", "-U", "learning", "-d", "learning",
-                "-v", "ON_ERROR_STOP=1", "-c", statement);
+    @Test
+    void upgradesTrackedSchemaAndIsIdempotent() throws Exception {
+        assertEquals(0, migration("upgrade_it", "--spring.flyway.target=1").code());
+        sql("INSERT INTO upgrade_it.course VALUES(91, 'Existing course')");
+        assertEquals(0, migration("upgrade_it").code());
+        assertEquals("Existing course|BEGINNER", sql("SELECT title, level FROM upgrade_it.course WHERE id = 91").strip());
+        assertEquals(0, migration("upgrade_it").code());
+        assertEquals("3", sql("SELECT COUNT(*) FROM upgrade_it.course").strip());
+        assertEquals("2", sql("SELECT COUNT(*) FROM upgrade_it.flyway_schema_history WHERE success AND type = 'SQL'").strip());
+        assertEquals("1,2", sql("SELECT string_agg(version, ',' ORDER BY installed_rank) "
+                + "FROM upgrade_it.flyway_schema_history WHERE success AND type = 'SQL'").strip());
+        assertNotEquals(0, run(true, "exec", "-T", "db", "psql", "-U", "learning", "-d", "learning",
+                "-v", "ON_ERROR_STOP=1", "-c", "UPDATE upgrade_it.course SET level = 'UNKNOWN' WHERE id = 91").code());
+    }
+
+    @Test
+    void legacySchemaNeedsExplicitBaselineAndKeepsData() throws Exception {
+        sql("CREATE SCHEMA legacy_it; CREATE TABLE legacy_it.course(id BIGINT PRIMARY KEY, title VARCHAR(200) NOT NULL); "
+                + "INSERT INTO legacy_it.course VALUES(91, 'Legacy course')");
+        assertNotEquals(0, migration("legacy_it").code());
+        assertEquals(0, migration("legacy_it", "--spring.flyway.baseline-on-migrate=true",
+                "--spring.flyway.baseline-version=1").code());
+        assertEquals("Legacy course|BEGINNER", sql("SELECT title, level FROM legacy_it.course WHERE id = 91").strip());
+    }
+
+    @Test
+    void checksumMismatchStopsMigrator() throws Exception {
+        assertEquals(0, migration("checksum_it").code());
+        sql("UPDATE checksum_it.flyway_schema_history SET checksum = checksum + 1 WHERE version = '1'");
+        var failure = migration("checksum_it");
+        assertNotEquals(0, failure.code());
+        assertTrue((failure.stdout() + failure.stderr()).toLowerCase().contains("checksum mismatch"));
+        assertEquals("2", sql("SELECT COUNT(*) FROM checksum_it.course").strip());
+    }
+
+    private Result migration(String schema, String... options) throws Exception {
+        var args = new ArrayList<>(List.of("run", "--rm", "--no-deps", "migrate",
+                "--spring.main.web-application-type=none", "--spring.flyway.enabled=true",
+                "--spring.flyway.default-schema=" + schema));
+        args.addAll(List.of(options));
+        return run(true, args.toArray(String[]::new));
+    }
+
+    private String sql(String statement) throws Exception {
+        return ok(true, "exec", "-T", "db", "psql", "-U", "learning", "-d", "learning",
+                "-v", "ON_ERROR_STOP=1", "-A", "-t", "-c", statement);
     }
 
     private JsonNode inspect(String container) throws Exception {
