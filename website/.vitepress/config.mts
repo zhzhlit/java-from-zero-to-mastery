@@ -265,7 +265,8 @@ export default defineConfig({
           { text: '容器镜像与非 root 运行', link: '/zh-CN/guide/08-microservices-cloud-native/04-container-nonroot' },
           { text: 'Compose 与外部 PostgreSQL', link: '/zh-CN/guide/08-microservices-cloud-native/05-compose-postgres' },
           { text: 'Flyway 与数据库版本迁移', link: '/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations' },
-          { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' }
+          { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' },
+          { text: '服务指标与低基数标签', link: '/zh-CN/guide/08-microservices-cloud-native/08-service-metrics' }
         ]
       },
       {
@@ -302,6 +303,7 @@ export default defineConfig({
           { text: 'Java 模块化练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/modularity-basics' },
           { text: 'Java 高级综合复盘练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced-basics-review' },
           { text: '健康检查与就绪状态练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics' },
+          { text: '服务指标与可观测性练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-metrics-basics' },
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/compose-postgres-basics' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
@@ -547,7 +549,8 @@ export default defineConfig({
             { text: '容器镜像与非 root 运行', link: '/zh-CN/guide/08-microservices-cloud-native/04-container-nonroot' },
             { text: 'Compose 与外部 PostgreSQL', link: '/zh-CN/guide/08-microservices-cloud-native/05-compose-postgres' },
             { text: 'Flyway 与数据库版本迁移', link: '/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations' },
-            { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' }
+            { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' },
+            { text: '服务指标与低基数标签', link: '/zh-CN/guide/08-microservices-cloud-native/08-service-metrics' }
           ]
         },
         {

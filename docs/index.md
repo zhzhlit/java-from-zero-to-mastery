@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/07-image-delivery
+      link: /zh-CN/guide/08-microservices-cloud-native/08-service-metrics
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从探针、容器和数据库迁移进入镜像归档，验证同一构建产物的独立加载与运行。
-    link: /zh-CN/guide/08-microservices-cloud-native/07-image-delivery
+    details: 从容器交付进入服务指标，验证低基数业务 Timer、真实 scrape 和独立管理端口。
+    link: /zh-CN/guide/08-microservices-cloud-native/08-service-metrics
 ---

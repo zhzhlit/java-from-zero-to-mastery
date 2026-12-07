@@ -56,4 +56,4 @@ mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it
 - 为什么交付验证作业不应该重新 build？
 - 为什么制品上传成功不能称为生产部署完成？
 
-下一步按[学习路线](../../roadmap/index.md)进入指标与可观测性，补充服务运行时的证据。
+下一步进入[服务指标与低基数标签](./08-service-metrics.md)，补充服务运行时的证据。
