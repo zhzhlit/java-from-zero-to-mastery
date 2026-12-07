@@ -42,6 +42,7 @@ class ContainerImageIT {
 
     private DockerCli docker;
     private String image;
+    private final String revision = UUID.randomUUID().toString().replace("-", "");
     private boolean imageBuilt;
 
     @BeforeAll
@@ -50,6 +51,7 @@ class ContainerImageIT {
         assertEquals("linux", JSON.readTree(docker.ok("version", "--format", "{{json .Server}}")).path("Os").asText());
         image = "java-mastery-service-it:" + UUID.randomUUID();
         docker.ok(Duration.ofMinutes(5), "build", "--progress=plain", "--label", "io.github.javamastery.test=container-it",
+                "--build-arg", "VCS_REF=" + revision,
                 "--tag", image, System.getProperty("service.container.context"));
         imageBuilt = true;
     }
@@ -57,6 +59,27 @@ class ContainerImageIT {
     @AfterAll
     void removeOnlyOwnImageTag() throws Exception {
         if (imageBuilt) docker.ok("image", "rm", image);
+    }
+
+    @Test
+    void archiveRestoresSameImageAndSourceRevision() throws Exception {
+        var original = JSON.readTree(docker.ok("image", "inspect", image)).get(0);
+        var labels = original.path("Config").path("Labels");
+        assertEquals(revision, labels.path("org.opencontainers.image.revision").asText());
+        assertEquals("https://github.com/zhzhlit/java-from-zero-to-mastery",
+                labels.path("org.opencontainers.image.source").asText());
+        Path archive = work.resolve("service-image.tar");
+        docker.ok("image", "save", "--output", archive.toString(), image);
+        assertTrue(Files.size(archive) > 0);
+        docker.ok("image", "rm", image);
+        docker.ok("image", "load", "--input", archive.toString());
+        var restored = JSON.readTree(docker.ok("image", "inspect", image)).get(0);
+        assertEquals(original.path("Id").asText(), restored.path("Id").asText());
+        try (var container = new RunningContainer("Delivered image")) {
+            container.awaitReady();
+            assertEquals(200, container.get("/api/courses").statusCode());
+            assertEquals("10001", docker.ok("exec", container.name, "id", "-u").strip());
+        }
     }
 
     @Test

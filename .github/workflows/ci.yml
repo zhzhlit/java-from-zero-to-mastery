@@ -49,4 +49,66 @@ jobs:
         run: npm run check:links --prefix website
       - name: Build documentation
         run: npm run docs:build --prefix website
+      - name: Export revision-tagged service image
+        timeout-minutes: 5
+        env:
+          REVISION: ${{ github.sha }}
+        run: |
+          image="java-mastery-service:${REVISION}"
+          docker build --build-arg "VCS_REF=${REVISION}" --tag "$image" exercises/service-health-basics/solution
+          mkdir -p target/image-delivery
+          docker image inspect --format '{{.Id}}' "$image" > target/image-delivery/image-id.txt
+          docker image save --output target/image-delivery/service-image.tar "$image"
+          cd target/image-delivery
+          sha256sum service-image.tar > service-image.tar.sha256
+      - name: Upload service image archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: service-image-${{ github.sha }}
+          path: target/image-delivery/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  verify-delivery:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      REVISION: ${{ github.sha }}
+    steps:
+      - name: Download verified service image
+        uses: actions/download-artifact@v4
+        with:
+          name: service-image-${{ github.sha }}
+          path: delivery
+      - name: Verify and run delivered image without rebuilding
+        working-directory: delivery
+        run: |
+          sha256sum --check service-image.tar.sha256
+          docker image load --input service-image.tar
+          image="java-mastery-service:${REVISION}"
+          expected_id="$(cat image-id.txt)"
+          test "$(docker image inspect --format '{{.Id}}' "$image")" = "$expected_id"
+          test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")" = "$REVISION"
+          container="$(docker run --detach --read-only --tmpfs /tmp:rw,nosuid,nodev,size=64m --cap-drop ALL --security-opt no-new-privileges --memory 512m --cpus 1 --pids-limit 128 --publish 127.0.0.1::8080 --env LEARNING_TITLE="Delivered image" "$image")"
+          cleanup() {
+            result=$?
+            docker logs "$container" || result=1
+            docker rm --force "$container" >/dev/null || result=1
+            exit "$result"
+          }
+          trap cleanup EXIT
+          test "$(docker exec "$container" id -u)" = "10001"
+          port="$(docker container inspect --format '{{(index (index .NetworkSettings.Ports "8080/tcp") 0).HostPort}}' "$container")"
+          ready=false
+          for attempt in $(seq 1 40); do
+            if curl --fail --silent --max-time 2 "http://127.0.0.1:${port}/actuator/health/readiness" | jq --exit-status '.status == "UP"' >/dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          test "$ready" = true
+          curl --fail --silent --max-time 2 "http://127.0.0.1:${port}/api/courses" | jq --exit-status 'length == 1 and .[0].id == 1 and .[0].title == "Delivered image"'
 

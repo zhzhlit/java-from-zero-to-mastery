@@ -54,4 +54,4 @@ mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
 - 运行时应用为什么不需要迁移账号的密码？
 - 为什么通过所有测试也不能证明生产迁移可回滚？
 
-下一步按[学习路线](../../roadmap/index.md)进入构建镜像与持续交付。
+下一步进入[构建镜像与归档交付](./07-image-delivery.md)，验证已构建产物在独立环境中的运行。

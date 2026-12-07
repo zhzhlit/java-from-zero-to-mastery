@@ -4,7 +4,7 @@
 
 ## 任务与验证
 
-starter 已提供应用、只读课程入口、配置属性和探针配置；依次完成就绪状态、优雅停机、exec JAR 和非 root 镜像。23 项测试在五个测试类上分别 `@Disabled`，完成后移除对应标记。solution 默认运行普通测试 14 项及 JAR 集成测试 6 项；另外 3 项真实容器测试由 container-it profile 显式启用。
+starter 已提供应用、只读课程入口、配置属性和探针配置；依次完成就绪状态、优雅停机、exec JAR、非 root 镜像和源码追溯标签。24 项测试在五个测试类上分别 `@Disabled`；归档用例还保留方法级标记，便于先完成上一章的容器练习，补齐本章标签后再移除该方法标记。solution 默认运行普通测试 14 项及 JAR 集成测试 6 项；另外 4 项真实容器测试由 container-it profile 显式启用。
 
 ```bash
 mvn -B -pl exercises/service-health-basics/starter -am test
@@ -78,7 +78,7 @@ solution 的 spring-boot-maven-plugin 使用仓库既有 Boot 版本，repackage
 
 ```bash
 mvn -B -pl exercises/service-health-basics/solution -am clean verify
-java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.5-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
+java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.6-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
 ```
 
 不再需要手动拼接运行时依赖；仍需 Java 21。服务维持回环地址绑定、健康端点最小暴露和前章优雅停机配置。打包不等于完成生产加固或漏洞修复。
@@ -88,7 +88,7 @@ CourseDisplayProperties 使用已有 @ConfigurationPropertiesScan 模式绑定 l
 Unix 环境变量示例（Windows 使用终端自己的环境变量语法）：
 
 ```bash
-LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.5-SNAPSHOT-exec.jar --server.port=18080
+LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.6-SNAPSHOT-exec.jar --server.port=18080
 ```
 
 外部 application.properties 可放在启动工作目录中，内容例如 learning.title=From file。只使用自己控制的配置目录，注意工作目录会影响文件发现；不要把不可信上传文件当作应用配置。对本章验证的来源，命令行高于环境变量，环境变量高于外部文件，外部文件高于包内默认值。这不是整个 Spring 配置优先级表。
@@ -141,7 +141,7 @@ mvn -B -pl exercises/service-health-basics/solution -am clean verify -Pcontainer
 
 普通 verify 不要求 Docker，容器用例明确标为未启用；启用 profile 后，引擎不可达、镜像构建或运行失败都会使构建失败，不静默跳过。CI 单独执行这个 profile，不能用普通测试通过代替容器验证。
 
-3 项用例覆盖实际 UID/Java PID 1 与 HTTP 配置、只读根文件系统和受限运行参数、SIGTERM 与关闭日志。测试随机映射本机端口，使用唯一镜像标签和容器名；只删除自己创建的容器/标签，不 prune，也不重置 Docker context。基础镜像和构建缓存可以保留。失败时保留测试临时输出供定位。
+4 项用例覆盖实际 UID/Java PID 1 与 HTTP 配置、只读根文件系统和受限运行参数、SIGTERM 与关闭日志，以及下节镜像归档后的恢复运行。测试随机映射本机端口，使用唯一镜像标签和容器名；只删除自己创建的容器/标签，不 prune，也不重置 Docker context。基础镜像和构建缓存可以保留。失败时保留测试临时输出供定位。
 
 Docker stop 的等待窗口应留出关闭余量；Java 正常处理 SIGTERM 后退出码可能为 143，不能只看非零就断言未执行关闭。本例同时检查关闭日志及非 OOM 状态，不把强制删除当作正常停机证据。没有内置 HEALTHCHECK，容器处于 running 也不代表应用已就绪；测试通过真实 HTTP 探针观察。
 
@@ -149,3 +149,34 @@ Docker stop 的等待窗口应留出关闭余量；Java 正常处理 SIGTERM 后
 
 - [Dockerfile 指令](https://docs.docker.com/reference/dockerfile/)
 - [Eclipse Temurin 官方镜像](https://hub.docker.com/_/eclipse-temurin)
+
+## 镜像归档与交付验证
+
+Dockerfile 接收非敏感构建参数 VCS_REF，并写入 org.opencontainers.image.revision 与 source 标签。starter 需要补上这两个 LABEL；标签是追溯声明，不是签名。普通手动构建未传参数时标为 unversioned，不能冒充某个已验证提交。
+
+下面是 Unix/macOS 本地练习，先完成 Maven 打包。在干净工作树执行，保留输出的镜像 ID。标签是可变引用；不要覆盖用户已有标签。归档包含运行时和应用包，不应包含密码或外部配置。
+
+```bash
+revision="$(git rev-parse HEAD)"
+image="java-mastery-service:${revision}"
+docker build --build-arg "VCS_REF=${revision}" --tag "$image" exercises/service-health-basics/solution
+mkdir -p target/image-delivery
+docker image inspect --format '{{.Id}}' "$image" > target/image-delivery/image-id.txt
+docker image save --output target/image-delivery/service-image.tar "$image"
+cd target/image-delivery
+shasum -a 256 service-image.tar > service-image.tar.sha256
+shasum -a 256 --check service-image.tar.sha256
+docker image load --input service-image.tar
+docker image inspect --format '{{.Id}}' "$image"
+cat image-id.txt
+```
+
+Linux/CI 使用 sha256sum；校验失败必须停止，不能跳过后直接 load。确认镜像 ID 一致后，再按前面的受限容器参数启动并请求 readiness 和课程 API。实际加载不要求重编译 Java 或重新构建镜像。运行平台必须与归档镜像平台匹配，本地 ARM64 归档不能据此当作 AMD64 镜像使用。
+
+新增的真实容器用例在临时目录 save，删除自己的唯一标签，再 load，核对镜像 ID 和 revision/source 标签后启动恢复镜像，检查 UID 10001、探针和课程接口。不对用户已有镜像执行 rm。
+
+CI 先完成 Maven、容器、Compose、运行冒烟及文档验证，再按 github.sha 构建、保存 tar、SHA-256 和镜像 ID。upload-artifact 保存 7 天；verify-delivery 作业依赖 verify，下载同一归档，严格校验 SHA-256、ID 和 revision，再启动受限容器检查 HTTP，不 checkout 或重建源码。PR 的 github.sha 通常是待验证的合并提交，不一定等于来源分支 HEAD；以工作流 checkout 的提交为准。
+
+制品校验只检测归档变化，不证明发布者可信、完成漏洞扫描或可复现构建；不把本地 image ID 当成 registry manifest digest。固定 SHA 标签也不会使 Docker 标签本身不可变。本章不自动推送镜像仓库、不接触部署凭证、不发布生产服务，不能把 Git push 或上传制品称作部署完成。
+
+课程见 [构建镜像与归档交付](../../docs/zh-CN/guide/08-microservices-cloud-native/07-image-delivery.md)。

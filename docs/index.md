@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations
+      link: /zh-CN/guide/08-microservices-cloud-native/07-image-delivery
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 通过独立 Flyway 服务管理数据库版本，验证带数据升级、显式 baseline 与失败阻断。
-    link: /zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations
+    details: 从探针、容器和数据库迁移进入镜像归档，验证同一构建产物的独立加载与运行。
+    link: /zh-CN/guide/08-microservices-cloud-native/07-image-delivery
 ---
