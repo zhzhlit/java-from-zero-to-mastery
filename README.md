@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.8.7。已经提供从第一个程序到服务指标与可观测性的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供探针、停机、容器、迁移、归档交付和低基数指标练习。
+> 当前学习版本：v0.8.8。已经提供从第一个程序到 Prometheus 采集与查询的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供探针、容器、迁移、归档交付、低基数指标及真实采集验证。
 
 ## 三条学习主线
 
@@ -275,6 +275,12 @@ mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
 mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am verify
 ```
 
+验证真实 Prometheus 采集、查询与故障恢复（需要 Docker/Compose）：
+
+```bash
+mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
+```
+
 验证主项目命令行课程管理：
 
 ```bash
@@ -369,6 +375,7 @@ npm run docs:build --prefix website
 - [Flyway 与数据库版本迁移](docs/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations.md)
 - [构建镜像与归档交付](docs/zh-CN/guide/08-microservices-cloud-native/07-image-delivery.md)
 - [服务指标与低基数标签](docs/zh-CN/guide/08-microservices-cloud-native/08-service-metrics.md)
+- [Prometheus 采集与查询](docs/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)

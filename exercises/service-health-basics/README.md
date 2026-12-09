@@ -78,7 +78,7 @@ solution 的 spring-boot-maven-plugin 使用仓库既有 Boot 版本，repackage
 
 ```bash
 mvn -B -pl exercises/service-health-basics/solution -am clean verify
-java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.7-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
+java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.8-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
 ```
 
 不再需要手动拼接运行时依赖；仍需 Java 21。服务维持回环地址绑定、健康端点最小暴露和前章优雅停机配置。打包不等于完成生产加固或漏洞修复。
@@ -88,7 +88,7 @@ CourseDisplayProperties 使用已有 @ConfigurationPropertiesScan 模式绑定 l
 Unix 环境变量示例（Windows 使用终端自己的环境变量语法）：
 
 ```bash
-LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.7-SNAPSHOT-exec.jar --server.port=18080
+LEARNING_TITLE="From environment" java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.8-SNAPSHOT-exec.jar --server.port=18080
 ```
 
 外部 application.properties 可放在启动工作目录中，内容例如 learning.title=From file。只使用自己控制的配置目录，注意工作目录会影响文件发现；不要把不可信上传文件当作应用配置。对本章验证的来源，命令行高于环境变量，环境变量高于外部文件，外部文件高于包内默认值。这不是整个 Spring 配置优先级表。

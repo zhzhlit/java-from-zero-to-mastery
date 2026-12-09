@@ -4,10 +4,13 @@
     <parent>
         <groupId>io.github.javamastery</groupId>
         <artifactId>exercises</artifactId>
-        <version>0.8.7-SNAPSHOT</version>
+        <version>0.8.8-SNAPSHOT</version>
     </parent>
     <artifactId>service-metrics-basics-exercises</artifactId>
     <packaging>pom</packaging>
+    <properties>
+        <prometheus.it.enabled>false</prometheus.it.enabled>
+    </properties>
     <modules>
         <module>starter</module>
         <module>solution</module>

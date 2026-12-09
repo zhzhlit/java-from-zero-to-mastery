@@ -1,0 +1,46 @@
+services:
+  app:
+    build: .
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8080
+      MANAGEMENT_SERVER_ADDRESS: 0.0.0.0
+      MANAGEMENT_SERVER_PORT: 9091
+    ports:
+      - "127.0.0.1:${LEARNING_HTTP_PORT:-18082}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1
+    pids_limit: 128
+    stop_grace_period: 10s
+  prometheus:
+    build: ./prometheus
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --storage.tsdb.retention.time=2h
+      - --storage.tsdb.retention.size=128MB
+      - --web.listen-address=0.0.0.0:9090
+    depends_on:
+      app:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${LEARNING_PROMETHEUS_PORT:-19090}:9090"
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 128
+    volumes:
+      - prometheus-data:/prometheus
+volumes:
+  prometheus-data:

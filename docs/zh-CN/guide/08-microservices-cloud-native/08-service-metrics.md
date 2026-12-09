@@ -57,4 +57,4 @@ Prometheus 输出是真实 exporter 的格式，不固定返回演示文本。�
 - 业务 Timer 与 HTTP Timer 的耗时范围有何区别？
 - 为什么管理端口的 health UP 不能代替业务 HTTP 检查？
 
-下一步按[学习路线](../../roadmap/index.md)进入 Prometheus 采集与查询，将 scrape 快照连成可分析的时间序列。
+下一步进入 [Prometheus 采集与查询](./09-prometheus-scraping.md)，将 scrape 快照连成可分析的时间序列。
