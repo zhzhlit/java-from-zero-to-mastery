@@ -82,4 +82,4 @@ mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
 - 为什么规则测试通过仍需要真实 API 集成测试？
 - 为什么 firing 不能证明通知送达？
 
-下一步按 [学习路线](../../roadmap/index.md)进入链路追踪与上下文传播。
+下一步学习 [链路追踪与上下文传播](./11-trace-context-propagation.md)。

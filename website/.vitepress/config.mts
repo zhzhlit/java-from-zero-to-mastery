@@ -268,7 +268,8 @@ export default defineConfig({
           { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' },
           { text: '服务指标与低基数标签', link: '/zh-CN/guide/08-microservices-cloud-native/08-service-metrics' },
           { text: 'Prometheus 采集与查询', link: '/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping' },
-          { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' }
+          { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' },
+          { text: '链路追踪与上下文传播', link: '/zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation' }
         ]
       },
       {
@@ -306,6 +307,7 @@ export default defineConfig({
           { text: 'Java 高级综合复盘练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced-basics-review' },
           { text: '健康检查与就绪状态练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics' },
           { text: '服务指标与可观测性练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-metrics-basics' },
+          { text: '链路追踪与上下文传播练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-tracing-basics' },
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/compose-postgres-basics' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
@@ -554,7 +556,8 @@ export default defineConfig({
             { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' },
             { text: '服务指标与低基数标签', link: '/zh-CN/guide/08-microservices-cloud-native/08-service-metrics' },
             { text: 'Prometheus 采集与查询', link: '/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping' },
-            { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' }
+            { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' },
+            { text: '链路追踪与上下文传播', link: '/zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation' }
           ]
         },
         {

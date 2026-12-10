@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules
+      link: /zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 用 Prometheus 采集低基数指标，查询计数与速率，验证告警等待、触发与恢复。
-    link: /zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules
+    details: 从指标与告警进入跨服务追踪，验证 W3C 上下文、span 父子关系和请求隔离。
+    link: /zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation
 ---
