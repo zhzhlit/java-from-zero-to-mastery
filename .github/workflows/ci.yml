@@ -39,7 +39,7 @@ jobs:
         run: mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it
       - name: Verify Compose PostgreSQL persistence and Flyway migrations
         run: mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
-      - name: Verify Prometheus scraping and queries
+      - name: Verify Prometheus scraping, queries and alert rules
         timeout-minutes: 10
         run: mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
       - name: Run middleware review runtime smoke test

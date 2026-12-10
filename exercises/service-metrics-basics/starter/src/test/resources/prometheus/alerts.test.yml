@@ -1,0 +1,79 @@
+rule_files:
+  - /etc/prometheus/alerts.yml
+evaluation_interval: 1s
+tests:
+  - name: healthy target
+    interval: 1s
+    input_series:
+      - series: 'up{job="course-service",instance="app:9091"}'
+        values: '1+0x10'
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: CourseServiceDown
+        exp_alerts: []
+  - name: short outage stays below the for duration
+    interval: 1s
+    input_series:
+      - series: 'up{job="course-service",instance="app:9091"}'
+        values: '1 0 0 0 1 1 1 1 1'
+    alert_rule_test:
+      - eval_time: 3s
+        alertname: CourseServiceDown
+        exp_alerts: []
+      - eval_time: 8s
+        alertname: CourseServiceDown
+        exp_alerts: []
+  - name: sustained outage fires at the boundary
+    interval: 1s
+    input_series:
+      - series: 'up{job="course-service",instance="app:9091"}'
+        values: '1 0 0 0 0 0 0 0 0'
+    alert_rule_test:
+      - eval_time: 4s
+        alertname: CourseServiceDown
+        exp_alerts: []
+      - eval_time: 5s
+        alertname: CourseServiceDown
+        exp_alerts:
+          - exp_labels:
+              job: course-service
+              instance: app:9091
+              severity: warning
+            exp_annotations:
+              summary: Course service target is down
+              description: Prometheus cannot scrape app:9091.
+  - name: recovery clears the firing alert
+    interval: 1s
+    input_series:
+      - series: 'up{job="course-service",instance="app:9091"}'
+        values: '1 0 0 0 0 0 1 1 1'
+    alert_rule_test:
+      - eval_time: 5s
+        alertname: CourseServiceDown
+        exp_alerts:
+          - exp_labels:
+              job: course-service
+              instance: app:9091
+              severity: warning
+            exp_annotations:
+              summary: Course service target is down
+              description: Prometheus cannot scrape app:9091.
+      - eval_time: 6s
+        alertname: CourseServiceDown
+        exp_alerts: []
+  - name: missing series is not a zero sample
+    interval: 1s
+    input_series: []
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: CourseServiceDown
+        exp_alerts: []
+  - name: unrelated jobs do not trigger the course alert
+    interval: 1s
+    input_series:
+      - series: 'up{job="unrelated",instance="other:9091"}'
+        values: '0+0x10'
+    alert_rule_test:
+      - eval_time: 10s
+        alertname: CourseServiceDown
+        exp_alerts: []

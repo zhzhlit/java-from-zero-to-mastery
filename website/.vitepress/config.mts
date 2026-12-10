@@ -267,7 +267,8 @@ export default defineConfig({
           { text: 'Flyway 与数据库版本迁移', link: '/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations' },
           { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' },
           { text: '服务指标与低基数标签', link: '/zh-CN/guide/08-microservices-cloud-native/08-service-metrics' },
-          { text: 'Prometheus 采集与查询', link: '/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping' }
+          { text: 'Prometheus 采集与查询', link: '/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping' },
+          { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' }
         ]
       },
       {
@@ -552,7 +553,8 @@ export default defineConfig({
             { text: 'Flyway 与数据库版本迁移', link: '/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations' },
             { text: '构建镜像与归档交付', link: '/zh-CN/guide/08-microservices-cloud-native/07-image-delivery' },
             { text: '服务指标与低基数标签', link: '/zh-CN/guide/08-microservices-cloud-native/08-service-metrics' },
-            { text: 'Prometheus 采集与查询', link: '/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping' }
+            { text: 'Prometheus 采集与查询', link: '/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping' },
+            { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' }
           ]
         },
         {

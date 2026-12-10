@@ -159,6 +159,71 @@ class PrometheusScrapingIT {
         awaitUp(1);
     }
 
+    @Test
+    void validatesAlertRulesWithDeterministicPromtoolFixtures() throws Exception {
+        ok(true, "exec", "-T", "prometheus", "promtool", "check", "rules", "/etc/prometheus/alerts.yml");
+        Path fixture = work.resolve("alerts.test.yml");
+        try (var input = getClass().getResourceAsStream("/prometheus/alerts.test.yml")) {
+            assertNotNull(input);
+            Files.copy(input, fixture);
+        }
+        assertTrue(fixture.toFile().setReadable(true, false));
+        ok(true, "cp", fixture.toString(), "prometheus:/tmp/alerts.test.yml");
+        ok(true, "exec", "-T", "prometheus", "promtool", "test", "rules", "/tmp/alerts.test.yml");
+    }
+
+    @Test
+    void persistentScrapeFailureGoesPendingThenFiringAndResolves() throws Exception {
+        awaitUp(1);
+        awaitNoAlerts();
+        try {
+            ok(true, "stop", "app");
+            awaitUp(0);
+            awaitAlertState("pending");
+            awaitAlertState("firing");
+        } finally {
+            ok(true, "start", "app");
+            appPort = publishedPort("app", "8080/tcp");
+            awaitUp(1);
+            awaitNoAlerts();
+        }
+    }
+
+    @Test
+    void businessNotFoundDoesNotTriggerScrapeFailureAlert() throws Exception {
+        awaitUp(1);
+        awaitNoAlerts();
+        assertEquals(404, get(appPort, "/api/courses/987654321").statusCode());
+        waitFor().during(Duration.ofSeconds(6)).atMost(Duration.ofSeconds(12)).untilAsserted(() -> {
+            assertEquals(1, vectorValue(query(UP)));
+            assertTrue(alerts().isEmpty());
+        });
+    }
+
+    private JsonNode alerts() throws Exception {
+        var alerts = prometheus("/api/v1/alerts").path("data").path("alerts");
+        assertTrue(alerts.isArray(), alerts.toString());
+        return alerts;
+    }
+
+    private void awaitNoAlerts() {
+        waitFor().untilAsserted(() -> assertTrue(alerts().isEmpty()));
+    }
+
+    private void awaitAlertState(String state) {
+        waitFor().untilAsserted(() -> {
+            var alerts = alerts();
+            assertEquals(1, alerts.size(), alerts.toString());
+            var alert = alerts.get(0);
+            assertEquals("CourseServiceDown", alert.path("labels").path("alertname").asText());
+            assertEquals("course-service", alert.path("labels").path("job").asText());
+            assertEquals("app:9091", alert.path("labels").path("instance").asText());
+            assertEquals("warning", alert.path("labels").path("severity").asText());
+            assertEquals(state, alert.path("state").asText());
+            assertEquals("Prometheus cannot scrape app:9091.", alert.path("annotations").path("description").asText());
+        });
+    }
+
     private org.awaitility.core.ConditionFactory waitFor() {
         return await().pollInterval(Duration.ofMillis(200)).atMost(Duration.ofSeconds(40))
                 .ignoreExceptionsMatching(error -> error instanceof IOException);

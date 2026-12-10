@@ -56,9 +56,9 @@ mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-ba
 mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
 ```
 
-默认 12 项测试不依赖 Docker，5 项采集测试只有显式 profile 启用。它们运行真实 Prometheus，通过 JSON API 验证采集目标、计数/rate/范围数据、低基数标签、停机恢复以及容器重建后的历史查询。端口和项目名随机隔离，轮询有界，不以固定等待时间代替状态。
+默认 12 项测试不依赖 Docker，本章的 5 项采集测试只有显式 profile 启用。它们运行真实 Prometheus，通过 JSON API 验证采集目标、计数/rate/范围数据、低基数标签、停机恢复以及容器重建后的历史查询；模块另含下一章的 3 项告警测试。端口和项目名随机隔离，轮询有界，不以固定等待时间代替状态。
 
-手动运行、查询与清理命令见模块 README。测试成功不是生产安全、容量或多平台运行保证；本章不提供 Grafana、告警规则、远程写入或备份恢复。
+手动运行、查询与清理命令见模块 README。测试成功不是生产安全、容量或多平台运行保证；告警规则见下一章，本章不提供 Grafana、远程写入或备份恢复。
 
 ## 复习与下一步
 
@@ -67,4 +67,4 @@ mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
 - 为什么查询 step 不是抓取间隔？
 - 为什么保留了 TSDB 历史，应用累计计数仍可能重置？
 
-下一步按[学习路线](../../roadmap/index.md)进入告警规则与验证，为已观测到的状态定义可检验的规则。
+下一步学习 [Prometheus 告警规则与验证](./10-prometheus-alert-rules.md)，为已观测到的状态定义可检验的规则。

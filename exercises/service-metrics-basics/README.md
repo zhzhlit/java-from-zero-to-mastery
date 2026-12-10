@@ -4,13 +4,13 @@
 
 ## 任务与验证
 
-starter 已提供只读课程、Controller、两个固定 outcome Timer 和双端口配置；先补全 CourseCatalog.find 的计时，再将 prometheus/prometheus.yml 的 metrics_path 改为本应用的 Actuator scrape 路径。不将 id、标题或查询参数写入标签。按学习进度移除两个基础测试类和 PrometheusScrapingIT 的 @Disabled。
+starter 已提供只读课程、Controller、两个固定 outcome Timer 和双端口配置；先补全 CourseCatalog.find 的计时，再将 prometheus/prometheus.yml 的 metrics_path 改为本应用的 Actuator scrape 路径，最后修正 prometheus/alerts.yml 中目标不可抓取的判断。不将 id、标题或查询参数写入标签。按学习进度移除两个基础测试类和 PrometheusScrapingIT 的 @Disabled。
 
-solution 默认运行 5 项 registry 单元测试和 7 项真实 HTTP 测试，另有 prometheus-it profile 启用的 5 项真实采集测试。默认验证不需要 Docker 或外部 Prometheus：
+solution 默认运行 5 项 registry 单元测试和 7 项真实 HTTP 测试，另有 prometheus-it profile 启用的 8 项采集与告警测试。默认验证不需要 Docker 或外部 Prometheus：
 
 ```bash
 mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am clean verify
-java -jar exercises/service-metrics-basics/solution/target/service-metrics-basics-solution-0.8.8-SNAPSHOT-exec.jar --server.port=18082 --management.server.port=19092
+java -jar exercises/service-metrics-basics/solution/target/service-metrics-basics-solution-0.8.9-SNAPSHOT-exec.jar --server.port=18082 --management.server.port=19092
 ```
 
 端口占用时选择其他空闲端口，两端口必须不同。等终端报告两个服务器启动后，在另一终端执行：
@@ -41,7 +41,7 @@ curl -i http://127.0.0.1:18082/actuator/prometheus
 
 双端口与回环绑定不是鉴权。当前服务没有管理端认证/TLS，同机进程仍可读取指标；不要直接改成公网绑定。生产采集需要独立审查网络策略、TLS、认证与数据泄漏风险，容器里的 127.0.0.1 也不是其他容器可直接访问的地址。
 
-管理端口的健康不保证业务端口或业务链路正常，仍需业务 HTTP 检查。直接运行 JAR 只导出 scrape，下面的可选 Compose 才启动 Prometheus；不安装主机级服务，不提供 Grafana、告警、分布式 tracing 或生产可观测性平台。
+管理端口的健康不保证业务端口或业务链路正常，仍需业务 HTTP 检查。直接运行 JAR 只导出 scrape，下面的可选 Compose 才启动 Prometheus；不安装主机级服务，不提供 Grafana、Alertmanager、通知投递、分布式 tracing 或生产可观测性平台。
 
 ## 测试覆盖
 
@@ -55,13 +55,13 @@ SpringBootTest 默认不自动配置非内存 registry，HTTP 测试显式使用
 
 ## Prometheus 采集与查询
 
-使用官方 Prometheus v3.16.0 固定多架构摘要，配置复制进镜像，不挂载宿主目录或 Docker socket。应用仍以 UID 10001 运行，两个容器使用只读根文件系统、资源上限和最小权限；Prometheus 仅在项目命名卷写入 TSDB。
+使用官方 Prometheus v3.16.0 固定多架构摘要，配置复制进镜像，不挂载宿主目录或 Docker socket。应用仍以 UID 10001 运行，两个容器使用只读根文件系统、资源上限和最小权限；Prometheus 在项目命名卷写入 TSDB，/tmp 使用有限大小的 tmpfs。
 
 ```bash
 mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
 ```
 
-显式 profile 要求可用的 Docker CLI、Compose、Linux 引擎和镜像来源；缺少环境直接失败，不用假设跳过冒充成功。测试使用唯一项目名和随机回环端口，promtool 校验配置后验证 5 项场景：目标和端口隔离、计数/rate/范围查询、低基数标签、目标停机恢复、Prometheus 容器重建后的历史数据。最后只清理自己的容器、卷和本地镜像标签，不执行 prune；失败日志保留在 JUnit 临时目录。
+显式 profile 要求可用的 Docker CLI、Compose、Linux 引擎和镜像来源；缺少环境直接失败，不用假设跳过冒充成功。测试使用唯一项目名和随机回环端口，promtool 校验配置后验证 5 项采集场景：目标和端口隔离、计数/rate/范围查询、低基数标签、目标停机恢复、Prometheus 容器重建后的历史数据；另有 3 项告警测试，见下节。最后只清理自己的容器、卷和本地镜像标签，不执行 prune；失败日志保留在 JUnit 临时目录。
 
 随机宿主端口可能在 stop/start 后重新分配，测试恢复应用后通过 inspect 重新获取映射，不继续访问旧端口，也不改用固定端口隐藏问题。
 
@@ -93,3 +93,26 @@ TSDB 使用项目命名卷，保留时间 2 小时、保留大小 128MB 是练�
 Prometheus UI/API 没有认证或 TLS，只面向本机教学，不应改成公网发布。Docker 网络和不发布管理端口不是认证，Docker 管理员及可加入该网络的其他容器仍可访问。此例不提供 HA、跨版本迁移或生产容量/安全保证。
 
 后续见 [Prometheus 采集与查询](../../docs/zh-CN/guide/08-microservices-cloud-native/09-prometheus-scraping.md)。
+
+## 告警规则与验证
+
+prometheus.yml 通过 rule_files 加载 alerts.yml，每秒评估。CourseServiceDown 使用 `up{job="course-service"} == 0`，持续 4 秒后从 pending 进入 firing；下一次健康评估解除。不使用 `== bool 0`：告警根据返回向量是否包含元素触发，而不是根据元素值是否为 1。2 秒抓取、1 秒评估和 4 秒等待都只用于教学。
+
+8 项集成测试中的 3 项新增验证分别是：promtool 确定性规则测试、真实 API 的 pending/firing/解除、业务 404 不触发抓取失败告警。promtool 的 6 组输入覆盖健康、短暂中断、持续中断、恢复、缺失序列、无关 job；同时核对阈值时间和告警标签/注解。测试数据在 src/test/resources/prometheus/alerts.test.yml，运行时复制到容器 /tmp，不打入发布镜像。
+
+手动启动上节 Compose 后可检查：
+
+```bash
+docker compose --project-name java-mastery-metrics exec -T prometheus promtool check rules /etc/prometheus/alerts.yml
+curl http://127.0.0.1:19090/api/v1/alerts
+docker compose --project-name java-mastery-metrics stop app
+curl --get --data-urlencode 'query=up{job="course-service"}' http://127.0.0.1:19090/api/v1/query
+curl http://127.0.0.1:19090/api/v1/alerts
+docker compose --project-name java-mastery-metrics start app
+```
+
+状态变化取决于抓取与评估，单次请求可能仍看到旧状态；按状态再次查询，不把固定 sleep 当成验证。start 后随机端口可能变化，手动配置默认固定端口则不受影响。
+
+规则只处理仍被发现的目标抓取失败。目标从配置移除或时间序列缺失不会被 `up == 0` 捕获，空向量不代表业务健康；本阶段未实现 absent 类告警。业务 404 也不等于抓取失败。firing 仅是 Prometheus 规则状态，不代表通知已送达；没有配置 Alertmanager、邮件或消息通知。
+
+课程见 [Prometheus 告警规则与验证](../../docs/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules.md)。
