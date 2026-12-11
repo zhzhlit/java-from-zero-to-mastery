@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery
+      link: /zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从指标、告警和追踪进入调用保护，验证预算、并发隔离、熔断开路和半开恢复。
-    link: /zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery
+    details: 从可观测性与调用保护进入交付验证，将 Java、文档、容器与镜像交付汇总为严格门禁。
+    link: /zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates
 ---

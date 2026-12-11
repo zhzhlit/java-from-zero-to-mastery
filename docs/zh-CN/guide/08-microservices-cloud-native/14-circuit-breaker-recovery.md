@@ -71,4 +71,4 @@ starter 对应的 35 项测试默认禁用，但需要编译成功。测试不�
 
 熔断不终止已有请求、不代替业务幂等、不修复下游，也不承诺远端工作已随客户端取消。不要自动重试 CallNotPermittedException 或用伪造成功响应掩盖 OPEN。本例没有接入生产指标、告警或跨重试 tracing。
 
-下一步按 [学习路线](../../roadmap/index.md)进入 CI 分层验证与构建门禁。
+下一步学习 [CI 分层验证与构建门禁](./15-layered-ci-gates.md)。

@@ -9,8 +9,44 @@ permissions:
   contents: read
 
 jobs:
-  verify:
+  verify-java:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Verify Java without external services
+        run: mvn -B clean verify
+
+  verify-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - name: Install website dependencies
+        run: npm ci --prefix website
+      - name: Test CI gate contracts
+        run: npm run test:ci --prefix website
+      - name: Check CI workflow structure
+        run: npm run check:ci --prefix website
+      - name: Check documentation links
+        run: npm run check:links --prefix website
+      - name: Build documentation
+        run: npm run docs:build --prefix website
+
+  verify-containers:
+    needs: verify-java
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
     services:
       redis:
         image: redis:7.4-alpine
@@ -28,13 +64,8 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-          cache: npm
-          cache-dependency-path: website/package-lock.json
-      - name: Verify Java
-        run: mvn -B verify -Predis-it
+      - name: Verify Redis integrations
+        run: mvn -B -pl exercises/redis-cache/solution,exercises/message-queue-basics/solution,exercises/middleware-basics-review/solution -am verify -Predis-it
       - name: Verify container image and non-root runtime
         run: mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it
       - name: Verify Compose PostgreSQL persistence and Flyway migrations
@@ -46,12 +77,6 @@ jobs:
         run: |
           mvn -B -pl exercises/middleware-basics-review/solution -am package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
           java -cp 'exercises/middleware-basics-review/solution/target/classes:exercises/middleware-basics-review/solution/target/dependency/*' io.github.javamastery.exercises.middleware.MiddlewareReviewDemo
-      - name: Install website dependencies
-        run: npm ci --prefix website
-      - name: Check documentation links
-        run: npm run check:links --prefix website
-      - name: Build documentation
-        run: npm run docs:build --prefix website
       - name: Export revision-tagged service image
         timeout-minutes: 5
         env:
@@ -74,7 +99,7 @@ jobs:
           retention-days: 7
 
   verify-delivery:
-    needs: verify
+    needs: verify-containers
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -114,4 +139,19 @@ jobs:
           done
           test "$ready" = true
           curl --fail --silent --max-time 2 "http://127.0.0.1:${port}/api/courses" | jq --exit-status 'length == 1 and .[0].id == 1 and .[0].title == "Delivered image"'
+
+  verify:
+    needs: [verify-java, verify-docs, verify-containers, verify-delivery]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Require every validation job to succeed
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node exercises/ci-quality-gates/solution/require-success.mjs
 
