@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.8.14 已提供以下连续学习内容：
+v0.8.15 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -110,5 +110,6 @@ v0.8.14 已提供以下连续学习内容：
 72. [并发隔离与快速失败](../guide/08-microservices-cloud-native/13-bulkhead-fail-fast.md)
 73. [熔断与半开恢复](../guide/08-microservices-cloud-native/14-circuit-breaker-recovery.md)
 74. [CI 分层验证与构建门禁](../guide/08-microservices-cloud-native/15-layered-ci-gates.md)
+75. [CI 失败证据与诊断](../guide/08-microservices-cloud-native/16-ci-failure-evidence.md)
 
-Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、容器、迁移、交付、可观测性、调用保护及 CI 分层门禁练习，下一步进入 CI 失败证据与诊断；生产部署随后展开。
+Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、容器、迁移、交付、可观测性、调用保护、CI 门禁及失败取证练习，下一步进入依赖审计与升级验证；生产部署随后展开。

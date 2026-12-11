@@ -46,7 +46,7 @@ npm run check:ci --prefix website
 
 solution 的 10 项测试覆盖四个必需结果、失败/取消/跳过、缺失项和 CLI 退出码；starter 相同的 10 项测试默认 test.skip，补全严格判定后移除 skip。
 
-另外 18 项契约测试解析实际 YAML，不以字符串替换冒充结构检查。固定 yaml 2.8.3，使用 YAML 1.2 并拒绝重复键；核对 Java 21、Node 22、只读权限、依赖图、四个显式集成 profile、SHA artifact 与统一门禁。测试主动注入缺失依赖、忽略失败、条件跳过、交付重建、exit 0 等错误，确认它们被拒绝。
+本章原有 18 项契约测试解析实际 YAML，不以字符串替换冒充结构检查；下一章扩展后共有 25 项契约/管道测试。固定 yaml 2.8.3，使用 YAML 1.2 并拒绝重复键；核对 Java 21、Node 22、只读权限、依赖图、四个显式集成 profile、SHA artifact 与统一门禁。测试主动注入缺失依赖、忽略失败、条件跳过、交付重建、exit 0 等错误，确认它们被拒绝。
 
 这是白名单式的项目契约，未来有意修改工作流时应同步调整并审查契约；它不是 GitHub 调度器模拟器，也不能证明远端容器或 artifact 服务实际可用。Maven 默认 verify 也不会运行这些 Node 测试，需要单独执行对应命令。
 
@@ -60,4 +60,4 @@ solution 的 10 项测试覆盖四个必需结果、失败/取消/跳过、缺�
 
 复习：为什么总门禁需要 always() 又必须检查结果？为什么 skipped 不能默认为 success？为什么跨 job 需要 artifact，而不是直接引用上一个 runner 的文件？为什么本地静态检查不能证明远端 CI 通过？
 
-下一步按 [学习路线](../../roadmap/index.md)学习 CI 失败证据与诊断。
+下一步学习 [CI 失败证据与诊断](./16-ci-failure-evidence.md)。

@@ -17,6 +17,17 @@ const needs = job => job.needs === undefined ? [] : Array.isArray(job.needs) ? j
 const hasRun = (job, command) => assert(job.steps.some(step => step.run?.trim() === command), `Missing command: ${command}`);
 const hasAction = (job, action) => job.steps.find(step => step.uses === action);
 
+export function loggedCommand(command, file) {
+  return `set -o pipefail\n${command} 2>&1 | tee target/ci-evidence/${file}`;
+}
+
+const REPORTS = {
+  'verify-java': { name: 'java-reports', path: '**/target/surefire-reports/*.txt\n**/target/failsafe-reports/*.txt', condition: '${{ failure() }}' },
+  'verify-docs': { name: 'docs-reports', path: 'target/ci-evidence/*.log', condition: '${{ failure() }}' },
+  'verify-containers': { name: 'integration-reports', path: '**/target/surefire-reports/*.txt\n**/target/failsafe-reports/*.txt', condition: '${{ failure() }}' },
+  verify: { name: 'ci-results', path: 'target/ci-evidence/ci-results.json', condition: '${{ !cancelled() }}' }
+};
+
 export function validateWorkflow(workflow) {
   assert.equal(workflow?.name, 'CI');
   assert.deepEqual(Object.keys(workflow.on).sort(), ['pull_request', 'push']);
@@ -30,9 +41,21 @@ export function validateWorkflow(workflow) {
     assert.equal(job.permissions, undefined, `${id} must inherit read-only permissions`);
     assert(job['continue-on-error'] === undefined || job['continue-on-error'] === false);
     if (id !== 'verify') assert.equal(job.if, undefined, `${id} must not be conditionally skipped`);
+    const report = REPORTS[id];
+    const uploadName = report ? `${report.name}-\${{ github.sha }}-\${{ github.run_attempt }}` : null;
+    const reportSteps = job.steps.filter(step => step.uses === 'actions/upload-artifact@v4' && step.with?.name === uploadName);
+    if (report) {
+      assert.equal(reportSteps.length, 1, `${id} must have one scoped evidence upload`);
+      const upload = reportSteps[0];
+      assert.equal(upload.if, report.condition);
+      assert.equal(upload.with.path.trim(), report.path);
+      assert.equal(upload.with['retention-days'], 3);
+      assert.equal(upload.with['if-no-files-found'], id === 'verify' ? 'error' : 'warn');
+      assert.equal(upload.run, undefined);
+    }
     for (const step of job.steps) {
       assert(step['continue-on-error'] === undefined || step['continue-on-error'] === false);
-      assert.equal(step.if, undefined, `${id} steps must not silently skip validation`);
+      if (!reportSteps.includes(step)) assert.equal(step.if, undefined, `${id} steps must not silently skip validation`);
     }
   }
 
@@ -48,9 +71,15 @@ export function validateWorkflow(workflow) {
   assert.equal(hasAction(java, 'actions/setup-java@v4')?.with['java-version'], '21');
   assert.equal(hasAction(docs, 'actions/setup-node@v4')?.with['node-version'], '22');
   hasRun(java, 'mvn -B clean verify');
-  for (const command of ['npm ci --prefix website', 'npm run test:ci --prefix website',
-    'npm run check:ci --prefix website', 'npm run check:links --prefix website', 'npm run docs:build --prefix website']) {
-    hasRun(docs, command);
+  hasRun(docs, 'mkdir -p target/ci-evidence');
+  for (const [command, file] of [
+    ['npm ci --prefix website', 'install.log'], ['npm run test:ci --prefix website', 'tests.log'],
+    ['npm run check:ci --prefix website', 'workflow.log'], ['npm run check:links --prefix website', 'links.log'],
+    ['npm run docs:build --prefix website', 'build.log']
+  ]) {
+    const run = loggedCommand(command, file);
+    hasRun(docs, run);
+    assert.equal(docs.steps.find(step => step.run?.trim() === run).shell, 'bash');
   }
 
   assert.deepEqual(needs(containers), ['verify-java']);
@@ -85,6 +114,12 @@ export function validateWorkflow(workflow) {
   const check = gate.steps.find(step => step.run === 'node exercises/ci-quality-gates/solution/require-success.mjs');
   assert(check, 'Unified gate must run the tested solution');
   assert.equal(check.env.NEEDS_JSON, '${{ toJSON(needs) }}');
+  const evidence = gate.steps.find(step => step.run === 'node exercises/ci-quality-gates/solution/write-evidence.mjs');
+  assert(evidence, 'Gate must save bounded evidence before evaluating results');
+  assert.equal(evidence.env.NEEDS_JSON, '${{ toJSON(needs) }}');
+  const evidenceUpload = gate.steps.find(step => step.with?.name === 'ci-results-${{ github.sha }}-${{ github.run_attempt }}');
+  assert(gate.steps.indexOf(evidence) < gate.steps.indexOf(check));
+  assert(gate.steps.indexOf(check) < gate.steps.indexOf(evidenceUpload));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

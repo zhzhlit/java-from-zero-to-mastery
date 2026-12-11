@@ -21,6 +21,16 @@ jobs:
           cache: maven
       - name: Verify Java without external services
         run: mvn -B clean verify
+      - name: Upload failed Java test reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-reports-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            **/target/surefire-reports/*.txt
+            **/target/failsafe-reports/*.txt
+          if-no-files-found: warn
+          retention-days: 3
 
   verify-docs:
     runs-on: ubuntu-latest
@@ -32,16 +42,41 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: website/package-lock.json
+      - name: Prepare diagnostic directory
+        run: mkdir -p target/ci-evidence
       - name: Install website dependencies
-        run: npm ci --prefix website
+        shell: bash
+        run: |
+          set -o pipefail
+          npm ci --prefix website 2>&1 | tee target/ci-evidence/install.log
       - name: Test CI gate contracts
-        run: npm run test:ci --prefix website
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run test:ci --prefix website 2>&1 | tee target/ci-evidence/tests.log
       - name: Check CI workflow structure
-        run: npm run check:ci --prefix website
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run check:ci --prefix website 2>&1 | tee target/ci-evidence/workflow.log
       - name: Check documentation links
-        run: npm run check:links --prefix website
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run check:links --prefix website 2>&1 | tee target/ci-evidence/links.log
       - name: Build documentation
-        run: npm run docs:build --prefix website
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run docs:build --prefix website 2>&1 | tee target/ci-evidence/build.log
+      - name: Upload failed documentation checks
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: docs-reports-${{ github.sha }}-${{ github.run_attempt }}
+          path: target/ci-evidence/*.log
+          if-no-files-found: warn
+          retention-days: 3
 
   verify-containers:
     needs: verify-java
@@ -97,6 +132,16 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 7
+      - name: Upload failed integration reports
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-reports-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            **/target/surefire-reports/*.txt
+            **/target/failsafe-reports/*.txt
+          if-no-files-found: warn
+          retention-days: 3
 
   verify-delivery:
     needs: verify-containers
@@ -150,8 +195,20 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - name: Write bounded CI result evidence
+        env:
+          NEEDS_JSON: ${{ toJSON(needs) }}
+        run: node exercises/ci-quality-gates/solution/write-evidence.mjs
       - name: Require every validation job to succeed
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
         run: node exercises/ci-quality-gates/solution/require-success.mjs
+      - name: Upload CI result evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-results-${{ github.sha }}-${{ github.run_attempt }}
+          path: target/ci-evidence/ci-results.json
+          if-no-files-found: error
+          retention-days: 3
 

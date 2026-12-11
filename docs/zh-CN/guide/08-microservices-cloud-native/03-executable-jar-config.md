@@ -40,7 +40,7 @@ Boot Maven 插件的 repackage 为应用打包启动器及运行时依赖。本�
 还需在插件 execution 中绑定 repackage。插件版本来自项目 spring.boot.version，不照抄参考文档的最新版本升级全仓库。构建后普通 .jar 与 -exec.jar 同时存在；只有后者是本章独立启动的目标。
 
 ```bash
-java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.14-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
+java -jar exercises/service-health-basics/solution/target/service-health-basics-solution-0.8.15-SNAPSHOT-exec.jar --server.port=18080 --learning.title="Java service"
 ```
 
 完整打包机制见 [Boot 打包文档](https://docs.spring.io/spring-boot/3.3/maven-plugin/packaging.html)。生成可运行包不代表已经配置生产网络、鉴权、资源限制或依赖安全更新。

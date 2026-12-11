@@ -273,7 +273,8 @@ export default defineConfig({
           { text: '超时预算与受控重试', link: '/zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget' },
           { text: '并发隔离与快速失败', link: '/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast' },
           { text: '熔断与半开恢复', link: '/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery' },
-          { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' }
+          { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' },
+          { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' }
         ]
       },
       {
@@ -313,7 +314,7 @@ export default defineConfig({
           { text: '服务指标与可观测性练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-metrics-basics' },
           { text: '链路追踪与上下文传播练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-tracing-basics' },
           { text: '下游调用保护练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-resilience-basics' },
-          { text: 'CI 构建门禁练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci-quality-gates' },
+          { text: 'CI 门禁与失败取证练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci-quality-gates' },
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/compose-postgres-basics' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
@@ -567,7 +568,8 @@ export default defineConfig({
             { text: '超时预算与受控重试', link: '/zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget' },
             { text: '并发隔离与快速失败', link: '/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast' },
             { text: '熔断与半开恢复', link: '/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery' },
-            { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' }
+            { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' },
+            { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' }
           ]
         },
         {
