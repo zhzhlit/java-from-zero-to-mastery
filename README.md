@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.8.12。已经提供从第一个程序到并发隔离与快速失败的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供探针、容器、迁移、归档交付、指标、告警、追踪、调用预算及并发隔离练习。
+> 当前学习版本：v0.8.13。已经提供从第一个程序到熔断与半开恢复的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，并提供探针、容器、迁移、归档交付、指标、告警、追踪、预算、并发隔离及熔断练习。
 
 ## 三条学习主线
 
@@ -281,7 +281,7 @@ mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-ba
 mvn -B -pl exercises/service-tracing-basics/starter,exercises/service-tracing-basics/solution -am verify
 ```
 
-验证下游调用预算、503 限次重试、并发隔离和中断（不需要 Docker）：
+验证下游调用预算、503 限次重试、并发隔离、熔断恢复和中断（不需要 Docker）：
 
 ```bash
 mvn -B -pl exercises/service-resilience-basics/starter,exercises/service-resilience-basics/solution -am verify
@@ -392,6 +392,7 @@ npm run docs:build --prefix website
 - [链路追踪与上下文传播](docs/zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation.md)
 - [超时预算与受控重试](docs/zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget.md)
 - [并发隔离与快速失败](docs/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast.md)
+- [熔断与半开恢复](docs/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery.md)
 - [成绩统计器练习](exercises/java-basics/README.md)
 - [面向对象练习](exercises/object-oriented/README.md)
 - [JUnit 5 专项练习模块](exercises/testing-basics/README.md)

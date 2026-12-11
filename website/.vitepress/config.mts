@@ -271,7 +271,8 @@ export default defineConfig({
           { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' },
           { text: '链路追踪与上下文传播', link: '/zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation' },
           { text: '超时预算与受控重试', link: '/zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget' },
-          { text: '并发隔离与快速失败', link: '/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast' }
+          { text: '并发隔离与快速失败', link: '/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast' },
+          { text: '熔断与半开恢复', link: '/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery' }
         ]
       },
       {
@@ -562,7 +563,8 @@ export default defineConfig({
             { text: 'Prometheus 告警规则与验证', link: '/zh-CN/guide/08-microservices-cloud-native/10-prometheus-alert-rules' },
             { text: '链路追踪与上下文传播', link: '/zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation' },
             { text: '超时预算与受控重试', link: '/zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget' },
-            { text: '并发隔离与快速失败', link: '/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast' }
+            { text: '并发隔离与快速失败', link: '/zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast' },
+            { text: '熔断与半开恢复', link: '/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery' }
           ]
         },
         {

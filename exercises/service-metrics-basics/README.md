@@ -10,7 +10,7 @@ solution 默认运行 5 项 registry 单元测试和 7 项真实 HTTP 测试，�
 
 ```bash
 mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am clean verify
-java -jar exercises/service-metrics-basics/solution/target/service-metrics-basics-solution-0.8.12-SNAPSHOT-exec.jar --server.port=18082 --management.server.port=19092
+java -jar exercises/service-metrics-basics/solution/target/service-metrics-basics-solution-0.8.13-SNAPSHOT-exec.jar --server.port=18082 --management.server.port=19092
 ```
 
 端口占用时选择其他空闲端口，两端口必须不同。等终端报告两个服务器启动后，在另一终端执行：

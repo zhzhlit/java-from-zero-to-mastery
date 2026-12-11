@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast
+      link: /zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从指标、告警和追踪进入调用保护，验证共享预算、受控重试、并发准入与快速失败。
-    link: /zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast
+    details: 从指标、告警和追踪进入调用保护，验证预算、并发隔离、熔断开路和半开恢复。
+    link: /zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery
 ---
