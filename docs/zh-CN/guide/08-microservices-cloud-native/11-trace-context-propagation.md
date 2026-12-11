@@ -76,4 +76,4 @@ solution 的 6 项测试启动两个实际 Boot HTTP 服务，不 mock HTTP 客�
 
 复习：为什么同一个 traceId 不意味着同一个 spanId？为什么独立创建 RestClient 会断开追踪？为什么未采样不等于没有上下文？为什么请求线程复用需要验证作用域清理？
 
-下一步按 [学习路线](../../roadmap/index.md)学习超时预算与受控重试。
+下一步学习 [超时预算与受控重试](./12-timeout-retry-budget.md)。

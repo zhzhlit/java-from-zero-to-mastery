@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation
+      link: /zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从指标与告警进入跨服务追踪，验证 W3C 上下文、span 父子关系和请求隔离。
-    link: /zh-CN/guide/08-microservices-cloud-native/11-trace-context-propagation
+    details: 从指标、告警和追踪进入调用保护，验证共享超时预算、503 限次重试和中断。
+    link: /zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget
 ---
