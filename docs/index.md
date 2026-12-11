@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget
+      link: /zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从指标、告警和追踪进入调用保护，验证共享超时预算、503 限次重试和中断。
-    link: /zh-CN/guide/08-microservices-cloud-native/12-timeout-retry-budget
+    details: 从指标、告警和追踪进入调用保护，验证共享预算、受控重试、并发准入与快速失败。
+    link: /zh-CN/guide/08-microservices-cloud-native/13-bulkhead-fail-fast
 ---

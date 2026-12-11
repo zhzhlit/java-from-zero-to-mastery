@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.8.11 已提供以下连续学习内容：
+v0.8.12 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -107,5 +107,6 @@ v0.8.11 已提供以下连续学习内容：
 69. [Prometheus 告警规则与验证](../guide/08-microservices-cloud-native/10-prometheus-alert-rules.md)
 70. [链路追踪与上下文传播](../guide/08-microservices-cloud-native/11-trace-context-propagation.md)
 71. [超时预算与受控重试](../guide/08-microservices-cloud-native/12-timeout-retry-budget.md)
+72. [并发隔离与快速失败](../guide/08-microservices-cloud-native/13-bulkhead-fail-fast.md)
 
-Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、容器、数据库迁移、归档交付、指标、告警、追踪及超时重试练习，下一步进入并发隔离与快速失败；生产部署随后展开。
+Java 核心、工程基础、数据库与 Web、企业级开发、中间件及 Java 高级均已有递进练习与综合复盘。微服务与云原生已提供探针、容器、数据库迁移、归档交付、指标、告警、追踪、超时重试及并发隔离练习，下一步进入熔断与半开恢复；生产部署随后展开。

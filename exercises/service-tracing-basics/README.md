@@ -29,13 +29,13 @@ mvn -B -pl exercises/service-tracing-basics/solution -am package
 课程服务终端：
 
 ```bash
-java -jar exercises/service-tracing-basics/solution/target/service-tracing-basics-solution-0.8.11-SNAPSHOT-exec.jar --server.port=18084 --spring.application.name=trace-catalog
+java -jar exercises/service-tracing-basics/solution/target/service-tracing-basics-solution-0.8.12-SNAPSHOT-exec.jar --server.port=18084 --spring.application.name=trace-catalog
 ```
 
 学习服务终端：
 
 ```bash
-java -jar exercises/service-tracing-basics/solution/target/service-tracing-basics-solution-0.8.11-SNAPSHOT-exec.jar --server.port=18083 --spring.application.name=trace-learning --learning.catalog.base-url=http://127.0.0.1:18084
+java -jar exercises/service-tracing-basics/solution/target/service-tracing-basics-solution-0.8.12-SNAPSHOT-exec.jar --server.port=18083 --spring.application.name=trace-learning --learning.catalog.base-url=http://127.0.0.1:18084
 ```
 
 等两个服务报告启动成功，在第三个终端执行：
