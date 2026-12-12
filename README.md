@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.8.20。已经提供从第一个程序到微服务与云原生综合复盘的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件、Java 高级及发布回滚实践。
+> 当前学习版本：v0.9.0。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目新增 Spring Boot 课程管理 API 和本地进度存储。
 
 ## 三条学习主线
 
@@ -300,6 +300,13 @@ mvn -B -pl flagship-project/course-manager-cli -am test
 java -cp flagship-project/course-manager-cli/target/classes io.github.javamastery.flagship.cli.CourseManagerApp
 ```
 
+运行 [Spring Boot 课程管理主项目](flagship-project/course-manager-web/README.md)：
+
+```bash
+mvn -B -pl flagship-project/course-manager-web -am verify
+java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
+```
+
 启动文档站：
 
 ```bash
@@ -438,6 +445,7 @@ npm run docs:build --prefix website
 - [下游调用保护练习](exercises/cloud/resilience/README.md)
 - [CI 门禁与失败取证练习](exercises/ci/gates/README.md)
 - [命令行课程管理主项目](flagship-project/README.md)
+- [Spring Boot 课程管理实战](docs/zh-CN/projects/course-manager-web.md)
 - [写作规范](docs/zh-CN/writing-guide.md)
 - [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)
 - [贡献指南](CONTRIBUTING.md)

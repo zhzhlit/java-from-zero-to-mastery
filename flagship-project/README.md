@@ -4,6 +4,10 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.9.0 Spring Boot 课程管理
+
+[`course-manager-web`](course-manager-web/README.md) 提供课程列表、课节详情和学习进度 API，用 H2 本地文件保留数据。starter 和 solution 各有独立入口，CLI 和旧学习记录不变。
+
 ## v0.4.0 验证入口
 
 v0.4.0 不扩展主项目业务功能，重点是把命令行课程管理作为工程化验证样例。学习者应能够运行模块级测试、全仓验证、文档链接检查和文档构建，并理解这些命令与 CI 的关系。
@@ -40,10 +44,10 @@ mvn -B -pl flagship-project/course-manager-cli -am test
 java -cp flagship-project/course-manager-cli/target/classes io.github.javamastery.flagship.cli.CourseManagerApp
 ```
 
-当前仍暂不提供：
+命令行阶段不提供：
 
 - 数据库脚本
 - 前端页面
 - Docker 或 Kubernetes 部署文件
 
-后续版本应按路线图逐阶段补充数据库、Web、前端和部署实现，并在每个阶段提供独立的运行说明、测试命令和验收标准。
+Web 版见上面的 v0.9.0 入口。前端、部署和其他后续实现仍按路线图逐阶段补充。

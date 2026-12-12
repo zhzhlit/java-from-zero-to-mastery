@@ -13,5 +13,6 @@
 
     <modules>
         <module>course-manager-cli</module>
+        <module>course-manager-web</module>
     </modules>
 </project>

@@ -323,6 +323,7 @@ export default defineConfig({
           { text: '蓝绿发布练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/deploy' },
           { text: '微服务与云原生综合复盘练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/review' },
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/postgres' },
+          { text: 'Spring Boot 课程管理实战', link: '/zh-CN/projects/course-manager-web' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
       },
@@ -586,7 +587,8 @@ export default defineConfig({
         {
           text: '项目与练习',
           items: [
-            { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
+            { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' },
+            { text: 'Spring Boot 课程管理实战', link: '/zh-CN/projects/course-manager-web' }
           ]
         },
         {

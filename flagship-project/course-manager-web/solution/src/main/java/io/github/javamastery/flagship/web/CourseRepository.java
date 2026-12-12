@@ -1,0 +1,54 @@
+package io.github.javamastery.flagship.web;
+
+import java.util.List;
+import java.util.Optional;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.RowMapper;
+import org.springframework.stereotype.Repository;
+
+@Repository
+class CourseRepository {
+    private static final RowMapper<CourseData.Summary> COURSE = (row, index) ->
+            new CourseData.Summary(row.getString("course_code"), row.getString("title"), row.getString("level"));
+
+    private final JdbcTemplate jdbc;
+
+    CourseRepository(JdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    List<CourseData.Summary> list() {
+        return jdbc.query("SELECT course_code, title, level FROM course ORDER BY course_code", COURSE);
+    }
+
+    Optional<CourseData.Summary> find(String code) {
+        return jdbc.query("SELECT course_code, title, level FROM course WHERE course_code = ?", COURSE, code)
+                .stream().findFirst();
+    }
+
+    List<CourseData.Lesson> lessons(String code) {
+        return jdbc.query("""
+                SELECT lesson_id, title, duration_minutes FROM lesson
+                WHERE course_code = ? ORDER BY display_order
+                """, (row, index) -> new CourseData.Lesson(row.getString("lesson_id"),
+                row.getString("title"), row.getInt("duration_minutes")), code);
+    }
+
+    List<String> completedLessonIds(String code) {
+        return jdbc.queryForList("""
+                SELECT lesson.lesson_id FROM lesson
+                JOIN completed_lesson ON completed_lesson.course_code = lesson.course_code
+                    AND completed_lesson.lesson_id = lesson.lesson_id
+                WHERE lesson.course_code = ? ORDER BY lesson.display_order
+                """, String.class, code);
+    }
+
+    void setCompletion(String code, String lessonId, boolean completed) {
+        if (completed) {
+            jdbc.update("MERGE INTO completed_lesson (course_code, lesson_id) KEY (course_code, lesson_id) VALUES (?, ?)",
+                    code, lessonId);
+        } else {
+            jdbc.update("DELETE FROM completed_lesson WHERE course_code = ? AND lesson_id = ?", code, lessonId);
+        }
+    }
+}

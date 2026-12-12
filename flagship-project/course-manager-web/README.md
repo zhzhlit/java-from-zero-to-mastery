@@ -1,0 +1,30 @@
+# 主项目：Spring Boot 课程管理
+
+`solution` 可运行；`starter` 已给出 HTTP 入口、JDBC 仓库和数据脚本，需补齐 `CourseService` 并移除对应测试上的 `@Disabled`。原 CLI 和它的学习记录不变。
+
+根目录执行（Java 21）：
+
+```bash
+mvn -B -pl flagship-project/course-manager-web -am verify
+java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
+```
+
+服务默认监听 `127.0.0.1:8080`。8080 被占用时，可追加 `--server.port=18080` 并替换下列端口。H2 数据保存在启动目录的 `.course-manager/solution.mv.db`，同一目录重启会保留记录；starter 使用独立文件。停止服务用 Ctrl+C，勿同时打开同一 H2 文件。
+
+| 方法与路径 | 结果 |
+| --- | --- |
+| `GET /api/courses` | 课程列表 |
+| `GET /api/courses/{code}` | 课程和按学习顺序排列的课节 |
+| `GET /api/courses/{code}/progress` | 已完成课节、总数、完成百分比 |
+| `PUT /api/courses/{code}/lessons/{lessonId}/progress` | 写入完成状态，返回 204；重复写入不增加记录 |
+
+```bash
+curl -fsS http://127.0.0.1:8080/api/courses/JAVA-BASICS
+curl -fsS -X PUT -H 'Content-Type: application/json' -d '{"completed":true}' \
+  http://127.0.0.1:8080/api/courses/JAVA-BASICS/lessons/basics-variables/progress
+curl -fsS http://127.0.0.1:8080/api/courses/JAVA-BASICS/progress
+```
+
+第一次完成一节后总数为 2，完成度为 50%；把请求体改为 `{"completed":false}` 可取消。不存在的课程、课节不在该课程下时返回 404，请求体无合法布尔值时返回 400。
+
+详见 [中文实战课程](../../docs/zh-CN/projects/course-manager-web.md)。

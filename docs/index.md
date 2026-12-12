@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review
+      link: /zh-CN/projects/course-manager-web
 
 features:
   - title: 学习路线
@@ -42,8 +42,8 @@ features:
     details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
     link: /zh-CN/guide/07-java-advanced/09-advanced-basics-review
   - title: 主项目
-    details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
-    link: /zh-CN/projects/flagship-roadmap
+    details: 从命令行课程管理演进到 Spring Boot API，查询课节、记录进度并在重启后恢复。
+    link: /zh-CN/projects/course-manager-web
   - title: 微服务与云原生
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
     link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review

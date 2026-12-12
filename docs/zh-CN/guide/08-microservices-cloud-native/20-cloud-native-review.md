@@ -41,4 +41,4 @@ mvn -B -pl exercises/cloud/postgres/solution -am test -Dtest=SchemaRolloutTest
 
 网关和接口请求是真实的本机 HTTP；后端故障、CI `needs` 和发布标记由测试构造。这里没有从 GitHub 读取授权结果，也不发布真实服务。演练串行操作一个路由器，生产还需要把 CI 证据与同一制品版本绑定，控制并发发布以及记录审计；回滚期间还需保留数据兼容性和操作窗口。复盘时，结合此前的指标、追踪和门禁证据判断问题发生在哪一层，不把所有错误都归为“部署失败”。
 
-完成这一阶段后，可沿 [主项目路线](../../projects/flagship-roadmap.md)把已有命令行课程管理迁移为 Spring Boot 单体服务。
+完成这一阶段后，进入 [Spring Boot 课程管理实战](../../projects/course-manager-web.md)，把已有命令行课程管理演进为单体服务。
