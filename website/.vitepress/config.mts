@@ -276,7 +276,8 @@ export default defineConfig({
           { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' },
           { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' },
           { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' },
-          { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' }
+          { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' },
+          { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' }
         ]
       },
       {
@@ -575,7 +576,8 @@ export default defineConfig({
             { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' },
             { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' },
             { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' },
-            { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' }
+            { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' },
+            { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' }
           ]
         },
         {

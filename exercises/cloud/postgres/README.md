@@ -67,5 +67,17 @@ docker compose --project-name java-mastery-pg up --detach --wait
 
 本模块不承诺生产部署、HA、自动备份恢复、认证 API 或秘密轮换。
 
+## 数据库扩展与收缩练习
+
+这一节只使用 `src/test/resources/db/schema-rollout` 中的独立迁移和临时 H2 数据库，不改应用启动使用的 `db/migration` 或 Compose 数据卷。
+
+在 starter 中新增 `V2__add_course_summary.sql`，给 `release_course` 添加可空的 `summary VARCHAR(160)`，保留旧字段和默认值。实现 `ExpandedCatalog` 的插入和查询，只使用新版需要的列；完成后移除 `SchemaRolloutTest` 的 `@Disabled`，把下面命令的 solution 改为 starter。
+
+```bash
+mvn -B -pl exercises/cloud/postgres/solution -am test -Dtest=SchemaRolloutTest
+```
+
+预期 V2 保留新旧读写，回滚应用时摘要不丢失；V3 删除旧字段后，旧查询和插入明确失败。详见 [数据库扩展、收缩与应用回滚](../../../docs/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout.md)。
+
 课程见 [Compose 与外部 PostgreSQL](../../../docs/zh-CN/guide/08-microservices-cloud-native/05-compose-postgres.md)。
 后续见 [Flyway 与数据库版本迁移](../../../docs/zh-CN/guide/08-microservices-cloud-native/06-flyway-migrations.md)。
