@@ -168,14 +168,14 @@ assertEquals(List.of("集合: 完成", "泛型: 复习中"), store.load(reportFi
 
 - [`StudyReportFileStore`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/main/java/io/github/javamastery/core/oop/StudyReportFileStore.java) 展示 `Path`、`Files`、UTF-8 写入、追加、读取和 `IOException`。
 - [`StudyReportFileStoreTest`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/test/java/io/github/javamastery/core/oop/StudyReportFileStoreTest.java) 使用 `@TempDir` 覆盖保存、追加、读取、只读结果和异常路径。
-- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/object-oriented) 提供同主题 starter/solution。
+- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/oop) 提供同主题 starter/solution。
 
 使用 Java 21 运行对应测试：
 
 ```bash
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
-mvn -B -pl exercises/object-oriented/solution -am test
+mvn -B -pl exercises/basics/oop/starter -am compile
+mvn -B -pl exercises/basics/oop/solution -am test
 ```
 
 ## 常见错误与调试提示

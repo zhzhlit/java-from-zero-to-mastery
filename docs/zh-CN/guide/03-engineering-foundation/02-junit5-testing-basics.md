@@ -22,19 +22,19 @@ verifiedAt: "2026-06-29"
 
 本章对应仓库中的 JUnit 5 专项练习：
 
-- [`exercises/testing-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/testing-basics/starter)：学习者编辑区。
-- [`exercises/testing-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/testing-basics/solution)：参考实现和完整测试。
+- [`exercises/foundation/testing/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/testing/starter)：学习者编辑区。
+- [`exercises/foundation/testing/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/testing/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/testing-basics/starter -am test
+mvn -B -pl exercises/foundation/testing/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/testing-basics/solution -am test
+mvn -B -pl exercises/foundation/testing/solution -am test
 ```
 
 `starter` 中的测试方法默认带有 `@Disabled`。练习时一次移除一个 `@Disabled`，运行测试观察失败信息，再补测试断言或业务实现。

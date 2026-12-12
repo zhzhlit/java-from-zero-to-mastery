@@ -18,15 +18,15 @@ verifiedAt: "2026-11-12"
 
 先完成 [可靠失效与失败恢复](./04-cache-invalidation-outbox.md)、[消费者失败恢复与消息幂等](./06-consumer-recovery-inbox.md)和[死信处理](./07-retry-dead-letter.md)。缓存失效的重复 DEL 没有副作用，而重复 XADD 会生成新消息；本章将这一区别落到可验证链路。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/starter)：完成 CoursePublishingService、PublicationOutbox 与 PublicationRelay 的骨架，表结构及事务检查辅助方法已提供。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/solution)：完整实现和 OutboxPublicationDemo，不新增依赖。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/starter)：完成 CoursePublishingService、PublicationOutbox 与 PublicationRelay 的骨架，表结构及事务检查辅助方法已提供。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/solution)：完整实现和 OutboxPublicationDemo，不新增依赖。
 
 ```bash
-mvn -B -pl exercises/message-queue-basics/solution -am test
-mvn -B -pl exercises/message-queue-basics/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/messaging/solution -am test
+mvn -B -pl exercises/middleware/messaging/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-本章新增 12 项默认测试、5 项真实 Redis 测试；模块总计 46 项默认、25 项 Redis 集成测试。starter 对应测试类使用 `@Disabled`，完成后移除。专用 Redis 启动与演示命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics#readme)。
+本章新增 12 项默认测试、5 项真实 Redis 测试；模块总计 46 项默认、25 项 Redis 集成测试。starter 对应测试类使用 `@Disabled`，完成后移除。专用 Redis 启动与演示命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging#readme)。
 
 ## 直接双写为什么不够
 

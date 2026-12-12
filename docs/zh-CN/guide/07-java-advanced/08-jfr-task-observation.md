@@ -15,14 +15,14 @@ verifiedAt: "2026-11-27"
 
 先完成 [Java 模块化与依赖边界](./07-java-module-boundaries.md)和 [JVM 内存与运行时诊断](./05-jvm-memory-diagnostics.md)。本章扩展 jvm-basics，使用 Java 21 自带 jdk.jfr，不新增依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics/starter)：补全 ObservedTasks.call 和 TaskObservationSummary.read。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics/solution)：真实录制、流式汇总、演示和 8 项新增测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics#readme)：字段、命令和隐私边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/jvm/starter)：补全 ObservedTasks.call 和 TaskObservationSummary.read。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/jvm/solution)：真实录制、流式汇总、演示和 8 项新增测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/jvm#readme)：字段、命令和隐私边界。
 
 ```bash
-mvn -B -pl exercises/jvm-basics/starter -am test
-mvn -B -pl exercises/jvm-basics/solution -am verify
-java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.TaskObservationDemo
+mvn -B -pl exercises/advanced/jvm/starter -am test
+mvn -B -pl exercises/advanced/jvm/solution -am verify
+java -cp exercises/advanced/jvm/solution/target/classes io.github.javamastery.exercises.jvm.TaskObservationDemo
 ```
 
 模块共 16 项测试；starter 两个测试类分别禁用，完成后启用对应类。需要支持 JFR 的完整 JDK 21，不把无法录制伪装成测试通过。

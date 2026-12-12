@@ -2,7 +2,7 @@
 
 ## 本章目标
 
-承接 [超时预算与受控重试](./12-timeout-retry-budget.md)，在同一个 [service-resilience-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-resilience-basics) 模块中，限制同时执行的下游逻辑调用。沿用 Java 21 与 JDK Semaphore，不新增依赖，不需要 Docker。
+承接 [超时预算与受控重试](./12-timeout-retry-budget.md)，在同一个 [service-resilience-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/resilience) 模块中，限制同时执行的下游逻辑调用。沿用 Java 21 与 JDK Semaphore，不新增依赖，不需要 Docker。
 
 超时限制一次调用等多久，重试限制失败后尝试几次，并发隔离限制同时准入多少个逻辑调用。虚拟线程便宜不等于数据库连接、下游容量或内存无限；只有超时而没有准入边界，仍可能积累大量等待中的调用。
 
@@ -35,7 +35,7 @@ BulkheadCourseClient 包装上一章的 BoundedCourseClient：
 ## 验证并发，而不是猜时序
 
 ```bash
-mvn -B -pl exercises/service-resilience-basics/starter,exercises/service-resilience-basics/solution -am clean verify
+mvn -B -pl exercises/cloud/resilience/starter,exercises/cloud/resilience/solution -am clean verify
 ```
 
 本章涉及前章 11 项预算/重试测试和本章 11 项并发测试；模块另有下一章的 13 项熔断测试，共 35 项。服务使用随机回环端口，latch 明确控制响应体阻塞点：

@@ -18,15 +18,15 @@ verifiedAt: "2026-11-12"
 
 已掌握集合、I/O、异常及数据库，建议先完成[可靠发布与 Outbox 衔接](./08-outbox-stream-publishing.md)，理解派生状态更新为什么需要恢复依据。本章不直接连接消息模块，先将搜索本身做成独立、可验证的小练习。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/search-basics/starter)：资源初始化、关闭、数据类型已提供，补齐五个核心方法。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/search-basics/solution)：完整实现、SearchBasicsDemo 和 14 项启用测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/search-basics#readme)：验证、演示和 API 约定。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/search/starter)：资源初始化、关闭、数据类型已提供，补齐五个核心方法。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/search/solution)：完整实现、SearchBasicsDemo 和 14 项启用测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/search#readme)：验证、演示和 API 约定。
 
 依赖只在新模块管理，固定为 Lucene 10.3.1 的 core 与 analysis-common。其[系统要求](https://lucene.apache.org/core/10_3_1/SYSTEM_REQUIREMENTS.html)为 Java 21 或更高，与本项目基线一致；不需要额外搜索服务器。
 
 ```bash
-mvn -B -pl exercises/search-basics/starter -am test
-mvn -B -pl exercises/search-basics/solution -am verify
+mvn -B -pl exercises/middleware/search/starter -am test
+mvn -B -pl exercises/middleware/search/solution -am verify
 ```
 
 starter 的 14 项测试使用类级 `@Disabled`；完成后移除。solution 使用 Lucene ByteBuffersDirectory 与 FSDirectory 的真实行为，不用 Map 模拟搜索引擎。

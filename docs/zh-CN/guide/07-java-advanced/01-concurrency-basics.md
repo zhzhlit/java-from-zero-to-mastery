@@ -16,13 +16,13 @@ verifiedAt: "2026-11-13"
 
 先掌握泛型、异常、Lambda 和[操作系统基础](../03-engineering-foundation/06-operating-system-basics.md)。[中间件综合实践](../06-middleware-distributed/11-middleware-basics-review.md)中的网络与 I/O 也会涉及并发，但本章先在独立 JDK 任务中建立边界，不同时引入新中间件。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/starter)：完成 BatchTaskRunner.run 和 CompletionCounter.recordCompletion。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/solution)：完整实现、演示与 13 项启用测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics#readme)：命令、输入边界和异常约定。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/starter)：完成 BatchTaskRunner.run 和 CompletionCounter.recordCompletion。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/solution)：完整实现、演示与 13 项启用测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency#readme)：命令、输入边界和异常约定。
 
 ```bash
-mvn -B -pl exercises/concurrency-basics/starter -am test
-mvn -B -pl exercises/concurrency-basics/solution -am verify
+mvn -B -pl exercises/advanced/concurrency/starter -am test
+mvn -B -pl exercises/advanced/concurrency/solution -am verify
 ```
 
 本章基础测试为 13 项，加入队列、锁、安全发布和虚拟线程资源限流后模块共 49 项。starter 的测试使用类级 `@Disabled`，完成后移除；不需要 Redis 或外部服务器。

@@ -15,14 +15,14 @@ verifiedAt: "2026-11-27"
 
 先完成 [JVM 内存与运行时诊断](./05-jvm-memory-diagnostics.md)和[并发基础](./01-concurrency-basics.md)。本章扩展 concurrency-basics，不新增依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/starter)：补全 ResourceLimitedTasks.wrap。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/solution)：完整实现、VirtualThreadDemo 与 8 项新增测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics#readme)：完整 API 约定及取消边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/starter)：补全 ResourceLimitedTasks.wrap。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/solution)：完整实现、VirtualThreadDemo 与 8 项新增测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency#readme)：完整 API 约定及取消边界。
 
 ```bash
-mvn -B -pl exercises/concurrency-basics/starter -am test
-mvn -B -pl exercises/concurrency-basics/solution -am verify
-java -cp exercises/concurrency-basics/solution/target/classes io.github.javamastery.exercises.concurrency.VirtualThreadDemo
+mvn -B -pl exercises/advanced/concurrency/starter -am test
+mvn -B -pl exercises/advanced/concurrency/solution -am verify
+java -cp exercises/advanced/concurrency/solution/target/classes io.github.javamastery.exercises.concurrency.VirtualThreadDemo
 ```
 
 模块现在共 49 项测试，starter 五个测试类分别禁用。完成本章方法后启用对应 ResourceLimitedTasksTest；运行演示还需要前面已完成的 BatchTaskRunner。

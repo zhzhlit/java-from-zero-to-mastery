@@ -20,15 +20,15 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/starter)：补齐 claimIdle、NotificationInbox、NotificationConsumer。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/solution)：新增 12 项默认测试和 4 项真实 Redis 测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/starter)：补齐 claimIdle、NotificationInbox、NotificationConsumer。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/solution)：新增 12 项默认测试和 4 项真实 Redis 测试。
 
 ```bash
-mvn -B -pl exercises/message-queue-basics/solution -am test
-mvn -B -pl exercises/message-queue-basics/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/messaging/solution -am test
+mvn -B -pl exercises/middleware/messaging/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-加入死信和发布 Outbox 扩展后，模块共 46 项默认测试、25 项集成测试。starter 对应测试类禁用，完成后移除标记；运行专用 Redis 和恢复示例见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics#readme)。
+加入死信和发布 Outbox 扩展后，模块共 46 项默认测试、25 项集成测试。starter 对应测试类禁用，完成后移除标记；运行专用 Redis 和恢复示例见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging#readme)。
 
 ## 自己的 pending 不等于接管
 

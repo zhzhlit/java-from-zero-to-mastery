@@ -21,15 +21,15 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-security/starter)：安全链与密码编码器骨架，初始不能启动，12 项测试禁用。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-security/solution)：参考实现和 12 项测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/security/starter)：安全链与密码编码器骨架，初始不能启动，12 项测试禁用。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/security/solution)：参考实现和 12 项测试。
 
 ```bash
-mvn -B -pl exercises/spring-boot-security/starter -am test
-mvn -B -pl exercises/spring-boot-security/solution -am test
+mvn -B -pl exercises/spring/security/starter -am test
+mvn -B -pl exercises/spring/security/solution -am test
 ```
 
-完成 starter 后移除测试类上的 `@Disabled`。密码与运行命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-security#readme)。
+完成 starter 后移除测试类上的 `@Disabled`。密码与运行命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/security#readme)。
 
 ## 三个不同的问题
 

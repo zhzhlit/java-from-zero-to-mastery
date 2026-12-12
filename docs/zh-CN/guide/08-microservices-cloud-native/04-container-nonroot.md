@@ -15,12 +15,12 @@ verifiedAt: "2026-12-04"
 
 先完成[可执行 JAR 与外部化配置](./03-executable-jar-config.md)。本章扩展 service-health-basics，不添加运行时或测试库依赖，使用已有 Docker CLI、JUnit、Jackson 和 Awaitility。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics/starter)：补全 Dockerfile 的非 root 用户及文件权限，启用对应测试。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics/solution)：完整镜像定义、构建上下文白名单及 3 项真实容器测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics#readme)：完整构建、运行、停止和清理命令。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health/starter)：补全 Dockerfile 的非 root 用户及文件权限，启用对应测试。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health/solution)：完整镜像定义、构建上下文白名单及 3 项真实容器测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health#readme)：完整构建、运行、停止和清理命令。
 
 ```bash
-mvn -B -pl exercises/service-health-basics/solution -am clean verify -Pcontainer-it
+mvn -B -pl exercises/cloud/health/solution -am clean verify -Pcontainer-it
 ```
 
 需要可用的 Linux Docker 引擎与基础镜像访问权限。启用 profile 后缺失引擎应报错，不自动退化为仅检查文件。普通 verify 仍不依赖 Docker；模块共 23 项测试，其中 3 项只有此 profile 启用才执行。starter 五个测试类分别禁用。

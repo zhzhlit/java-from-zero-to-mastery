@@ -4,7 +4,7 @@
 
 承接 [Prometheus 告警规则与验证](./10-prometheus-alert-rules.md)，从“发生了多少次、是否需要告警”进入“这次 HTTP 请求经过了哪些操作”。
 
-新增 [service-tracing-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-tracing-basics) 的 starter/solution。使用 Java 21、现有 Spring Boot BOM 和 Micrometer Tracing/Brave，不手写协议解析，也不需要 Docker 或追踪采集后端。
+新增 [service-tracing-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/tracing) 的 starter/solution。使用 Java 21、现有 Spring Boot BOM 和 Micrometer Tracing/Brave，不手写协议解析，也不需要 Docker 或追踪采集后端。
 
 ## Trace 与 Span
 
@@ -54,7 +54,7 @@ W3C traceparent 示例：
 ## 用真实 HTTP 验证关系
 
 ```bash
-mvn -B -pl exercises/service-tracing-basics/starter,exercises/service-tracing-basics/solution -am clean verify
+mvn -B -pl exercises/cloud/tracing/starter,exercises/cloud/tracing/solution -am clean verify
 ```
 
 solution 的 6 项测试启动两个实际 Boot HTTP 服务，不 mock HTTP 客户端，不替换 Brave 追踪器。测试专用 SpanHandler 收集已完成的 sampled span，并核对：

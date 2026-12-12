@@ -2,7 +2,7 @@
 
 ## 本章目标
 
-承接 [链路追踪与上下文传播](./11-trace-context-propagation.md)，为下游只读调用定义“最多等多久、哪些结果可重试、最多尝试几次”。新增 [service-resilience-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-resilience-basics) starter/solution。
+承接 [链路追踪与上下文传播](./11-trace-context-propagation.md)，为下游只读调用定义“最多等多久、哪些结果可重试、最多尝试几次”。新增 [service-resilience-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/resilience) starter/solution。
 
 这是独立的 Java 21 HTTP 客户端练习，不改动前章的 tracing 服务，不依赖 Docker。JSON 使用现有 BOM 管理的 Jackson 解析，不手写 JSON 字符串拆分。
 
@@ -54,7 +54,7 @@ System.nanoTime 用于计算经过时间，不受系统日历时间调整影响�
 starter 提供预算和调用骨架，shouldRetry 暂不允许重试。补全 503 白名单和最大次数条件后，启用测试。不要把 retry 条件扩成所有 IOException，也不要删除 404、超时或中断断言。
 
 ```bash
-mvn -B -pl exercises/service-resilience-basics/starter,exercises/service-resilience-basics/solution -am clean verify
+mvn -B -pl exercises/cloud/resilience/starter,exercises/cloud/resilience/solution -am clean verify
 ```
 
 本章的 11 项真实 HTTP 测试验证成功、503 恢复、非重试状态、次数上限、退避预算不足、响应体等待预算、单次尝试上限、中断及非法输入/响应。总预算超时后，还会复用同一客户端发起新调用，确认新预算有效；模块另有下一章的 11 项并发隔离测试。

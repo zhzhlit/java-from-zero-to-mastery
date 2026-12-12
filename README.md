@@ -38,259 +38,259 @@ java -cp examples/first-java-program/target/classes io.github.javamastery.exampl
 
 ```bash
 mvn -B -pl examples/java-basics -am test
-mvn -B -pl exercises/java-basics/starter -am compile
-mvn -B -pl exercises/java-basics/solution -am test
+mvn -B -pl exercises/basics/language/starter -am compile
+mvn -B -pl exercises/basics/language/solution -am test
 ```
 
 验证 Java 核心示例与面向对象练习：
 
 ```bash
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
-mvn -B -pl exercises/object-oriented/solution -am test
+mvn -B -pl exercises/basics/oop/starter -am compile
+mvn -B -pl exercises/basics/oop/solution -am test
 ```
 
 验证 JUnit 5 专项练习：
 
 ```bash
-mvn -B -pl exercises/testing-basics/starter -am test
-mvn -B -pl exercises/testing-basics/solution -am test
+mvn -B -pl exercises/foundation/testing/starter -am test
+mvn -B -pl exercises/foundation/testing/solution -am test
 ```
 
 验证数据结构基础练习：
 
 ```bash
-mvn -B -pl exercises/data-structures-basics/starter -am test
-mvn -B -pl exercises/data-structures-basics/solution -am test
+mvn -B -pl exercises/foundation/structures/starter -am test
+mvn -B -pl exercises/foundation/structures/solution -am test
 ```
 
 验证算法入门练习：
 
 ```bash
-mvn -B -pl exercises/algorithms-basics/starter -am test
-mvn -B -pl exercises/algorithms-basics/solution -am test
+mvn -B -pl exercises/foundation/algorithms/starter -am test
+mvn -B -pl exercises/foundation/algorithms/solution -am test
 ```
 
 验证网络基础练习：
 
 ```bash
-mvn -B -pl exercises/network-basics/starter -am test
-mvn -B -pl exercises/network-basics/solution -am test
+mvn -B -pl exercises/foundation/network/starter -am test
+mvn -B -pl exercises/foundation/network/solution -am test
 ```
 
 验证操作系统基础练习：
 
 ```bash
-mvn -B -pl exercises/operating-system-basics/starter -am test
-mvn -B -pl exercises/operating-system-basics/solution -am test
+mvn -B -pl exercises/foundation/os/starter -am test
+mvn -B -pl exercises/foundation/os/solution -am test
 ```
 
 验证数据库基础练习：
 
 ```bash
-mvn -B -pl exercises/database-basics/starter -am test
-mvn -B -pl exercises/database-basics/solution -am test
+mvn -B -pl exercises/web/database/starter -am test
+mvn -B -pl exercises/web/database/solution -am test
 ```
 
 验证 JDBC 基础练习：
 
 ```bash
-mvn -B -pl exercises/jdbc-basics/starter -am test
-mvn -B -pl exercises/jdbc-basics/solution -am test
+mvn -B -pl exercises/web/jdbc/starter -am test
+mvn -B -pl exercises/web/jdbc/solution -am test
 ```
 
 验证 HTTP 基础练习：
 
 ```bash
-mvn -B -pl exercises/http-basics/starter -am test
-mvn -B -pl exercises/http-basics/solution -am test
+mvn -B -pl exercises/web/http/starter -am test
+mvn -B -pl exercises/web/http/solution -am test
 ```
 
 验证 Servlet 基础练习：
 
 ```bash
-mvn -B -pl exercises/servlet-basics/starter -am test
-mvn -B -pl exercises/servlet-basics/solution -am test
+mvn -B -pl exercises/web/servlet/starter -am test
+mvn -B -pl exercises/web/servlet/solution -am test
 ```
 
 验证 Web 基础综合练习：
 
 ```bash
-mvn -B -pl exercises/web-basics-review/starter -am test
-mvn -B -pl exercises/web-basics-review/solution -am test
+mvn -B -pl exercises/web/review/starter -am test
+mvn -B -pl exercises/web/review/solution -am test
 ```
 
 验证 Spring Boot 基础练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-basics/starter -am test
-mvn -B -pl exercises/spring-boot-basics/solution -am test
+mvn -B -pl exercises/spring/boot/starter -am test
+mvn -B -pl exercises/spring/boot/solution -am test
 ```
 
 验证 Spring Boot 配置练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-configuration/starter -am test
-mvn -B -pl exercises/spring-boot-configuration/solution -am test
+mvn -B -pl exercises/spring/config/starter -am test
+mvn -B -pl exercises/spring/config/solution -am test
 ```
 
 验证 Spring Boot REST 校验练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-rest-validation/starter -am test
-mvn -B -pl exercises/spring-boot-rest-validation/solution -am test
+mvn -B -pl exercises/spring/validation/starter -am test
+mvn -B -pl exercises/spring/validation/solution -am test
 ```
 
 验证 Spring Boot 分层架构练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-layered-architecture/starter -am test
-mvn -B -pl exercises/spring-boot-layered-architecture/solution -am test
+mvn -B -pl exercises/spring/layers/starter -am test
+mvn -B -pl exercises/spring/layers/solution -am test
 ```
 
 验证 Spring Boot JDBC 与事务练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-jdbc-transactions/starter -am test
-mvn -B -pl exercises/spring-boot-jdbc-transactions/solution -am test
+mvn -B -pl exercises/spring/transactions/starter -am test
+mvn -B -pl exercises/spring/transactions/solution -am test
 ```
 
 验证 Spring Boot 日志与请求追踪练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-logging/starter -am test
-mvn -B -pl exercises/spring-boot-logging/solution -am test
+mvn -B -pl exercises/spring/logging/starter -am test
+mvn -B -pl exercises/spring/logging/solution -am test
 ```
 
 验证 Spring Security 基础练习：
 
 ```bash
-mvn -B -pl exercises/spring-boot-security/starter -am test
-mvn -B -pl exercises/spring-boot-security/solution -am test
+mvn -B -pl exercises/spring/security/starter -am test
+mvn -B -pl exercises/spring/security/solution -am test
 ```
 
 验证企业级开发综合复盘练习：
 
 ```bash
-mvn -B -pl exercises/enterprise-basics-review/starter -am test
-mvn -B -pl exercises/enterprise-basics-review/solution -am test
+mvn -B -pl exercises/spring/review/starter -am test
+mvn -B -pl exercises/spring/review/solution -am test
 ```
 
 验证缓存基础练习：
 
 ```bash
-mvn -B -pl exercises/cache-basics/starter -am test
-mvn -B -pl exercises/cache-basics/solution -am test
+mvn -B -pl exercises/middleware/cache/starter -am test
+mvn -B -pl exercises/middleware/cache/solution -am test
 ```
 
 验证 Redis 共享缓存练习：
 
 ```bash
-mvn -B -pl exercises/redis-cache/starter -am test
-mvn -B -pl exercises/redis-cache/solution -am test
+mvn -B -pl exercises/middleware/redis/starter -am test
+mvn -B -pl exercises/middleware/redis/solution -am test
 # 按模块 README 启动专用 Redis 后运行真实集成测试：
-mvn -B -pl exercises/redis-cache/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/redis/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
 验证消息队列基础练习：
 
 ```bash
-mvn -B -pl exercises/message-queue-basics/starter -am test
-mvn -B -pl exercises/message-queue-basics/solution -am test
+mvn -B -pl exercises/middleware/messaging/starter -am test
+mvn -B -pl exercises/middleware/messaging/solution -am test
 # 启动专用 Redis 后执行真实集成测试：
-mvn -B -pl exercises/message-queue-basics/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/messaging/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
 验证搜索基础练习：
 
 ```bash
-mvn -B -pl exercises/search-basics/starter -am test
-mvn -B -pl exercises/search-basics/solution -am verify
+mvn -B -pl exercises/middleware/search/starter -am test
+mvn -B -pl exercises/middleware/search/solution -am verify
 ```
 
 验证 RPC 基础练习：
 
 ```bash
-mvn -B -pl exercises/rpc-basics/starter -am test
-mvn -B -pl exercises/rpc-basics/solution -am verify
+mvn -B -pl exercises/middleware/rpc/starter -am test
+mvn -B -pl exercises/middleware/rpc/solution -am verify
 ```
 
 验证中间件综合实践：
 
 ```bash
-mvn -B -pl exercises/middleware-basics-review/starter -am test
-mvn -B -pl exercises/middleware-basics-review/solution -am verify
+mvn -B -pl exercises/middleware/review/starter -am test
+mvn -B -pl exercises/middleware/review/solution -am verify
 # 启动专用 Redis 后验证完整链路：
-mvn -B -pl exercises/middleware-basics-review/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/review/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
 验证并发基础练习：
 
 ```bash
-mvn -B -pl exercises/concurrency-basics/starter -am test
-mvn -B -pl exercises/concurrency-basics/solution -am verify
+mvn -B -pl exercises/advanced/concurrency/starter -am test
+mvn -B -pl exercises/advanced/concurrency/solution -am verify
 ```
 
 验证 JVM 内存与运行时诊断练习：
 
 ```bash
-mvn -B -pl exercises/jvm-basics/starter -am test
-mvn -B -pl exercises/jvm-basics/solution -am verify
-java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo
-java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.TaskObservationDemo
+mvn -B -pl exercises/advanced/jvm/starter -am test
+mvn -B -pl exercises/advanced/jvm/solution -am verify
+java -cp exercises/advanced/jvm/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo
+java -cp exercises/advanced/jvm/solution/target/classes io.github.javamastery.exercises.jvm.TaskObservationDemo
 ```
 
 验证 Java 模块化练习：
 
 ```bash
-mvn -B -pl exercises/modularity-basics/starter -am test
-mvn -B -pl exercises/modularity-basics/solution -am verify
-java --module-path exercises/modularity-basics/contract/target/classes:exercises/modularity-basics/solution/target/classes --module io.github.javamastery.exercises.modularity/io.github.javamastery.exercises.modularity.ModularityDemo
+mvn -B -pl exercises/advanced/modules/starter -am test
+mvn -B -pl exercises/advanced/modules/solution -am verify
+java --module-path exercises/advanced/modules/contract/target/classes:exercises/advanced/modules/solution/target/classes --module io.github.javamastery.exercises.modularity/io.github.javamastery.exercises.modularity.ModularityDemo
 ```
 
 验证 Java 高级综合复盘：
 
 ```bash
-mvn -B -pl exercises/advanced-basics-review/starter -am test
-mvn -B -pl exercises/advanced-basics-review/solution -am verify
+mvn -B -pl exercises/advanced/review/starter -am test
+mvn -B -pl exercises/advanced/review/solution -am verify
 ```
 
 验证健康检查与就绪状态：
 
 ```bash
-mvn -B -pl exercises/service-health-basics/starter -am test
-mvn -B -pl exercises/service-health-basics/solution -am verify
+mvn -B -pl exercises/cloud/health/starter -am test
+mvn -B -pl exercises/cloud/health/solution -am verify
 ```
 
 Compose 与外部 PostgreSQL 验证（第二条需要 Linux Docker 引擎及 Compose）：
 
 ```bash
-mvn -B -pl exercises/compose-postgres-basics/starter,exercises/compose-postgres-basics/solution -am verify
-mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
+mvn -B -pl exercises/cloud/postgres/starter,exercises/cloud/postgres/solution -am verify
+mvn -B -pl exercises/cloud/postgres/solution -am verify -Pcompose-it
 ```
 
 验证服务指标与管理端口隔离：
 
 ```bash
-mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am verify
+mvn -B -pl exercises/cloud/metrics/starter,exercises/cloud/metrics/solution -am verify
 ```
 
 验证跨服务 W3C 上下文和 span 父子关系（不需要 Docker 或采集后端）：
 
 ```bash
-mvn -B -pl exercises/service-tracing-basics/starter,exercises/service-tracing-basics/solution -am verify
+mvn -B -pl exercises/cloud/tracing/starter,exercises/cloud/tracing/solution -am verify
 ```
 
 验证下游调用预算、503 限次重试、并发隔离、熔断恢复和中断（不需要 Docker）：
 
 ```bash
-mvn -B -pl exercises/service-resilience-basics/starter,exercises/service-resilience-basics/solution -am verify
+mvn -B -pl exercises/cloud/resilience/starter,exercises/cloud/resilience/solution -am verify
 ```
 
 验证真实 Prometheus 采集、查询、告警规则与故障恢复（需要 Docker/Compose）：
 
 ```bash
-mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
+mvn -B -pl exercises/cloud/metrics/solution -am verify -Pprometheus-it
 ```
 
 验证主项目命令行课程管理：
@@ -397,42 +397,42 @@ npm run docs:build --prefix website
 - [熔断与半开恢复](docs/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery.md)
 - [CI 分层验证与构建门禁](docs/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates.md)
 - [CI 失败证据与诊断](docs/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence.md)
-- [成绩统计器练习](exercises/java-basics/README.md)
-- [面向对象练习](exercises/object-oriented/README.md)
-- [JUnit 5 专项练习模块](exercises/testing-basics/README.md)
-- [数据结构基础练习](exercises/data-structures-basics/README.md)
-- [算法入门练习](exercises/algorithms-basics/README.md)
-- [网络基础练习](exercises/network-basics/README.md)
-- [操作系统基础练习](exercises/operating-system-basics/README.md)
-- [数据库基础练习](exercises/database-basics/README.md)
-- [JDBC 基础练习](exercises/jdbc-basics/README.md)
-- [HTTP 基础练习](exercises/http-basics/README.md)
-- [Servlet 基础练习](exercises/servlet-basics/README.md)
-- [Web 基础综合练习](exercises/web-basics-review/README.md)
-- [Spring Boot 基础练习](exercises/spring-boot-basics/README.md)
-- [Spring Boot 配置练习](exercises/spring-boot-configuration/README.md)
-- [Spring Boot REST 校验练习](exercises/spring-boot-rest-validation/README.md)
-- [Spring Boot 分层架构练习](exercises/spring-boot-layered-architecture/README.md)
-- [Spring Boot JDBC 与事务练习](exercises/spring-boot-jdbc-transactions/README.md)
-- [Spring Boot 日志与请求追踪练习](exercises/spring-boot-logging/README.md)
-- [Spring Security 基础练习](exercises/spring-boot-security/README.md)
-- [企业级开发综合复盘练习](exercises/enterprise-basics-review/README.md)
-- [缓存基础练习](exercises/cache-basics/README.md)
-- [Redis 共享缓存练习](exercises/redis-cache/README.md)
-- [消息队列基础练习](exercises/message-queue-basics/README.md)
-- [搜索基础练习](exercises/search-basics/README.md)
-- [RPC 基础练习](exercises/rpc-basics/README.md)
-- [中间件综合实践练习](exercises/middleware-basics-review/README.md)
-- [并发基础练习](exercises/concurrency-basics/README.md)
-- [JVM 基础练习](exercises/jvm-basics/README.md)
-- [Java 模块化练习](exercises/modularity-basics/README.md)
-- [Java 高级综合复盘练习](exercises/advanced-basics-review/README.md)
-- [健康检查与就绪状态练习](exercises/service-health-basics/README.md)
-- [Compose 与 PostgreSQL 练习](exercises/compose-postgres-basics/README.md)
-- [服务指标与可观测性练习](exercises/service-metrics-basics/README.md)
-- [链路追踪与上下文传播练习](exercises/service-tracing-basics/README.md)
-- [下游调用保护练习](exercises/service-resilience-basics/README.md)
-- [CI 门禁与失败取证练习](exercises/ci-quality-gates/README.md)
+- [成绩统计器练习](exercises/basics/language/README.md)
+- [面向对象练习](exercises/basics/oop/README.md)
+- [JUnit 5 专项练习模块](exercises/foundation/testing/README.md)
+- [数据结构基础练习](exercises/foundation/structures/README.md)
+- [算法入门练习](exercises/foundation/algorithms/README.md)
+- [网络基础练习](exercises/foundation/network/README.md)
+- [操作系统基础练习](exercises/foundation/os/README.md)
+- [数据库基础练习](exercises/web/database/README.md)
+- [JDBC 基础练习](exercises/web/jdbc/README.md)
+- [HTTP 基础练习](exercises/web/http/README.md)
+- [Servlet 基础练习](exercises/web/servlet/README.md)
+- [Web 基础综合练习](exercises/web/review/README.md)
+- [Spring Boot 基础练习](exercises/spring/boot/README.md)
+- [Spring Boot 配置练习](exercises/spring/config/README.md)
+- [Spring Boot REST 校验练习](exercises/spring/validation/README.md)
+- [Spring Boot 分层架构练习](exercises/spring/layers/README.md)
+- [Spring Boot JDBC 与事务练习](exercises/spring/transactions/README.md)
+- [Spring Boot 日志与请求追踪练习](exercises/spring/logging/README.md)
+- [Spring Security 基础练习](exercises/spring/security/README.md)
+- [企业级开发综合复盘练习](exercises/spring/review/README.md)
+- [缓存基础练习](exercises/middleware/cache/README.md)
+- [Redis 共享缓存练习](exercises/middleware/redis/README.md)
+- [消息队列基础练习](exercises/middleware/messaging/README.md)
+- [搜索基础练习](exercises/middleware/search/README.md)
+- [RPC 基础练习](exercises/middleware/rpc/README.md)
+- [中间件综合实践练习](exercises/middleware/review/README.md)
+- [并发基础练习](exercises/advanced/concurrency/README.md)
+- [JVM 基础练习](exercises/advanced/jvm/README.md)
+- [Java 模块化练习](exercises/advanced/modules/README.md)
+- [Java 高级综合复盘练习](exercises/advanced/review/README.md)
+- [健康检查与就绪状态练习](exercises/cloud/health/README.md)
+- [Compose 与 PostgreSQL 练习](exercises/cloud/postgres/README.md)
+- [服务指标与可观测性练习](exercises/cloud/metrics/README.md)
+- [链路追踪与上下文传播练习](exercises/cloud/tracing/README.md)
+- [下游调用保护练习](exercises/cloud/resilience/README.md)
+- [CI 门禁与失败取证练习](exercises/ci/gates/README.md)
 - [命令行课程管理主项目](flagship-project/README.md)
 - [写作规范](docs/zh-CN/writing-guide.md)
 - [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)
@@ -443,11 +443,13 @@ npm run docs:build --prefix website
 ```text
 docs/               课程、手册、路线和项目文档
 examples/           可独立运行的知识点示例
-exercises/          带自动测试的分级练习
+exercises/          按 8 个阶段分组的练习，见 exercises/README.md
 mini-projects/      阶段性小项目
 flagship-project/   贯穿式主项目
 website/            VitePress 文档站
 ```
+
+练习目录已按阶段收拢并缩短名称，例如 `exercises/spring/transactions`、`exercises/cloud/health`。保留 starter/solution、Maven artifactId 和 Java 包名；详细分组与运行方式见[练习索引](exercises/README.md)。
 
 ## 内容状态
 

@@ -24,19 +24,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的 JDBC 基础练习：
 
-- [`exercises/jdbc-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jdbc-basics/starter)：学习者编辑区。
-- [`exercises/jdbc-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jdbc-basics/solution)：参考实现和完整测试。
+- [`exercises/web/jdbc/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/jdbc/starter)：学习者编辑区。
+- [`exercises/web/jdbc/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/jdbc/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/jdbc-basics/starter -am test
+mvn -B -pl exercises/web/jdbc/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/jdbc-basics/solution -am test
+mvn -B -pl exercises/web/jdbc/solution -am test
 ```
 
 ## JDBC 调用链

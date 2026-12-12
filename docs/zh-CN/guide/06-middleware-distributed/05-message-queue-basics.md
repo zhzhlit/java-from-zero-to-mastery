@@ -22,15 +22,15 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/starter)：补全 CourseEventQueue 的公开操作，字段模型和读取辅助方法已提供。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/solution)：完整实现、10 项默认测试、8 项真实 Redis 集成测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/starter)：补全 CourseEventQueue 的公开操作，字段模型和读取辅助方法已提供。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/solution)：完整实现、10 项默认测试、8 项真实 Redis 集成测试。
 
 ```bash
-mvn -B -pl exercises/message-queue-basics/solution -am test
-mvn -B -pl exercises/message-queue-basics/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/messaging/solution -am test
+mvn -B -pl exercises/middleware/messaging/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-starter 两个测试类初始禁用，完成后移除标记。专用 Redis 和示例启动命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics#readme)。
+starter 两个测试类初始禁用，完成后移除标记。专用 Redis 和示例启动命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging#readme)。
 
 本章基础测试仍为 10 项默认、8 项真实 Redis；模块加入恢复、Inbox、死信及发布 Outbox 后，总计为 46 项默认、25 项 Redis 集成测试，starter 对应九个测试类分别禁用。
 

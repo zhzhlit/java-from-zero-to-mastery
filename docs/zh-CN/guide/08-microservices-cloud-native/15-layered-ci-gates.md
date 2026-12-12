@@ -2,7 +2,7 @@
 
 ## 本章目标
 
-承接 [熔断与半开恢复](./14-circuit-breaker-recovery.md)，让项目的验证任务既能独立反馈，又能给出一个不会误放行的总结果。本章修改实际 .github/workflows/ci.yml，并增加 [ci-quality-gates](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci-quality-gates) 的 Node 22 starter/solution 练习，不新增 Java 模块。
+承接 [熔断与半开恢复](./14-circuit-breaker-recovery.md)，让项目的验证任务既能独立反馈，又能给出一个不会误放行的总结果。本章修改实际 .github/workflows/ci.yml，并增加 [ci-quality-gates](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci/gates) 的 Node 22 starter/solution 练习，不新增 Java 模块。
 
 原先 Java、容器和文档串在一个 job 中，前面的容器步骤失败会使后面的文档步骤无法执行。分层不是删掉慢测试，而是让 Java 与文档独立运行，容器与镜像交付保留独立职责，最后汇总所有必需结果。
 

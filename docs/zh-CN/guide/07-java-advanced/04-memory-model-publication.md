@@ -15,13 +15,13 @@ verifiedAt: "2026-11-13"
 
 先完成[锁与复合状态](./03-locks-composite-state.md)。本章继续扩展同一模块，不新增依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/starter)：补全 PublishedCourseCatalog.publish 与 snapshot，解释已有 volatile 与 synchronized 的职责。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/solution)：完整实现、SafePublicationDemo 和 8 项新增测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics#readme)：输入、命令与边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/starter)：补全 PublishedCourseCatalog.publish 与 snapshot，解释已有 volatile 与 synchronized 的职责。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/solution)：完整实现、SafePublicationDemo 和 8 项新增测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency#readme)：输入、命令与边界。
 
 ```bash
-mvn -B -pl exercises/concurrency-basics/starter -am test
-mvn -B -pl exercises/concurrency-basics/solution -am verify
+mvn -B -pl exercises/advanced/concurrency/starter -am test
+mvn -B -pl exercises/advanced/concurrency/solution -am verify
 ```
 
 加入虚拟线程资源限流后模块共 49 项测试，starter 五个测试类各自禁用，完成后移除对应 `@Disabled`。

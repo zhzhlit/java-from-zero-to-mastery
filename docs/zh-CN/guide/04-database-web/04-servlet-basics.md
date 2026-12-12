@@ -24,19 +24,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的 Servlet 基础练习：
 
-- [`exercises/servlet-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/servlet-basics/starter)：学习者编辑区。
-- [`exercises/servlet-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/servlet-basics/solution)：参考实现和完整测试。
+- [`exercises/web/servlet/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/servlet/starter)：学习者编辑区。
+- [`exercises/web/servlet/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/servlet/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/servlet-basics/starter -am test
+mvn -B -pl exercises/web/servlet/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/servlet-basics/solution -am test
+mvn -B -pl exercises/web/servlet/solution -am test
 ```
 
 ## Servlet 解决什么问题

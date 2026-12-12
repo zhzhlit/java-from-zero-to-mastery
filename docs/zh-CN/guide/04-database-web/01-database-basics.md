@@ -24,19 +24,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的数据库基础练习：
 
-- [`exercises/database-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/database-basics/starter)：学习者编辑区。
-- [`exercises/database-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/database-basics/solution)：参考实现和完整测试。
+- [`exercises/web/database/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/database/starter)：学习者编辑区。
+- [`exercises/web/database/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/database/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/database-basics/starter -am test
+mvn -B -pl exercises/web/database/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/database-basics/solution -am test
+mvn -B -pl exercises/web/database/solution -am test
 ```
 
 ## 为什么先不连真实数据库

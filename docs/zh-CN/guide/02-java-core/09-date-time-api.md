@@ -183,14 +183,14 @@ assertEquals(LocalDate.of(2026, 6, 27), schedule.completionDate());
 
 - [`StudySchedule`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/main/java/io/github/javamastery/core/oop/StudySchedule.java) 展示 `LocalDate`、`LocalTime`、`LocalDateTime`、`Duration`、`ChronoUnit` 和 `DateTimeFormatter`。
 - [`StudyScheduleTest`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/test/java/io/github/javamastery/core/oop/StudyScheduleTest.java) 覆盖日期递增、结束时间、完成日期、格式化、只读返回和非法输入。
-- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/object-oriented) 提供同主题 starter/solution。
+- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/oop) 提供同主题 starter/solution。
 
 使用 Java 21 运行对应测试：
 
 ```bash
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
-mvn -B -pl exercises/object-oriented/solution -am test
+mvn -B -pl exercises/basics/oop/starter -am compile
+mvn -B -pl exercises/basics/oop/solution -am test
 ```
 
 ## 常见错误与调试提示

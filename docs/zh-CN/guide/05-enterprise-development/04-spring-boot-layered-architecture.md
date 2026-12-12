@@ -23,19 +23,19 @@ verifiedAt: "2026-07-10"
 
 本章对应仓库中的 Spring Boot 分层架构练习：
 
-- [`exercises/spring-boot-layered-architecture/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-layered-architecture/starter)：学习者编辑区。
-- [`exercises/spring-boot-layered-architecture/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-layered-architecture/solution)：参考实现和完整测试。
+- [`exercises/spring/layers/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/layers/starter)：学习者编辑区。
+- [`exercises/spring/layers/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/layers/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/spring-boot-layered-architecture/starter -am test
+mvn -B -pl exercises/spring/layers/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/spring-boot-layered-architecture/solution -am test
+mvn -B -pl exercises/spring/layers/solution -am test
 ```
 
 ## 三层职责

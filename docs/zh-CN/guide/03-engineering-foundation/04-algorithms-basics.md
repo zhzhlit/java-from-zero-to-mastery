@@ -23,19 +23,19 @@ verifiedAt: "2026-06-29"
 
 本章对应仓库中的算法入门练习：
 
-- [`exercises/algorithms-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/algorithms-basics/starter)：学习者编辑区。
-- [`exercises/algorithms-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/algorithms-basics/solution)：参考实现和完整测试。
+- [`exercises/foundation/algorithms/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/algorithms/starter)：学习者编辑区。
+- [`exercises/foundation/algorithms/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/algorithms/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/algorithms-basics/starter -am test
+mvn -B -pl exercises/foundation/algorithms/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/algorithms-basics/solution -am test
+mvn -B -pl exercises/foundation/algorithms/solution -am test
 ```
 
 ## 算法先问什么

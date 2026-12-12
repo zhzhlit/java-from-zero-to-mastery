@@ -19,15 +19,15 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/enterprise-basics-review/starter)：报名事务与安全链骨架。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/enterprise-basics-review/solution)：独立可运行实现与 12 项测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/review/starter)：报名事务与安全链骨架。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/review/solution)：独立可运行实现与 12 项测试。
 
 ```bash
-mvn -B -pl exercises/enterprise-basics-review/starter -am test
-mvn -B -pl exercises/enterprise-basics-review/solution -am test
+mvn -B -pl exercises/spring/review/starter -am test
+mvn -B -pl exercises/spring/review/solution -am test
 ```
 
-starter 初始跳过 12 项，完成实现后移除测试类上的 `@Disabled`。启动前按 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/enterprise-basics-review#readme) 设置本地密码，不提供默认凭证。
+starter 初始跳过 12 项，完成实现后移除测试类上的 `@Disabled`。启动前按 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/review#readme) 设置本地密码，不提供默认凭证。
 
 ## 一次报名经过哪些边界
 

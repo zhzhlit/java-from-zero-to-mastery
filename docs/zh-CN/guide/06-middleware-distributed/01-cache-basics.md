@@ -22,15 +22,15 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cache-basics/starter)：缓存读取、更新失效和显式失效骨架。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cache-basics/solution)：完整实现及 11 项测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/cache/starter)：缓存读取、更新失效和显式失效骨架。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/cache/solution)：完整实现及 11 项测试。
 
 ```bash
-mvn -B -pl exercises/cache-basics/starter -am test
-mvn -B -pl exercises/cache-basics/solution -am test
+mvn -B -pl exercises/middleware/cache/starter -am test
+mvn -B -pl exercises/middleware/cache/solution -am test
 ```
 
-完成 starter 后移除测试类的 `@Disabled`。演示运行命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cache-basics#readme)。
+完成 starter 后移除测试类的 `@Disabled`。演示运行命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/cache#readme)。
 
 ## 数据源不是缓存
 

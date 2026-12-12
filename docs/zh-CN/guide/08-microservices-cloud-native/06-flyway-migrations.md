@@ -4,7 +4,7 @@
 
 承接 [Compose 与外部 PostgreSQL](./05-compose-postgres.md)，在同一个练习中区分空库初始化与已有数据升级。Compose 的 PostgreSQL 初始化目录只在空数据目录执行，不会管理后续版本。
 
-练习见 [compose-postgres-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/compose-postgres-basics)。starter 保留 V1 及基础设施，补全 V2 的字段与约束，再启用 CourseMigrationTest 和 ComposePostgresIT；仍需完成上一章的 CourseRepository。
+练习见 [compose-postgres-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/postgres)。starter 保留 V1 及基础设施，补全 V2 的字段与约束，再启用 CourseMigrationTest 和 ComposePostgresIT；仍需完成上一章的 CourseRepository。
 
 ## 迁移按版本追加
 
@@ -37,8 +37,8 @@ baseline-on-migrate 默认关闭，clean 禁用。发现非空库但没有 Flywa
 ## 验证
 
 ```bash
-mvn -B -pl exercises/compose-postgres-basics/starter,exercises/compose-postgres-basics/solution -am clean verify
-mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
+mvn -B -pl exercises/cloud/postgres/starter,exercises/cloud/postgres/solution -am clean verify
+mvn -B -pl exercises/cloud/postgres/solution -am verify -Pcompose-it
 ```
 
 默认新增 6 项迁移测试：空库升级、带数据升级、重复执行、修改历史脚本后的校验失败、显式 baseline、禁用 clean。使用隔离的 H2 数据库，不能代替真实 PostgreSQL 验证。

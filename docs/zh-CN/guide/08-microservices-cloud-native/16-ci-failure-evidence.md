@@ -2,7 +2,7 @@
 
 ## 本章目标
 
-承接 [CI 分层验证与构建门禁](./15-layered-ci-gates.md)，为失败结果留下可定位、范围明确的证据。继续使用 [ci-quality-gates](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci-quality-gates) 的 Node 22 starter/solution，不新增 Java 模块或依赖，不需要本机 Docker。
+承接 [CI 分层验证与构建门禁](./15-layered-ci-gates.md)，为失败结果留下可定位、范围明确的证据。继续使用 [ci-quality-gates](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci/gates) 的 Node 22 starter/solution，不新增 Java 模块或依赖，不需要本机 Docker。
 
 红色结果只能说明验证没通过，不能单凭状态判断是编译、测试、文档、下游环境还是交付失败。本章保留原始 job 结果，不用“成功上传日志”覆盖原来的失败。
 

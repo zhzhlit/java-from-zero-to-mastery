@@ -4,10 +4,10 @@
 
 将[非 root 容器](./04-container-nonroot.md)中的单进程服务扩展为应用加数据库，理解启动依赖、运行时就绪状态和容器生命周期之外的数据生命周期。
 
-新练习是 [compose-postgres-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/compose-postgres-basics)。先阅读模块 README，按 starter 补全查询，再对照 solution。默认 6 项测试使用 H2；真实数据库验证单独运行：
+新练习是 [compose-postgres-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/postgres)。先阅读模块 README，按 starter 补全查询，再对照 solution。默认 6 项测试使用 H2；真实数据库验证单独运行：
 
 ```bash
-mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
+mvn -B -pl exercises/cloud/postgres/solution -am verify -Pcompose-it
 ```
 
 需要运行中的 Linux Docker 引擎和 Compose；不会自动安装或启动 Docker。

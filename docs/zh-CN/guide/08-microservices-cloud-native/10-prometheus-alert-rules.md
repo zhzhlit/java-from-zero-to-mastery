@@ -2,7 +2,7 @@
 
 ## 本章目标
 
-承接 [Prometheus 采集与查询](./09-prometheus-scraping.md)，为已观测到的抓取失败定义一条可验证的告警。继续使用 [service-metrics-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-metrics-basics)，不增加业务接口或外部通知渠道。
+承接 [Prometheus 采集与查询](./09-prometheus-scraping.md)，为已观测到的抓取失败定义一条可验证的告警。继续使用 [service-metrics-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/metrics)，不增加业务接口或外部通知渠道。
 
 starter 先完成计时与采集路径，再修正 prometheus/alerts.yml 的表达式并移除测试类上的 @Disabled。solution 提供完整规则与两层验证。
 
@@ -67,8 +67,8 @@ firing 不是通知送达。本例没有 Alertmanager，也没有邮件、短信
 ## 验证
 
 ```bash
-mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am clean verify
-mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
+mvn -B -pl exercises/cloud/metrics/starter,exercises/cloud/metrics/solution -am clean verify
+mvn -B -pl exercises/cloud/metrics/solution -am verify -Pprometheus-it
 ```
 
 默认 12 项测试不需要 Docker。显式 profile 运行 8 项集成测试：原有 5 项采集/查询场景，以及本章的规则测试、真实告警状态、业务 404 三项。starter 对应测试保留 @Disabled，供逐步完成练习后启用。缺少 Docker、Compose 或 Linux 引擎时显式失败，不自动跳过。

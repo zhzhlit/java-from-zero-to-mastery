@@ -22,19 +22,19 @@ verifiedAt: "2026-06-29"
 
 本章对应仓库中的数据结构基础练习：
 
-- [`exercises/data-structures-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/data-structures-basics/starter)：学习者编辑区。
-- [`exercises/data-structures-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/data-structures-basics/solution)：参考实现和完整测试。
+- [`exercises/foundation/structures/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/structures/starter)：学习者编辑区。
+- [`exercises/foundation/structures/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/structures/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/data-structures-basics/starter -am test
+mvn -B -pl exercises/foundation/structures/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/data-structures-basics/solution -am test
+mvn -B -pl exercises/foundation/structures/solution -am test
 ```
 
 ## 数据结构学什么

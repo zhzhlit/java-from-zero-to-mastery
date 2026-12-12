@@ -4,7 +4,7 @@
 
 承接 [Flyway 与数据库版本迁移](./06-flyway-migrations.md)，区分源码、JAR、镜像和工作流制品。沿用 service-health-basics，完成从已验证构建到独立下载运行的链路，不引入镜像仓库账号或生产部署。
 
-练习见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics#readme)。starter 补齐 Dockerfile 的非 root 权限、revision/source 标签及前置练习，再启用 ContainerImageIT；归档方法还需移除独立的 @Disabled，可与前章容器练习分开完成。
+练习见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health#readme)。starter 补齐 Dockerfile 的非 root 权限、revision/source 标签及前置练习，再启用 ContainerImageIT；归档方法还需移除独立的 @Disabled，可与前章容器练习分开完成。
 
 ## 三种身份不要混用
 
@@ -41,8 +41,8 @@ verify-delivery 使用 needs: verify 等待前置作业成功，在新 runner �
 ## 本地验证
 
 ```bash
-mvn -B -pl exercises/service-health-basics/starter,exercises/service-health-basics/solution -am clean verify
-mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it
+mvn -B -pl exercises/cloud/health/starter,exercises/cloud/health/solution -am clean verify
+mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it
 ```
 
 默认仍为 14 项普通测试及 6 项 JAR 集成测试；Docker profile 运行 4 项真实容器测试。新增用例 save 到临时目录、删除自己创建的标签，再 load 并核对 ID、标签、UID 和 HTTP。失败不能改成跳过 Docker 或忽略错误。

@@ -4,7 +4,7 @@
 
 在[镜像归档交付](./07-image-delivery.md)之后，为运行中的服务提供可检查的指标。继续使用已有 Actuator/Micrometer，新增 service-metrics-basics，不改变之前只暴露 health 的服务。
 
-[模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-metrics-basics#readme)提供运行、端口和练习命令。starter 完成 CourseCatalog.find 的计时后，启用 12 项测试；solution 给出完整实现。
+[模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/metrics#readme)提供运行、端口和练习命令。starter 完成 CourseCatalog.find 的计时后，启用 12 项测试；solution 给出完整实现。
 
 ## 指标不是日志或健康状态
 
@@ -41,7 +41,7 @@ management.server.port 和 server.port 必须不同，独立管理地址才有�
 ## 验证
 
 ```bash
-mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am clean verify
+mvn -B -pl exercises/cloud/metrics/starter,exercises/cloud/metrics/solution -am clean verify
 ```
 
 5 项单元测试通过 SimpleMeterRegistry 检查结果、计数、低基数与并发准确性。7 项 HTTP 测试运行两个随机端口，检查真实 Prometheus scrape、JVM 指标、HTTP 模板标签、404、端口隔离、敏感端点和独立探针。

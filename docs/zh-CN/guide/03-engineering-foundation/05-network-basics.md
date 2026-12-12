@@ -24,19 +24,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的网络基础练习：
 
-- [`exercises/network-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/network-basics/starter)：学习者编辑区。
-- [`exercises/network-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/network-basics/solution)：参考实现和完整测试。
+- [`exercises/foundation/network/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/network/starter)：学习者编辑区。
+- [`exercises/foundation/network/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/network/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/network-basics/starter -am test
+mvn -B -pl exercises/foundation/network/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/network-basics/solution -am test
+mvn -B -pl exercises/foundation/network/solution -am test
 ```
 
 ## 为什么先不真实联网

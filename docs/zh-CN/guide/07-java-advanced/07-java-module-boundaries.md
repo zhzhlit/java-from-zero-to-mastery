@@ -15,13 +15,13 @@ verifiedAt: "2026-11-27"
 
 先完成[虚拟线程与资源限流](./06-virtual-thread-limits.md)，并复习[接口](../02-java-core/04-interfaces.md)。本章新增 modularity-basics，使用独立 contract/starter/solution，不迁移已有框架练习。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/modularity-basics/starter)：补全目录及模块声明，再启用 8 项测试。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/modularity-basics/solution)：完整实现、模块描述符与消费者编译验证。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/modularity-basics#readme)：结构、输入与运行命令。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/modules/starter)：补全目录及模块声明，再启用 8 项测试。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/modules/solution)：完整实现、模块描述符与消费者编译验证。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/modules#readme)：结构、输入与运行命令。
 
 ```bash
-mvn -B -pl exercises/modularity-basics/starter -am test
-mvn -B -pl exercises/modularity-basics/solution -am verify
+mvn -B -pl exercises/advanced/modules/starter -am test
+mvn -B -pl exercises/advanced/modules/solution -am verify
 ```
 
 ## 构建依赖不等于模块可读性
@@ -58,7 +58,7 @@ internal.ListCourseCatalog 为供同模块的不同包调用而声明 public，�
 先完成上面的构建，在仓库根目录执行：
 
 ```bash
-java --module-path exercises/modularity-basics/contract/target/classes:exercises/modularity-basics/solution/target/classes --module io.github.javamastery.exercises.modularity/io.github.javamastery.exercises.modularity.ModularityDemo
+java --module-path exercises/advanced/modules/contract/target/classes:exercises/advanced/modules/solution/target/classes --module io.github.javamastery.exercises.modularity/io.github.javamastery.exercises.modularity.ModularityDemo
 ```
 
 演示应显示 Named module: true、课程数 2 与课程标题。Windows 将路径列表分隔符替换为 `;`，并给整个路径列表加引号。

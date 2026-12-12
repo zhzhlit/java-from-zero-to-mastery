@@ -22,12 +22,12 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-jdbc-transactions/starter)：Repository 与事务流程骨架。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-jdbc-transactions/solution)：完整参考实现和 9 个集成测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/transactions/starter)：Repository 与事务流程骨架。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/transactions/solution)：完整参考实现和 9 个集成测试。
 
 ```bash
-mvn -B -pl exercises/spring-boot-jdbc-transactions/starter -am test
-mvn -B -pl exercises/spring-boot-jdbc-transactions/solution -am test
+mvn -B -pl exercises/spring/transactions/starter -am test
+mvn -B -pl exercises/spring/transactions/solution -am test
 ```
 
 starter 初始跳过 9 个测试；完成实现并移除测试类的 `@Disabled` 后，应全部通过。
@@ -106,7 +106,7 @@ public EnrollmentDto enroll(long courseId, String student) {
 
 ## API 与可观察结果
 
-按 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-jdbc-transactions#readme) 启动应用后：
+按 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/transactions#readme) 启动应用后：
 
 ```bash
 curl http://localhost:8080/courses

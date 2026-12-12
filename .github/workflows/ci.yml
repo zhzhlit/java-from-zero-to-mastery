@@ -100,25 +100,25 @@ jobs:
           java-version: "21"
           cache: maven
       - name: Verify Redis integrations
-        run: mvn -B -pl exercises/redis-cache/solution,exercises/message-queue-basics/solution,exercises/middleware-basics-review/solution -am verify -Predis-it
+        run: mvn -B -pl exercises/middleware/redis/solution,exercises/middleware/messaging/solution,exercises/middleware/review/solution -am verify -Predis-it
       - name: Verify container image and non-root runtime
-        run: mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it
+        run: mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it
       - name: Verify Compose PostgreSQL persistence and Flyway migrations
-        run: mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it
+        run: mvn -B -pl exercises/cloud/postgres/solution -am verify -Pcompose-it
       - name: Verify Prometheus scraping, queries and alert rules
         timeout-minutes: 10
-        run: mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
+        run: mvn -B -pl exercises/cloud/metrics/solution -am verify -Pprometheus-it
       - name: Run middleware review runtime smoke test
         run: |
-          mvn -B -pl exercises/middleware-basics-review/solution -am package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
-          java -cp 'exercises/middleware-basics-review/solution/target/classes:exercises/middleware-basics-review/solution/target/dependency/*' io.github.javamastery.exercises.middleware.MiddlewareReviewDemo
+          mvn -B -pl exercises/middleware/review/solution -am package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
+          java -cp 'exercises/middleware/review/solution/target/classes:exercises/middleware/review/solution/target/dependency/*' io.github.javamastery.exercises.middleware.MiddlewareReviewDemo
       - name: Export revision-tagged service image
         timeout-minutes: 5
         env:
           REVISION: ${{ github.sha }}
         run: |
           image="java-mastery-service:${REVISION}"
-          docker build --build-arg "VCS_REF=${REVISION}" --tag "$image" exercises/service-health-basics/solution
+          docker build --build-arg "VCS_REF=${REVISION}" --tag "$image" exercises/cloud/health/solution
           mkdir -p target/image-delivery
           docker image inspect --format '{{.Id}}' "$image" > target/image-delivery/image-id.txt
           docker image save --output target/image-delivery/service-image.tar "$image"
@@ -198,11 +198,11 @@ jobs:
       - name: Write bounded CI result evidence
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
-        run: node exercises/ci-quality-gates/solution/write-evidence.mjs
+        run: node exercises/ci/gates/solution/write-evidence.mjs
       - name: Require every validation job to succeed
         env:
           NEEDS_JSON: ${{ toJSON(needs) }}
-        run: node exercises/ci-quality-gates/solution/require-success.mjs
+        run: node exercises/ci/gates/solution/require-success.mjs
       - name: Upload CI result evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4

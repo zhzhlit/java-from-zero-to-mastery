@@ -2,7 +2,7 @@
 
 ## 本章目标
 
-承接 [并发隔离与快速失败](./13-bulkhead-fail-fast.md)，继续在 [service-resilience-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-resilience-basics) 中保护下游调用。使用 Resilience4j CircuitBreaker 2.4.0 的真实状态机，不自己实现并发状态切换；版本固定在模块父 POM，不引入 Spring Starter 或 AOP，不需要 Docker。
+承接 [并发隔离与快速失败](./13-bulkhead-fail-fast.md)，继续在 [service-resilience-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/resilience) 中保护下游调用。使用 Resilience4j CircuitBreaker 2.4.0 的真实状态机，不自己实现并发状态切换；版本固定在模块父 POM，不引入 Spring Starter 或 AOP，不需要 Docker。
 
 超时限制一次调用等待时间，并发隔离限制准入数量，熔断根据最近结果临时拒绝新的调用。三者职责不同，不能用“加了熔断”代替超时或并发边界。
 
@@ -52,7 +52,7 @@ CLOSED 允许调用并记录结果；OPEN 在本地抛出 CallNotPermittedExcept
 starter 先完成前两章的重试与并发隔离，再将 CircuitBreakingCourseClient.find 接到传入熔断器的 executeCallable。保留 IOException、InterruptedException 以及 CallNotPermittedException 的原始语义，不能捕获所有错误后返回空课程。然后移除第三个测试类上的 @Disabled。
 
 ```bash
-mvn -B -pl exercises/service-resilience-basics/starter,exercises/service-resilience-basics/solution -am clean verify
+mvn -B -pl exercises/cloud/resilience/starter,exercises/cloud/resilience/solution -am clean verify
 ```
 
 solution 共 35 项测试，其中本章新增 13 项，使用真实本机 HTTP、真实 Resilience4j、可控 Clock 与 latch：

@@ -157,14 +157,14 @@ LearningQueue queue = new LearningQueue();
 - [`ReviewResultSelector`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/main/java/io/github/javamastery/core/oop/ReviewResultSelector.java) 展示泛型方法和上界。
 - [`LearningQueueTest`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/test/java/io/github/javamastery/core/oop/LearningQueueTest.java) 覆盖不同元素类型、只读返回和空队列访问。
 - [`ReviewResultSelectorTest`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/test/java/io/github/javamastery/core/oop/ReviewResultSelectorTest.java) 覆盖具体类型保留、不同实现类和非法输入。
-- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/object-oriented) 提供同主题 starter/solution。
+- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/oop) 提供同主题 starter/solution。
 
 使用 Java 21 运行对应测试：
 
 ```bash
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
-mvn -B -pl exercises/object-oriented/solution -am test
+mvn -B -pl exercises/basics/oop/starter -am compile
+mvn -B -pl exercises/basics/oop/solution -am test
 ```
 
 ## 常见错误与调试提示

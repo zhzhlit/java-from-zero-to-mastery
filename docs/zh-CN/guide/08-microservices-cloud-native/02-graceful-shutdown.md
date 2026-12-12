@@ -15,13 +15,13 @@ verifiedAt: "2026-12-04"
 
 先完成[健康检查与就绪状态](./01-service-health-probes.md)。本章继续扩展 service-health-basics，不新增依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics/starter)：在已有 application.yml 中配置优雅停机，再启用 GracefulShutdownTest。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics/solution)：完整配置和 4 项新增集成测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics#readme)：启动命令和资源所有权边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health/starter)：在已有 application.yml 中配置优雅停机，再启用 GracefulShutdownTest。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health/solution)：完整配置和 4 项新增集成测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health#readme)：启动命令和资源所有权边界。
 
 ```bash
-mvn -B -pl exercises/service-health-basics/starter -am test
-mvn -B -pl exercises/service-health-basics/solution -am verify
+mvn -B -pl exercises/cloud/health/starter -am test
+mvn -B -pl exercises/cloud/health/solution -am verify
 ```
 
 模块共 10 项测试；starter 两个测试类分别禁用。无需给业务服务增加慢请求或公开关闭接口。

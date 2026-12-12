@@ -7,7 +7,7 @@ import { test } from 'node:test';
 import { loggedCommand, parseWorkflow, validateWorkflow, workflowUrl } from './check-ci.mjs';
 
 const original = () => parseWorkflow(readFileSync(workflowUrl, 'utf8'));
-const gateCheck = workflow => workflow.jobs.verify.steps.find(step => step.run === 'node exercises/ci-quality-gates/solution/require-success.mjs');
+const gateCheck = workflow => workflow.jobs.verify.steps.find(step => step.run === 'node exercises/ci/gates/solution/require-success.mjs');
 
 test('the actual CI workflow satisfies its contracts', () => {
   assert.doesNotThrow(() => validateWorkflow(original()));

@@ -123,14 +123,14 @@ assertEquals(1, service.getEnrolledCount());
 - [`EnrollmentException`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/main/java/io/github/javamastery/core/oop/EnrollmentException.java) 展示自定义业务异常。
 - [`EnrollmentService`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/main/java/io/github/javamastery/core/oop/EnrollmentService.java) 展示抛出异常和捕获预期失败。
 - [`EnrollmentServiceTest`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/test/java/io/github/javamastery/core/oop/EnrollmentServiceTest.java) 覆盖成功报名、容量满、非法输入和失败后状态。
-- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/object-oriented) 提供同主题 starter/solution。
+- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/oop) 提供同主题 starter/solution。
 
 使用 Java 21 运行对应测试：
 
 ```bash
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
-mvn -B -pl exercises/object-oriented/solution -am test
+mvn -B -pl exercises/basics/oop/starter -am compile
+mvn -B -pl exercises/basics/oop/solution -am test
 ```
 
 ## 常见错误与调试提示

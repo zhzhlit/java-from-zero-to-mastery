@@ -20,12 +20,12 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-logging/starter)：过滤器骨架与禁用测试。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-logging/solution)：完整过滤器和 8 个测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/logging/starter)：过滤器骨架与禁用测试。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/logging/solution)：完整过滤器和 8 个测试。
 
 ```bash
-mvn -B -pl exercises/spring-boot-logging/starter -am test
-mvn -B -pl exercises/spring-boot-logging/solution -am test
+mvn -B -pl exercises/spring/logging/starter -am test
+mvn -B -pl exercises/spring/logging/solution -am test
 ```
 
 starter 初始跳过 8 项；完成后移除测试类上的 `@Disabled`，预期全部通过。
@@ -113,7 +113,7 @@ event=http_request method=GET status=200 durationMs=3 completed=true
 - **进阶**：完成请求 ID 校验、响应头与 MDC 设置，让业务日志和完成日志共享 ID。
 - **挑战**：完成正常、404、异常路径的日志与清理，验证同一线程处理下一次请求时不会沿用旧 ID。
 
-完整启动命令见 [练习 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-logging#readme)。
+完整启动命令见 [练习 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/logging#readme)。
 
 ## 验证与排查
 

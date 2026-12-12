@@ -15,13 +15,13 @@ verifiedAt: "2026-11-27"
 
 先完成[安全发布](./04-memory-model-publication.md)、[虚拟线程与资源限流](./06-virtual-thread-limits.md)和 [JFR 事件](./08-jfr-task-observation.md)。本章新增 advanced-basics-review，复用前章 solution，不新增第三方依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced-basics-review/starter)：补全 CoursePreviewService.preview，启用 8 项测试。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced-basics-review/solution)：完整组合、真实 JFR 测试及演示。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced-basics-review#readme)：运行命令、输入和行为边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/review/starter)：补全 CoursePreviewService.preview，启用 8 项测试。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/review/solution)：完整组合、真实 JFR 测试及演示。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/review#readme)：运行命令、输入和行为边界。
 
 ```bash
-mvn -B -pl exercises/advanced-basics-review/starter -am test
-mvn -B -pl exercises/advanced-basics-review/solution -am verify
+mvn -B -pl exercises/advanced/review/starter -am test
+mvn -B -pl exercises/advanced/review/solution -am verify
 ```
 
 ## 一批请求只选择一个版本
@@ -60,8 +60,8 @@ Future 已取消也不证明任务体已退出。取消与取许可存在竞态�
 ## 演示与诊断证据
 
 ```bash
-mvn -B -pl exercises/advanced-basics-review/solution -am package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
-java -cp 'exercises/advanced-basics-review/solution/target/classes:exercises/advanced-basics-review/solution/target/dependency/*' io.github.javamastery.exercises.advanced.AdvancedReviewDemo
+mvn -B -pl exercises/advanced/review/solution -am package dependency:copy-dependencies -DincludeScope=runtime -DoutputDirectory=target/dependency
+java -cp 'exercises/advanced/review/solution/target/classes:exercises/advanced/review/solution/target/dependency/*' io.github.javamastery.exercises.advanced.AdvancedReviewDemo
 ```
 
 演示返回版本 1，标题顺序为 JVM 观察、Java 高级，实际 lookup 事件 2 个、失败 0 个，执行器最终终止；PID 与临时 preview.jfr 路径是动态值。录制与执行器都由演示持有，任务真正完成后停止并保存自己的录制，不接管其他应用。

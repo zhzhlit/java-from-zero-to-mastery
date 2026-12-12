@@ -96,8 +96,8 @@ mvn -B -pl examples/java-basics -am \
 练习模块：
 
 ```bash
-mvn -B -pl exercises/java-basics/starter -am compile
-mvn -B -pl exercises/java-basics/solution -am test
+mvn -B -pl exercises/basics/language/starter -am compile
+mvn -B -pl exercises/basics/language/solution -am test
 ```
 
 ## 常见错误与排查

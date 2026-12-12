@@ -14,41 +14,12 @@
     <packaging>pom</packaging>
 
     <modules>
-        <module>basics-methods</module>
-        <module>java-basics</module>
-        <module>object-oriented</module>
-        <module>testing-basics</module>
-        <module>data-structures-basics</module>
-        <module>algorithms-basics</module>
-        <module>network-basics</module>
-        <module>operating-system-basics</module>
-        <module>database-basics</module>
-        <module>jdbc-basics</module>
-        <module>http-basics</module>
-        <module>servlet-basics</module>
-        <module>web-basics-review</module>
-        <module>spring-boot-basics</module>
-        <module>spring-boot-configuration</module>
-        <module>spring-boot-rest-validation</module>
-        <module>spring-boot-layered-architecture</module>
-        <module>spring-boot-jdbc-transactions</module>
-        <module>spring-boot-logging</module>
-        <module>spring-boot-security</module>
-        <module>enterprise-basics-review</module>
-        <module>cache-basics</module>
-        <module>redis-cache</module>
-        <module>message-queue-basics</module>
-        <module>search-basics</module>
-        <module>rpc-basics</module>
-        <module>middleware-basics-review</module>
-        <module>concurrency-basics</module>
-        <module>jvm-basics</module>
-        <module>modularity-basics</module>
-        <module>advanced-basics-review</module>
-        <module>service-health-basics</module>
-        <module>compose-postgres-basics</module>
-        <module>service-metrics-basics</module>
-        <module>service-tracing-basics</module>
-        <module>service-resilience-basics</module>
+        <module>basics</module>
+        <module>foundation</module>
+        <module>web</module>
+        <module>spring</module>
+        <module>middleware</module>
+        <module>advanced</module>
+        <module>cloud</module>
     </modules>
 </project>

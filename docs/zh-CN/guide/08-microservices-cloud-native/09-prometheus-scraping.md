@@ -4,7 +4,7 @@
 
 承接[服务指标与低基数标签](./08-service-metrics.md)，让导出的 scrape 真正进入 Prometheus，再通过 HTTP API 查询、观察目标故障与历史数据。
 
-继续使用 [service-metrics-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-metrics-basics)。starter 保留基础设施，先完成前章的查询计时，再修正 prometheus.yml 中的 metrics_path；启用 PrometheusScrapingIT，不能只凭 promtool 语法通过认定采集成功。
+继续使用 [service-metrics-basics](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/metrics)。starter 保留基础设施，先完成前章的查询计时，再修正 prometheus.yml 中的 metrics_path；启用 PrometheusScrapingIT，不能只凭 promtool 语法通过认定采集成功。
 
 ## 从应用到时间序列
 
@@ -52,8 +52,8 @@ Prometheus 的 TSDB 使用项目专用命名卷。容器替换后可以通过原
 ## 验证
 
 ```bash
-mvn -B -pl exercises/service-metrics-basics/starter,exercises/service-metrics-basics/solution -am clean verify
-mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it
+mvn -B -pl exercises/cloud/metrics/starter,exercises/cloud/metrics/solution -am clean verify
+mvn -B -pl exercises/cloud/metrics/solution -am verify -Pprometheus-it
 ```
 
 默认 12 项测试不依赖 Docker，本章的 5 项采集测试只有显式 profile 启用。它们运行真实 Prometheus，通过 JSON API 验证采集目标、计数/rate/范围数据、低基数标签、停机恢复以及容器重建后的历史查询；模块另含下一章的 3 项告警测试。端口和项目名随机隔离，轮询有界，不以固定等待时间代替状态。

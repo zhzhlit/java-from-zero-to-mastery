@@ -16,19 +16,19 @@ verifiedAt: "2026-11-12"
 
 ## 前置知识
 
-已完成 [Redis 共享缓存](./02-redis-cache.md)和 [JDBC 与事务](../05-enterprise-development/05-spring-boot-jdbc-transactions.md)。本章扩展已有 `exercises/redis-cache`，不重复复制一个模块；增加现有技术基线中的 Spring JDBC 与 H2 依赖。
+已完成 [Redis 共享缓存](./02-redis-cache.md)和 [JDBC 与事务](../05-enterprise-development/05-spring-boot-jdbc-transactions.md)。本章扩展已有 `exercises/middleware/redis`，不重复复制一个模块；增加现有技术基线中的 Spring JDBC 与 H2 依赖。
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache/starter)：补齐 `TransactionalCourseService`、`AfterCommitInvalidator` 与 Catalog 的事务内读取。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache/solution)：完整实现、9 项新增默认事务测试、4 项新增真实 Redis 事务测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis/starter)：补齐 `TransactionalCourseService`、`AfterCommitInvalidator` 与 Catalog 的事务内读取。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis/solution)：完整实现、9 项新增默认事务测试、4 项新增真实 Redis 事务测试。
 
 ```bash
-mvn -B -pl exercises/redis-cache/solution -am test
-mvn -B -pl exercises/redis-cache/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/redis/solution -am test
+mvn -B -pl exercises/middleware/redis/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-模块还包含后续 Outbox 扩展，solution 默认共 30 项测试，Redis profile 再执行 14 项集成测试。starter 对应测试初始禁用，完成后移除标记。专用 Redis 启动和演示命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache#readme)。
+模块还包含后续 Outbox 扩展，solution 默认共 30 项测试，Redis profile 再执行 14 项集成测试。starter 对应测试初始禁用，完成后移除标记。专用 Redis 启动和演示命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis#readme)。
 
 ## 为什么写源后立即删除还不够
 

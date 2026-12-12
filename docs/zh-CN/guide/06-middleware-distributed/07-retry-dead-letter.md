@@ -18,15 +18,15 @@ verifiedAt: "2026-11-12"
 
 先完成 [消费者失败恢复与消息幂等](./06-consumer-recovery-inbox.md)。本章扩展原模块，不增加依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/starter)：补齐 StreamFailurePolicy 三个入口及 ResilientNotificationConsumer.processBatch；Lua 脚本、结果类型和辅助方法已提供。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics/solution)：完整实现与默认、真实 Redis 测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/starter)：补齐 StreamFailurePolicy 三个入口及 ResilientNotificationConsumer.processBatch；Lua 脚本、结果类型和辅助方法已提供。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging/solution)：完整实现与默认、真实 Redis 测试。
 
 ```bash
-mvn -B -pl exercises/message-queue-basics/solution -am test
-mvn -B -pl exercises/message-queue-basics/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/messaging/solution -am test
+mvn -B -pl exercises/middleware/messaging/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-本章新增 12 项默认测试、8 项 Redis 集成测试；加入发布 Outbox 后模块共 46 项默认测试、25 项集成测试。starter 测试类均禁用，按任务完成后移除对应 `@Disabled`。专用 Redis 启动、依赖复制和 DeadLetterDemo 运行见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/message-queue-basics#readme)。不要连接生产 Redis。
+本章新增 12 项默认测试、8 项 Redis 集成测试；加入发布 Outbox 后模块共 46 项默认测试、25 项集成测试。starter 测试类均禁用，按任务完成后移除对应 `@Disabled`。专用 Redis 启动、依赖复制和 DeadLetterDemo 运行见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/messaging#readme)。不要连接生产 Redis。
 
 ## 失败分类
 

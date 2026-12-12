@@ -15,13 +15,13 @@ verifiedAt: "2026-12-04"
 
 先完成 [Java 高级综合复盘](../07-java-advanced/09-advanced-basics-review.md)，并复习 [Spring Boot 基础](../05-enterprise-development/01-spring-boot-basics.md)。本章新增 service-health-basics，Actuator 使用项目现有 Boot BOM 版本，不升级其他模块。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics/starter)：补全就绪状态切换，解释已有配置后启用 6 项测试。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics/solution)：完整实现及随机端口 HTTP 集成测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/service-health-basics#readme)：运行命令、状态表与生产边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health/starter)：补全就绪状态切换，解释已有配置后启用 6 项测试。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health/solution)：完整实现及随机端口 HTTP 集成测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/health#readme)：运行命令、状态表与生产边界。
 
 ```bash
-mvn -B -pl exercises/service-health-basics/starter -am test
-mvn -B -pl exercises/service-health-basics/solution -am verify
+mvn -B -pl exercises/cloud/health/starter -am test
+mvn -B -pl exercises/cloud/health/solution -am verify
 ```
 
 ## 存活与就绪回答不同问题

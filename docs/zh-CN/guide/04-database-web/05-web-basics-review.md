@@ -23,19 +23,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的 Web 基础综合练习：
 
-- [`exercises/web-basics-review/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web-basics-review/starter)：学习者编辑区。
-- [`exercises/web-basics-review/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web-basics-review/solution)：参考实现和完整测试。
+- [`exercises/web/review/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/review/starter)：学习者编辑区。
+- [`exercises/web/review/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/review/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/web-basics-review/starter -am test
+mvn -B -pl exercises/web/review/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/web-basics-review/solution -am test
+mvn -B -pl exercises/web/review/solution -am test
 ```
 
 ## 一条完整调用链

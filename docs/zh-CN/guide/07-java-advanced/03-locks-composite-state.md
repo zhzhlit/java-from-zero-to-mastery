@@ -16,13 +16,13 @@ verifiedAt: "2026-11-13"
 
 先完成[并发基础](./01-concurrency-basics.md)与[线程池队列](./02-thread-pool-queues.md)。本章继续扩展同一模块，不新增依赖或手写锁实现。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/starter)：完成 CourseSeatLedger 的五个业务方法，校验辅助方法和快照类型已提供。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics/solution)：完整账本、LockStateDemo 与启用测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/concurrency-basics#readme)：验证命令和完整 API 约定。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/starter)：完成 CourseSeatLedger 的五个业务方法，校验辅助方法和快照类型已提供。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency/solution)：完整账本、LockStateDemo 与启用测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/concurrency#readme)：验证命令和完整 API 约定。
 
 ```bash
-mvn -B -pl exercises/concurrency-basics/starter -am test
-mvn -B -pl exercises/concurrency-basics/solution -am verify
+mvn -B -pl exercises/advanced/concurrency/starter -am test
+mvn -B -pl exercises/advanced/concurrency/solution -am verify
 ```
 
 本章新增 10 项测试，加入安全发布和虚拟线程资源限流后模块共 49 项。starter 对应五个测试类各自使用 `@Disabled`，完成后移除相应标记。

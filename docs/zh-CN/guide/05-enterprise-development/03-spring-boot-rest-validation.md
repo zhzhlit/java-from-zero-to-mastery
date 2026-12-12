@@ -23,19 +23,19 @@ verifiedAt: "2026-07-03"
 
 本章对应仓库中的 Spring Boot REST 校验练习：
 
-- [`exercises/spring-boot-rest-validation/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-rest-validation/starter)：学习者编辑区。
-- [`exercises/spring-boot-rest-validation/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-rest-validation/solution)：参考实现和完整测试。
+- [`exercises/spring/validation/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/validation/starter)：学习者编辑区。
+- [`exercises/spring/validation/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/validation/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/spring-boot-rest-validation/starter -am test
+mvn -B -pl exercises/spring/validation/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/spring-boot-rest-validation/solution -am test
+mvn -B -pl exercises/spring/validation/solution -am test
 ```
 
 ## 请求 DTO 校验

@@ -22,15 +22,15 @@ verifiedAt: "2026-11-12"
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache/starter)：GET/回源/SET、写源后 DEL、显式失效骨架。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache/solution)：完整实现、10 项单元测试和 6 项真实集成测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis/starter)：GET/回源/SET、写源后 DEL、显式失效骨架。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis/solution)：完整实现、10 项单元测试和 6 项真实集成测试。
 
 ```bash
-mvn -B -pl exercises/redis-cache/solution -am test
-mvn -B -pl exercises/redis-cache/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/redis/solution -am test
+mvn -B -pl exercises/middleware/redis/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-第二条需要先启动专用 Redis，命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache#readme)。starter 两个测试类初始禁用，完成实现后移除标记。
+第二条需要先启动专用 Redis，命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis#readme)。starter 两个测试类初始禁用，完成实现后移除标记。
 
 模块还包含后续事务与 Outbox 扩展：默认共 30 项测试，Redis profile 共 14 项集成测试。下面的 10 项与 6 项分别描述本章基础测试；活动事务内读取会按下一章规则直接读源，不访问共享缓存。
 

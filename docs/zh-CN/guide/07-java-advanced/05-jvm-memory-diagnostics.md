@@ -15,14 +15,14 @@ verifiedAt: "2026-11-27"
 
 先完成[内存模型与安全发布](./04-memory-model-publication.md)。本章新增独立 jvm-basics 模块，不新增第三方运行时依赖。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics/starter)：补全 capture、describeMemory、usedFraction、format。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics/solution)：完整实现、JvmMemoryDemo 与 8 项测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/jvm-basics#readme)：命令、输入与诊断边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/jvm/starter)：补全 capture、describeMemory、usedFraction、format。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/jvm/solution)：完整实现、JvmMemoryDemo 与 8 项测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced/jvm#readme)：命令、输入与诊断边界。
 
 ```bash
-mvn -B -pl exercises/jvm-basics/starter -am test
-mvn -B -pl exercises/jvm-basics/solution -am verify
-java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo
+mvn -B -pl exercises/advanced/jvm/starter -am test
+mvn -B -pl exercises/advanced/jvm/solution -am verify
+java -cp exercises/advanced/jvm/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo
 ```
 
 starter 测试类已禁用；完成后移除 `@Disabled`。不通过制造 OOM 或强制 GC 检验实现。
@@ -53,7 +53,7 @@ JvmSnapshot 将这些值和复制后的不可变 GC 列表放在一起，方便�
 运行演示并保留 30 秒：
 
 ```bash
-java -cp exercises/jvm-basics/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo --hold-seconds 30
+java -cp exercises/advanced/jvm/solution/target/classes io.github.javamastery.exercises.jvm.JvmMemoryDemo --hold-seconds 30
 ```
 
 在另一终端将 PID 替换为报告中的实际进程号：

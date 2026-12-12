@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseDocument } from 'yaml';
-import { REQUIRED_JOBS } from '../../exercises/ci-quality-gates/solution/require-success.mjs';
+import { REQUIRED_JOBS } from '../../exercises/ci/gates/solution/require-success.mjs';
 
 export const workflowUrl = new URL('../../.github/workflows/ci.yml', import.meta.url);
 
@@ -86,10 +86,10 @@ export function validateWorkflow(workflow) {
   assert.equal(containers.services.redis.image, 'redis:7.4-alpine');
   assert.equal(hasAction(containers, 'actions/setup-java@v4')?.with['java-version'], '21');
   for (const command of [
-    'mvn -B -pl exercises/redis-cache/solution,exercises/message-queue-basics/solution,exercises/middleware-basics-review/solution -am verify -Predis-it',
-    'mvn -B -pl exercises/service-health-basics/solution -am verify -Pcontainer-it',
-    'mvn -B -pl exercises/compose-postgres-basics/solution -am verify -Pcompose-it',
-    'mvn -B -pl exercises/service-metrics-basics/solution -am verify -Pprometheus-it'
+    'mvn -B -pl exercises/middleware/redis/solution,exercises/middleware/messaging/solution,exercises/middleware/review/solution -am verify -Predis-it',
+    'mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it',
+    'mvn -B -pl exercises/cloud/postgres/solution -am verify -Pcompose-it',
+    'mvn -B -pl exercises/cloud/metrics/solution -am verify -Pprometheus-it'
   ]) hasRun(containers, command);
   assert(containers.steps.some(step => step.run?.includes('MiddlewareReviewDemo')));
 
@@ -111,10 +111,10 @@ export function validateWorkflow(workflow) {
   assert.equal(gate.if, '${{ always() }}');
   assert(hasAction(gate, 'actions/checkout@v4'));
   assert.equal(hasAction(gate, 'actions/setup-node@v4')?.with['node-version'], '22');
-  const check = gate.steps.find(step => step.run === 'node exercises/ci-quality-gates/solution/require-success.mjs');
+  const check = gate.steps.find(step => step.run === 'node exercises/ci/gates/solution/require-success.mjs');
   assert(check, 'Unified gate must run the tested solution');
   assert.equal(check.env.NEEDS_JSON, '${{ toJSON(needs) }}');
-  const evidence = gate.steps.find(step => step.run === 'node exercises/ci-quality-gates/solution/write-evidence.mjs');
+  const evidence = gate.steps.find(step => step.run === 'node exercises/ci/gates/solution/write-evidence.mjs');
   assert(evidence, 'Gate must save bounded evidence before evaluating results');
   assert.equal(evidence.env.NEEDS_JSON, '${{ toJSON(needs) }}');
   const evidenceUpload = gate.steps.find(step => step.with?.name === 'ci-results-${{ github.sha }}-${{ github.run_attempt }}');
