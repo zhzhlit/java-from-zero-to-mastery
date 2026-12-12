@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/17-dependency-audit
+      link: /zh-CN/guide/08-microservices-cloud-native/18-blue-green-release
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 从容器交付、可观测性与 CI 门禁，进阶到 Maven 依赖审计和升级回归验证。
-    link: /zh-CN/guide/08-microservices-cloud-native/17-dependency-audit
+    details: 从容器交付、可观测性与 CI 门禁，进阶到依赖审计、蓝绿切流和回滚。
+    link: /zh-CN/guide/08-microservices-cloud-native/18-blue-green-release
 ---

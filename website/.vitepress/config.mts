@@ -275,7 +275,8 @@ export default defineConfig({
           { text: '熔断与半开恢复', link: '/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery' },
           { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' },
           { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' },
-          { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' }
+          { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' },
+          { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' }
         ]
       },
       {
@@ -317,6 +318,7 @@ export default defineConfig({
           { text: '下游调用保护练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/resilience' },
           { text: 'CI 门禁与失败取证练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci/gates' },
           { text: 'Maven 依赖审计练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci/deps' },
+          { text: '蓝绿发布练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/deploy' },
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/postgres' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
@@ -572,7 +574,8 @@ export default defineConfig({
             { text: '熔断与半开恢复', link: '/zh-CN/guide/08-microservices-cloud-native/14-circuit-breaker-recovery' },
             { text: 'CI 分层验证与构建门禁', link: '/zh-CN/guide/08-microservices-cloud-native/15-layered-ci-gates' },
             { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' },
-            { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' }
+            { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' },
+            { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' }
           ]
         },
         {

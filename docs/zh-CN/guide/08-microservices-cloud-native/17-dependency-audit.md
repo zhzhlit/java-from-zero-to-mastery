@@ -48,4 +48,4 @@ mvn -B -pl :jdbc-basics-solution -am clean verify
 
 动手练习：在 starter 中实现快照对比，再验证同版本依赖由 `test` 变为 `runtime` 时也会出现在差异中。
 
-下一步按 [学习路线](../../roadmap/index.md)进入生产部署。
+下一步学习 [蓝绿发布与回滚演练](./18-blue-green-release.md)。
