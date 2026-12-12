@@ -30,4 +30,4 @@ mvn -B -pl exercises/cloud/postgres/solution -am test -Dtest=SchemaRolloutTest
 
 练习时，在 starter 的测试资源目录补上 V2，完成 `ExpandedCatalog`，再去掉 `SchemaRolloutTest` 上的 `@Disabled`。本章验证的是 H2 上的 SQL 契约，不证明 PostgreSQL 上的锁、耗时、许可或生产可回滚性，也未模拟两套完整应用实例。生产发布前应在目标数据库版本和接近实际数据量的环境复验。
 
-下一步按 [学习路线](../../roadmap/index.md)进入微服务与云原生综合复盘。
+下一步学习 [微服务与云原生综合复盘](./20-cloud-native-review.md)。

@@ -277,7 +277,8 @@ export default defineConfig({
           { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' },
           { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' },
           { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' },
-          { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' }
+          { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' },
+          { text: '微服务与云原生综合复盘', link: '/zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review' }
         ]
       },
       {
@@ -320,6 +321,7 @@ export default defineConfig({
           { text: 'CI 门禁与失败取证练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci/gates' },
           { text: 'Maven 依赖审计练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci/deps' },
           { text: '蓝绿发布练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/deploy' },
+          { text: '微服务与云原生综合复盘练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/review' },
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/postgres' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
@@ -577,7 +579,8 @@ export default defineConfig({
             { text: 'CI 失败证据与诊断', link: '/zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence' },
             { text: 'Maven 依赖审计与升级验证', link: '/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit' },
             { text: '蓝绿发布与回滚演练', link: '/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release' },
-            { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' }
+            { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' },
+            { text: '微服务与云原生综合复盘', link: '/zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review' }
           ]
         },
         {

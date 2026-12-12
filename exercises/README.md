@@ -10,7 +10,7 @@
 | Spring 企业开发 | `spring/` | boot、config、validation、layers、transactions、logging、security、review |
 | 中间件与分布式 | `middleware/` | cache、redis、messaging、search、rpc、review |
 | Java 高级 | `advanced/` | concurrency、jvm、modules、review |
-| 微服务与云原生 | `cloud/` | health、postgres、metrics、tracing、resilience、[deploy](cloud/deploy/README.md)（Node 22） |
+| 微服务与云原生 | `cloud/` | health、postgres、metrics、tracing、resilience；[deploy](cloud/deploy/README.md)、[review](cloud/review/README.md) 使用 Node 22 |
 | CI 工程练习 | `ci/` | gates、deps（Node 22，不是 Maven 模块） |
 
 每项练习仍保留 README、starter 和 solution；Java 的标准 src/main/java、src/test/java 和包名不变。RPC、模块化等练习原有的 contract 子模块也保留。

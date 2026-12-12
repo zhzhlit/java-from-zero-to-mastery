@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.8.19。已经提供从第一个程序到数据库扩展、收缩与应用回滚的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件与 Java 高级综合实践，以及微服务、可观测性和 CI 练习。
+> 当前学习版本：v0.8.20。已经提供从第一个程序到微服务与云原生综合复盘的连续学习路线，包含 Java 基础与核心、工程基础、数据库与 Web、Spring Boot、中间件、Java 高级及发布回滚实践。
 
 ## 三条学习主线
 
@@ -400,6 +400,7 @@ npm run docs:build --prefix website
 - [Maven 依赖审计与升级验证](docs/zh-CN/guide/08-microservices-cloud-native/17-dependency-audit.md)
 - [蓝绿发布与回滚演练](docs/zh-CN/guide/08-microservices-cloud-native/18-blue-green-release.md)
 - [数据库扩展、收缩与应用回滚](docs/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout.md)
+- [微服务与云原生综合复盘](docs/zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review.md)
 - [成绩统计器练习](exercises/basics/language/README.md)
 - [面向对象练习](exercises/basics/oop/README.md)
 - [JUnit 5 专项练习模块](exercises/foundation/testing/README.md)
