@@ -55,4 +55,4 @@ npm run check:ci --prefix website
 
 复习：为什么失败后上传报告不能使用默认成功条件？为什么 tee 需要 pipefail？为什么状态报告不应复制 outputs？为什么重跑证据需要区别于上一次尝试？
 
-下一步按 [学习路线](../../roadmap/index.md)进入依赖审计与升级验证。
+下一步学习 [Maven 依赖审计与升级验证](./17-dependency-audit.md)。

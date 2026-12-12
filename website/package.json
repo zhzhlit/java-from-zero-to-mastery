@@ -8,7 +8,7 @@
     "docs:preview": "vitepress preview .",
     "check:links": "node scripts/check-links.mjs",
     "check:ci": "node scripts/check-ci.mjs",
-    "test:ci": "node --test scripts/check-ci.test.mjs ../exercises/ci/gates/solution/*.test.mjs ../exercises/ci/gates/starter/*.test.mjs"
+    "test:ci": "node --test scripts/check-ci.test.mjs ../exercises/ci/*/solution/*.test.mjs ../exercises/ci/*/starter/*.test.mjs"
   },
   "devDependencies": {
     "vitepress": "1.6.4",

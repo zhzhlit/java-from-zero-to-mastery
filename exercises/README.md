@@ -11,7 +11,7 @@
 | 中间件与分布式 | `middleware/` | cache、redis、messaging、search、rpc、review |
 | Java 高级 | `advanced/` | concurrency、jvm、modules、review |
 | 微服务与云原生 | `cloud/` | health、postgres、metrics、tracing、resilience |
-| CI 工程练习 | `ci/` | gates（Node 22，不是 Maven 模块） |
+| CI 工程练习 | `ci/` | gates、deps（Node 22，不是 Maven 模块） |
 
 每项练习仍保留 README、starter 和 solution；Java 的标准 src/main/java、src/test/java 和包名不变。RPC、模块化等练习原有的 contract 子模块也保留。
 
@@ -37,7 +37,7 @@ mvn -B -pl :spring-boot-jdbc-transactions-solution -am verify
 
 不要把 Maven 的目录分组理解成新的依赖边界。分组 POM 只组织构建，原有 artifactId、版本、父 POM 和依赖契约保持不变；跨练习依赖仍使用 -am 一起构建。
 
-CI 练习见 [构建门禁与失败取证](ci/gates/README.md)，各 Java 主题的运行命令见对应练习 README。需要 Redis 或 Docker 的显式 profile 仍按各模块文档运行。
+CI 练习见 [构建门禁与失败取证](ci/gates/README.md) 和 [Maven 依赖审计](ci/deps/README.md)，各 Java 主题的运行命令见对应练习 README。需要 Redis 或 Docker 的显式 profile 仍按各模块文档运行。
 
 ## 路径迁移
 

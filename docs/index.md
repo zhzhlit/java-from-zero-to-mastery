@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence
+      link: /zh-CN/guide/08-microservices-cloud-native/17-dependency-audit
 
 features:
   - title: 学习路线
@@ -45,6 +45,6 @@ features:
     details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
     link: /zh-CN/projects/flagship-roadmap
   - title: 微服务与云原生
-    details: 将 Java、文档、容器与镜像交付汇总为严格门禁，并保留范围明确、不会掩盖失败的诊断证据。
-    link: /zh-CN/guide/08-microservices-cloud-native/16-ci-failure-evidence
+    details: 从容器交付、可观测性与 CI 门禁，进阶到 Maven 依赖审计和升级回归验证。
+    link: /zh-CN/guide/08-microservices-cloud-native/17-dependency-audit
 ---
