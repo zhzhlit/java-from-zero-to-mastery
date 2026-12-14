@@ -43,6 +43,14 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .catalog-heading h2 svg, .progress-top h2 svg { color: var(--green); flex-shrink: 0; }
 .count, .lesson-number { font-variant-numeric: tabular-nums; }
 .count { color: var(--muted); font-size: 13px; }
+.catalog-pages {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 6px; margin: 12px 6px 0; color: var(--muted); font-size: 13px;
+}
+.catalog-pages select {
+  font: inherit; background: white; color: inherit; padding: 6px;
+  border: 1px solid var(--line); border-radius: 5px;
+}
 .course-links { display: grid; gap: 7px; }
 .course-links a {
   display: grid; grid-template-columns: 34px minmax(0, 1fr) 15px; align-items: center;

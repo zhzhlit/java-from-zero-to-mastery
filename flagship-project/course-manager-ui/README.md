@@ -19,9 +19,9 @@ npm run dev
 
 访问终端显示的本机地址（默认 http://127.0.0.1:5173）。如果后端启动时指定了 `--server.port=18090`，请在启动前端的终端先执行 `export COURSE_API_PORT=18090`。开发和预览都只代理课程 API。
 
-- 练习：`npm run dev:starter`，补全 `src/starter/api.ts` 的四个方法。未完成时会进入加载失败状态。
+- 练习：`npm run dev:starter`，补全 `src/starter/api.ts` 的五个方法。未完成时会进入加载失败状态。
 - 参考实现：`src/solution/api.ts`。两种模式共用组件、类型与同一后端数据。
 - 请求契约测试：`npm test`。补完 starter 后在 `test/api.test.mjs` 移除对应的 `test.skip`。
 - 检查构建：`npm run build`（含类型检查），再用 `npm run preview` 预览 solution。构建文件位于 `dist/`；直接打开 HTML 不会获得 API 代理。
 
-用例和故障验收见[中文课程](../../docs/zh-CN/projects/course-manager-ui.md)。本地单人练习不含登录，勿将开发服务器暴露到公网。
+用例和故障验收见[中文课程](../../docs/zh-CN/projects/course-manager-ui.md)。[课程分页查询](../../docs/zh-CN/projects/course-pagination.md) 介绍加载更多和失败重试。本地单人练习不含登录，勿将开发服务器暴露到公网。

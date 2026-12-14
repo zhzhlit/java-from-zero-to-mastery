@@ -21,6 +21,17 @@ class CourseRepository {
         return jdbc.query("SELECT course_code, title, level FROM course ORDER BY course_code", COURSE);
     }
 
+    long count() {
+        return jdbc.queryForObject("SELECT COUNT(*) FROM course", Long.class);
+    }
+
+    List<CourseData.Summary> page(long offset, int size) {
+        return jdbc.query("""
+                SELECT course_code, title, level FROM course
+                ORDER BY course_code LIMIT ? OFFSET ?
+                """, COURSE, size, offset);
+    }
+
     Optional<CourseData.Summary> find(String code) {
         return jdbc.query("SELECT course_code, title, level FROM course WHERE course_code = ?", COURSE, code)
                 .stream().findFirst();

@@ -1,4 +1,4 @@
-import type { Course, CourseApi, Detail, Progress } from '../contracts';
+import type { Course, CourseApi, CoursePage, Detail, Progress } from '../contracts';
 
 const courses = '/api/courses';
 const course = (code: string) => `${courses}/${encodeURIComponent(code)}`;
@@ -24,6 +24,8 @@ async function read<T>(path: string, signal: AbortSignal): Promise<T> {
 }
 
 export const api: CourseApi = {
+  page: (page, size, signal) =>
+    read<CoursePage>(`${courses}/catalog/pages?page=${page}&size=${size}`, signal),
   list: signal => read<Course[]>(courses, signal),
   detail: (code, signal) => read<Detail>(course(code), signal),
   progress: (code, signal) => read<Progress>(`${course(code)}/progress`, signal),

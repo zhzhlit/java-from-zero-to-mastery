@@ -18,7 +18,7 @@ npm run dev
 
 | 操作 | 请求 | 页面依据 |
 | --- | --- | --- |
-| 进入工作台 | GET /api/courses | 课程编号、名称、阶段 |
+| 进入工作台 | GET /api/courses/catalog/pages?page=1&size=10 | items 中的课程编号、名称、阶段及分页信息 |
 | 切换课程 | GET /api/courses/{code} | 服务端排序的课节、时长 |
 | 读取进度 | GET /api/courses/{code}/progress | completedLessonIds、totalLessons、completionPercent |
 | 标记或取消 | PUT /api/courses/{code}/lessons/{lessonId}/progress | 请求体为 `{"completed":true}` 或 `{"completed":false}`，成功返回 204 |
@@ -34,4 +34,4 @@ npm run dev
 3. 取消第一节，确认进度恢复到 0%。停止后端再刷新，应看到失败状态；恢复服务并重试。
 4. 查看窄屏布局，确认课节名称和操作按钮均可见。
 
-下一步把课程列表扩展为分页查询，保留现有列表契约。
+下一步：[课程分页查询](./course-pagination.md)。

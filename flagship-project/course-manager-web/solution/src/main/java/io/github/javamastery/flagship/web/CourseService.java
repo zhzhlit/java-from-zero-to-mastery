@@ -16,6 +16,13 @@ class CourseService {
         return repository.list();
     }
 
+    CourseData.Page page(int page, int size) {
+        long offset = (page - 1L) * size;
+        long total = repository.count();
+        var items = offset >= total ? List.<CourseData.Summary>of() : repository.page(offset, size);
+        return new CourseData.Page(items, page, size, total);
+    }
+
     CourseData.Detail detail(String input) {
         String code = input.strip().toUpperCase(Locale.ROOT);
         var course = repository.find(code).orElseThrow(() -> new CourseNotFoundException("Course not found"));

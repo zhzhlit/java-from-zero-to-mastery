@@ -14,6 +14,7 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 | 方法与路径 | 结果 |
 | --- | --- |
 | `GET /api/courses` | 课程列表 |
+| `GET /api/courses/catalog/pages?page=1&size=10` | [分页查询](../../docs/zh-CN/projects/course-pagination.md)，每页最多 50 条 |
 | `GET /api/courses/{code}` | 课程和按学习顺序排列的课节 |
 | `GET /api/courses/{code}/progress` | 已完成课节、总数、完成百分比 |
 | `PUT /api/courses/{code}/lessons/{lessonId}/progress` | 写入完成状态，返回 204；重复写入不增加记录 |

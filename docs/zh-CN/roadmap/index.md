@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.9.1 已提供以下连续学习内容：
+v0.9.2 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -117,5 +117,6 @@ v0.9.1 已提供以下连续学习内容：
 79. [微服务与云原生综合复盘](../guide/08-microservices-cloud-native/20-cloud-native-review.md)
 80. [主项目实战：Spring Boot 课程管理](../projects/course-manager-web.md)
 81. [主项目实战：Vue 课程工作台](../projects/course-manager-ui.md)
+82. [主项目实战：课程分页查询](../projects/course-pagination.md)
 
-Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已接入 Vue 工作台，下一步实现课程分页查询。
+Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页，下一步实现登录和个人进度隔离。

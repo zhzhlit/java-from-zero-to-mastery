@@ -34,6 +34,32 @@ class CourseManagerApiTest {
     }
 
     @Test
+    void pagesCoursesInCodeOrderWithoutChangingTheArrayEndpoint() {
+        var first = http.getForEntity(COURSES + "/catalog/pages?size=1", JsonNode.class);
+        assertEquals(HttpStatus.OK, first.getStatusCode());
+        assertEquals(2, first.getBody().get("total").asLong());
+        assertEquals(1, first.getBody().get("page").asInt());
+        assertEquals(1, first.getBody().get("items").size());
+        assertEquals("JAVA-BASICS", first.getBody().at("/items/0/code").asText());
+        var second = http.getForObject(COURSES + "/catalog/pages?page=2&size=1", JsonNode.class);
+        assertEquals("JAVA-CORE", second.at("/items/0/code").asText());
+        var beyond = http.getForObject(COURSES + "/catalog/pages?page=2147483647&size=50", JsonNode.class);
+        assertEquals(0, beyond.get("items").size());
+        assertEquals(2, beyond.get("total").asLong());
+        assertEquals(10, http.getForObject(COURSES + "/catalog/pages", JsonNode.class).get("size").asInt());
+        assertEquals(true, http.getForObject(COURSES, JsonNode.class).isArray());
+    }
+
+    @Test
+    void rejectsInvalidPageParameters() {
+        for (String query : new String[]{"page=0", "page=-1", "size=0", "size=51", "page=x", "size=1.5"}) {
+            var result = http.getForEntity(COURSES + "/catalog/pages?" + query, JsonNode.class);
+            assertEquals(HttpStatus.BAD_REQUEST, result.getStatusCode(), query);
+            assertEquals("invalid_page", result.getBody().get("code").asText());
+        }
+    }
+
+    @Test
     void listsCoursesAndReturnsOrderedLessons() {
         var list = http.getForEntity(COURSES, JsonNode.class);
         assertEquals(HttpStatus.OK, list.getStatusCode());

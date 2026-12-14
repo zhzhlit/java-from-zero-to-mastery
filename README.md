@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.9.1。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。
+> 当前学习版本：v0.9.2。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。
 
 ## 三条学习主线
 
@@ -447,6 +447,7 @@ npm run docs:build --prefix website
 - [命令行课程管理主项目](flagship-project/README.md)
 - [Spring Boot 课程管理实战](docs/zh-CN/projects/course-manager-web.md)
 - [Vue 课程工作台实战](docs/zh-CN/projects/course-manager-ui.md)
+- [课程分页查询](docs/zh-CN/projects/course-pagination.md)
 - [写作规范](docs/zh-CN/writing-guide.md)
 - [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)
 - [贡献指南](CONTRIBUTING.md)

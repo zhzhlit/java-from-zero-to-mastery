@@ -325,6 +325,7 @@ export default defineConfig({
           { text: 'Compose 与 PostgreSQL 练习', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud/postgres' },
           { text: 'Spring Boot 课程管理实战', link: '/zh-CN/projects/course-manager-web' },
           { text: 'Vue 课程工作台', link: '/zh-CN/projects/course-manager-ui' },
+          { text: '课程分页查询', link: '/zh-CN/projects/course-pagination' },
           { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' }
         ]
       },
@@ -590,7 +591,8 @@ export default defineConfig({
           items: [
             { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' },
             { text: 'Spring Boot 课程管理实战', link: '/zh-CN/projects/course-manager-web' },
-            { text: 'Vue 课程工作台', link: '/zh-CN/projects/course-manager-ui' }
+            { text: 'Vue 课程工作台', link: '/zh-CN/projects/course-manager-ui' },
+            { text: '课程分页查询', link: '/zh-CN/projects/course-pagination' }
           ]
         },
         {

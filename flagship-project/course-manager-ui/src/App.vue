@@ -6,6 +6,10 @@ import type { Course, CourseApi, Detail, Progress } from './contracts';
 
 const { api } = defineProps<{ api: CourseApi }>();
 const catalog = ref<Course[]>([]);
+const pageSize = ref(10);
+const currentPage = ref(0);
+const total = ref(0);
+const moreError = ref(false);
 const activeCode = ref('');
 const detail = ref<Detail>();
 const progress = ref<Progress>();
@@ -68,19 +72,24 @@ function syncRoute() {
   if (activeCode.value !== code || (!detail.value && !coursePending.value)) void loadCourse(code);
 }
 
-async function loadCatalog() {
+async function loadCatalog(page = 1) {
   catalogRequest?.abort();
   const request = new AbortController();
   catalogRequest = request;
   listPending.value = true;
   listError.value = '';
+  moreError.value = false;
   try {
-    const list = await api.list(request.signal);
+    const result = await api.page(page, pageSize.value, request.signal);
     if (request.signal.aborted) return;
-    catalog.value = list;
+    currentPage.value = result.page;
+    total.value = result.total;
+    catalog.value = page === 1 ? result.items : [...catalog.value, ...result.items];
     syncRoute();
   } catch {
-    if (!request.signal.aborted) listError.value = '暂时无法连接课程服务';
+    if (request.signal.aborted) return;
+    if (page > 1) moreError.value = true;
+    else listError.value = '暂时无法连接课程服务';
   } finally {
     if (!request.signal.aborted) listPending.value = false;
   }
@@ -128,7 +137,7 @@ onUnmounted(() => {
       <nav class="catalog" aria-label="课程目录">
         <div class="catalog-heading">
           <h2><BookOpen :size="17" aria-hidden="true" /> 我的课程</h2>
-          <span v-if="catalog.length" class="count">{{ String(catalog.length).padStart(2, '0') }}</span>
+          <span v-if="catalog.length" class="count">{{ String(total).padStart(2, '0') }}</span>
         </div>
         <ul v-if="catalog.length" class="course-links">
           <li v-for="course in catalog" :key="course.code">
@@ -144,6 +153,18 @@ onUnmounted(() => {
         </ul>
         <p v-else-if="listPending" class="catalog-state">课程加载中</p>
         <p v-else-if="!listError" class="catalog-state">暂无课程</p>
+        <div v-if="catalog.length" class="catalog-pages">
+          <label>每页
+            <select v-model.number="pageSize" :disabled="listPending" @change="loadCatalog()">
+              <option v-for="size in [1, 10, 20, 50]" :key="size" :value="size">{{ size }}</option>
+            </select>
+          </label>
+          <button v-if="!listError && currentPage * pageSize < total" type="button" class="text-button"
+            :disabled="listPending" @click="loadCatalog(currentPage + 1)">
+            <RotateCw v-if="moreError" :size="14" aria-hidden="true" />
+            {{ listPending ? '加载中' : moreError ? '重试下一页' : '加载更多' }}
+          </button>
+        </div>
       </nav>
 
       <main class="main" id="main-content">

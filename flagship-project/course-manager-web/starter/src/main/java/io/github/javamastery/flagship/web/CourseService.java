@@ -15,6 +15,10 @@ class CourseService {
         throw new UnsupportedOperationException("Implement the course list");
     }
 
+    CourseData.Page page(int page, int size) {
+        throw new UnsupportedOperationException("Implement bounded course pagination");
+    }
+
     CourseData.Detail detail(String input) {
         throw new UnsupportedOperationException("Implement the course detail");
     }

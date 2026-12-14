@@ -3,6 +3,16 @@ import test from 'node:test';
 import { api } from '../src/solution/api.ts';
 import { api as starter } from '../src/starter/api.ts';
 
+async function checkPage(t, client) {
+  const expected = { items: [], page: 3, size: 10, total: 12 };
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(expected));
+  assert.deepEqual(await client.page(3, 10, new AbortController().signal), expected);
+  assert.equal(fetch.mock.calls[0].arguments[0], '/api/courses/catalog/pages?page=3&size=10');
+}
+
+test('catalog requests a bounded page and preserves its total', t => checkPage(t, api));
+test.skip('starter: implement pagination', t => checkPage(t, starter));
+
 function checkCompletion(t, client) {
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }));
   return client.setCompletion('JAVA CORE', 'io/time', false).then(() => {

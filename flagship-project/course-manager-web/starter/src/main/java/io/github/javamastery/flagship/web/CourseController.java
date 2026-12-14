@@ -1,6 +1,8 @@
 package io.github.javamastery.flagship.web;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -9,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -24,6 +27,12 @@ class CourseController {
     @GetMapping
     List<CourseData.Summary> list() {
         return courses.list();
+    }
+
+    @GetMapping("/catalog/pages")
+    CourseData.Page page(@RequestParam(name = "page", defaultValue = "1") @Min(1) int page,
+                         @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(50) int size) {
+        return courses.page(page, size);
     }
 
     @GetMapping("/{code}")
