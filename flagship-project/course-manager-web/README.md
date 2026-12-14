@@ -13,6 +13,8 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 
 下列命令默认使用单人模式。双账号模式需设置两个密码并启用 `--course.login.enabled=true`，详见[登录与个人进度](../../docs/zh-CN/projects/learner-sessions.md)。该模式下读取进度需要登录，写入还需要 CSRF 令牌。
 
+默认不开放跨域读取。可选 `--course.cors.ui-port=5173` 仅允许来自 `http://127.0.0.1:5173` 的工作台直连，详见[跨域会话与预检](../../docs/zh-CN/projects/course-cors.md)。starter 需实现 `CourseCors.forPort` 并启用 `CourseCorsTest`。
+
 | 方法与路径 | 结果 |
 | --- | --- |
 | `GET /api/courses` | 课程列表 |

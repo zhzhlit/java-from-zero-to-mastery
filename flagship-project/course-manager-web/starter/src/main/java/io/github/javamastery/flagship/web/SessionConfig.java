@@ -35,7 +35,10 @@ class SessionConfig {
     }
 
     @Bean
-    SecurityFilterChain security(HttpSecurity http) throws Exception {
+    SecurityFilterChain security(HttpSecurity http, @Value("${course.cors.ui-port:0}") int uiPort) throws Exception {
+        if (uiPort != 0) {
+            http.cors(cors -> cors.configurationSource(CourseCors.forPort(uiPort)));
+        }
         if (!enabled) {
             return http.authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
                     .csrf(csrf -> csrf.ignoringRequestMatchers("/api/courses/*/lessons/*/progress"))

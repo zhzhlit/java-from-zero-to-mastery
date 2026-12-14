@@ -1,13 +1,15 @@
 import type { Course, CourseApi, CoursePage, Detail, Progress, Session } from '../contracts';
 
+const origin = import.meta.env?.COURSE_API_ORIGIN ?? '';
 const courses = '/api/courses';
 const course = (code: string) => `${courses}/${encodeURIComponent(code)}`;
 
 async function request(path: string, init: RequestInit = {}) {
   const timeout = AbortSignal.timeout(5000);
   const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
-  const response = await fetch(path, {
-    ...init, signal, headers: { Accept: 'application/json', ...init.headers }
+  const response = await fetch(origin + path, {
+    ...init, signal, credentials: origin ? 'include' : 'same-origin',
+    headers: { Accept: 'application/json', ...init.headers }
   });
   if (!response.ok) {
     await response.body?.cancel();

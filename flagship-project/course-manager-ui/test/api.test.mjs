@@ -54,6 +54,7 @@ async function checkSession(t, client) {
   await client.login('alice', 'a&b', session.csrf);
   const [url, login] = fetch.mock.calls[1].arguments;
   assert.equal(url, '/api/login');
+  assert.equal(login.credentials, 'same-origin');
   assert.equal(login.body.get('password'), 'a&b');
   assert.equal(login.headers['X-CSRF-TOKEN'], 'guest');
   await client.logout('authenticated');

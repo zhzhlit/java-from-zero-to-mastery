@@ -34,3 +34,5 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 - 用 alice 登录，在 Java 基础中完成一节，刷新仍为 50%。退出后换 bob，应为 0%。让 bob 完成再取消同一节，重新登录 alice，应仍是 50%。
 
 本节只使用两个内存账号演示会话与数据隔离，不包含注册、找回密码或生产部署。
+
+下一步：[跨域会话与预检](./course-cors.md)。

@@ -39,6 +39,12 @@ class LearnerSessionTest {
     }
 
     @Test
+    void doesNotShareSessionWithAnotherOriginByDefault() throws Exception {
+        mvc.perform(get("/api/session").header("Origin", "http://127.0.0.1:5173"))
+                .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));
+    }
+
+    @Test
     void rejectsAnonymousProgressBadCredentialsAndMissingTokens() throws Exception {
         mvc.perform(get("/api/courses")).andExpect(status().isOk());
         mvc.perform(get(PROGRESS)).andExpect(status().isUnauthorized());

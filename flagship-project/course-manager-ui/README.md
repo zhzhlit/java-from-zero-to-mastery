@@ -17,7 +17,7 @@ npm ci
 npm run dev
 ```
 
-访问终端显示的本机地址（默认 http://127.0.0.1:5173）。如果后端启动时指定了 `--server.port=18090`，请在启动前端的终端先执行 `export COURSE_API_PORT=18090`。开发和预览都只代理课程和会话 API。
+访问终端显示的本机地址（默认 http://127.0.0.1:5173）。如果后端启动时指定了 `--server.port=18090`，请在启动前端的终端先执行 `export COURSE_API_PORT=18090`。开发和预览默认只代理课程和会话 API。设置 `COURSE_API_DIRECT=true` 可在开发或构建时切换到本机直连，需同步配置后端允许的前端端口，见[跨域会话与预检](../../docs/zh-CN/projects/course-cors.md)。
 
 - 练习：`npm run dev:starter`，补全 `src/starter/api.ts` 的八个方法。未完成时会进入加载失败状态。
 - 参考实现：`src/solution/api.ts`。两种模式共用组件、类型与同一后端数据。
