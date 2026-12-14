@@ -15,6 +15,8 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 
 默认不开放跨域读取。可选 `--course.cors.ui-port=5173` 仅允许来自 `http://127.0.0.1:5173` 的工作台直连，详见[跨域会话与预检](../../docs/zh-CN/projects/course-cors.md)。starter 需实现 `CourseCors.forPort` 并启用 `CourseCorsTest`。
 
+可选[Redis 课程详情缓存](../../docs/zh-CN/projects/course-detail-cache.md)默认关闭。使用专用本机实例时添加 `--course.cache.enabled=true --course.cache.port=16389`，详情缓存 60 秒；个人进度不缓存。starter 需补齐 `CourseDetailCache.find` 并启用对应练习测试。
+
 | 方法与路径 | 结果 |
 | --- | --- |
 | `GET /api/courses` | 课程列表 |

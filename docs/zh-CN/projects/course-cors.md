@@ -41,3 +41,5 @@ COURSE_API_DIRECT=true COURSE_API_PORT=8080 npm run dev -- --port 5173 --strictP
 2. 前端 starter 的请求入口读取 `import.meta.env.COURSE_API_ORIGIN`，无直连地址时保留相对路径。不要从页面参数接收登录目标地址。
 3. 只把前端端口改为 5174，后端仍允许 5173。浏览器不能读取会话；恢复 5173 后，错误密码返回 401，缺少令牌的写入返回 403。跨域许可不能替代身份验证。
 4. 恢复默认模式时去掉后端跨域参数，前端不设置 `COURSE_API_DIRECT`，重新启动两端。此时网络面板显示的是前端端口。
+
+下一步：[Redis 课程详情缓存](./course-detail-cache.md)。

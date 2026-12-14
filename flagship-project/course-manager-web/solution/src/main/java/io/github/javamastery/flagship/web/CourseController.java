@@ -20,8 +20,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/courses")
 class CourseController {
     private final CourseService courses;
+    private final CourseDetailCache details;
 
-    CourseController(CourseService courses) {
+    CourseController(CourseService courses, CourseDetailCache details) {
+        this.details = details;
         this.courses = courses;
     }
 
@@ -38,7 +40,7 @@ class CourseController {
 
     @GetMapping("/{code}")
     CourseData.Detail detail(@PathVariable("code") String code) {
-        return courses.detail(code);
+        return details.find(code);
     }
 
     @GetMapping("/{code}/progress")

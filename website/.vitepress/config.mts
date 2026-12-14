@@ -256,7 +256,8 @@ const projects = {
     { text: 'Vue 课程工作台', link: '/zh-CN/projects/course-manager-ui' },
     { text: '课程分页查询', link: '/zh-CN/projects/course-pagination' },
     { text: '登录与个人进度', link: '/zh-CN/projects/learner-sessions' },
-    { text: '跨域会话与预检', link: '/zh-CN/projects/course-cors' }
+    { text: '跨域会话与预检', link: '/zh-CN/projects/course-cors' },
+    { text: 'Redis 课程详情缓存', link: '/zh-CN/projects/course-detail-cache' }
   ]
 }
 
