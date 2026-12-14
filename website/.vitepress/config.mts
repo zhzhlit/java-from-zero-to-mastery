@@ -258,7 +258,8 @@ const projects = {
     { text: '登录与个人进度', link: '/zh-CN/projects/learner-sessions' },
     { text: '跨域会话与预检', link: '/zh-CN/projects/course-cors' },
     { text: 'Redis 课程详情缓存', link: '/zh-CN/projects/course-detail-cache' },
-    { text: '课程搜索与排序', link: '/zh-CN/projects/course-search' }
+    { text: '课程搜索与排序', link: '/zh-CN/projects/course-search' },
+    { text: '异步学习统计', link: '/zh-CN/projects/progress-stats' }
   ]
 }
 

@@ -24,8 +24,10 @@ class CourseController {
     private final CourseService courses;
     private final CourseDetailCache details;
     private final CourseSearch search;
+    private final ProgressStats stats;
 
-    CourseController(CourseService courses, CourseDetailCache details, CourseSearch search) {
+    CourseController(CourseService courses, CourseDetailCache details, CourseSearch search, ProgressStats stats) {
+        this.stats = stats;
         this.search = search;
         this.details = details;
         this.courses = courses;
@@ -53,6 +55,11 @@ class CourseController {
     @GetMapping("/{code}/progress")
     CourseData.Progress progress(@PathVariable("code") String code, Principal learner) {
         return courses.progress(code, learner == null ? null : learner.getName());
+    }
+
+    @GetMapping("/{code}/stats")
+    ProgressStats.Result stats(@PathVariable("code") String code, Principal learner) {
+        return stats.read(code, learner == null ? "" : learner.getName());
     }
 
     @PutMapping("/{code}/lessons/{lessonId}/progress")

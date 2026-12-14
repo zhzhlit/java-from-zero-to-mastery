@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 class CourseRepository {
@@ -61,7 +62,13 @@ class CourseRepository {
                 """, String.class, code);
     }
 
-    void setCompletion(String code, String lessonId, boolean completed, String learner) {
+    @Transactional
+    public void setCompletion(String code, String lessonId, boolean completed, String learner) {
+        jdbc.update("""
+                MERGE INTO progress_stats
+                    (learner, course_code, revision, state, attempts, completed_count, completed_minutes)
+                KEY (learner, course_code) VALUES (?, ?, RANDOM_UUID(), 'PENDING', 0, NULL, NULL)
+                """, learner == null ? "" : learner, code);
         if (learner != null) {
             String sql = completed ? """
                     MERGE INTO learner_completion (learner, course_code, lesson_id)

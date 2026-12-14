@@ -29,3 +29,24 @@ CREATE TABLE IF NOT EXISTS learner_completion (
     PRIMARY KEY (learner, course_code, lesson_id),
     FOREIGN KEY (course_code, lesson_id) REFERENCES lesson (course_code, lesson_id)
 );
+
+CREATE TABLE IF NOT EXISTS progress_stats (
+    learner VARCHAR(64) NOT NULL,
+    course_code VARCHAR(32) NOT NULL REFERENCES course(course_code),
+    revision UUID DEFAULT RANDOM_UUID() NOT NULL,
+    state VARCHAR(8) DEFAULT 'PENDING' NOT NULL,
+    attempts INT DEFAULT 0 NOT NULL,
+    completed_count INT,
+    completed_minutes BIGINT,
+    PRIMARY KEY (learner, course_code)
+);
+
+-- Seed missing jobs for progress recorded before statistics were introduced.
+INSERT INTO progress_stats (learner, course_code)
+SELECT old.learner, old.course_code FROM (
+    SELECT '' AS learner, course_code FROM completed_lesson
+    UNION
+    SELECT learner, course_code FROM learner_completion
+) old WHERE NOT EXISTS (
+    SELECT 1 FROM progress_stats s WHERE s.learner = old.learner AND s.course_code = old.course_code
+);

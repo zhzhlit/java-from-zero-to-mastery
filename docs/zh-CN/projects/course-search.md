@@ -34,3 +34,5 @@ mvn -B -pl flagship-project/course-manager-web/solution -am verify
 npm test --prefix flagship-project/course-manager-ui
 npm run build --prefix flagship-project/course-manager-ui
 ```
+
+下一步：[异步学习统计](./progress-stats.md)。
