@@ -29,20 +29,20 @@ class CourseService {
         return new CourseData.Detail(code, course.title(), course.level(), repository.lessons(code));
     }
 
-    CourseData.Progress progress(String input) {
+    CourseData.Progress progress(String input, String learner) {
         var course = detail(input);
-        var completed = repository.completedLessonIds(course.code());
+        var completed = repository.completedLessonIds(course.code(), learner);
         int total = course.lessons().size();
         int percent = total == 0 ? 0 : completed.size() * 100 / total;
         return new CourseData.Progress(course.code(), total, completed, percent);
     }
 
-    void setCompletion(String input, String lessonId, boolean completed) {
+    void setCompletion(String input, String lessonId, boolean completed, String learner) {
         var course = detail(input);
         String id = lessonId.strip().toLowerCase(Locale.ROOT);
         if (course.lessons().stream().noneMatch(lesson -> lesson.id().equals(id))) {
             throw new CourseNotFoundException("Lesson not found in this course");
         }
-        repository.setCompletion(course.code(), id, completed);
+        repository.setCompletion(course.code(), id, completed, learner);
     }
 }

@@ -1,6 +1,9 @@
 import type { CourseApi } from '../contracts';
 
 export const api: CourseApi = {
+  async session() { throw new Error('尚未接入会话'); },
+  async login() { throw new Error('尚未接入登录'); },
+  async logout() { throw new Error('尚未接入退出'); },
   async page() { throw new Error('尚未接入课程分页'); },
   async list() { throw new Error('尚未接入课程列表'); },
   async detail() { throw new Error('尚未接入课程详情'); },

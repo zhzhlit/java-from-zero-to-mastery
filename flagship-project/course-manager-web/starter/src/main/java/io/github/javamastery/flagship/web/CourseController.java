@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import java.security.Principal;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,15 +42,15 @@ class CourseController {
     }
 
     @GetMapping("/{code}/progress")
-    CourseData.Progress progress(@PathVariable("code") String code) {
-        return courses.progress(code);
+    CourseData.Progress progress(@PathVariable("code") String code, Principal learner) {
+        return courses.progress(code, learner == null ? null : learner.getName());
     }
 
     @PutMapping("/{code}/lessons/{lessonId}/progress")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void completion(@PathVariable("code") String code, @PathVariable("lessonId") String lessonId,
-                    @Valid @RequestBody Completion body) {
-        courses.setCompletion(code, lessonId, body.completed());
+                    @Valid @RequestBody Completion body, Principal learner) {
+        courses.setCompletion(code, lessonId, body.completed(), learner == null ? null : learner.getName());
     }
 
     record Completion(@NotNull Boolean completed) {}

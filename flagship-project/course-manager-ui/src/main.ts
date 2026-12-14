@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import App from './App.vue';
+import App from './SessionGate.vue';
 import { api as solution } from './solution/api';
 import { api as starter } from './starter/api';
 import './style.css';

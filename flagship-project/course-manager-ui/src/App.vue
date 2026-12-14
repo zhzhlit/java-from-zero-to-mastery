@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { BookOpen, Check, ChevronRight, CircleAlert, Clock3, Coffee, ListChecks, LoaderCircle, RotateCw }
+import { BookOpen, Check, ChevronRight, CircleAlert, Clock3, Coffee, ListChecks, LoaderCircle, LogOut, RotateCw }
   from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
-import type { Course, CourseApi, Detail, Progress } from './contracts';
+import type { Course, CourseApi, Detail, Progress, Session } from './contracts';
 
-const { api } = defineProps<{ api: CourseApi }>();
+const { api, session } = defineProps<{ api: CourseApi; session: Session }>();
+const emit = defineEmits<{ logout: []; expired: [] }>();
 const catalog = ref<Course[]>([]);
 const pageSize = ref(10);
 const currentPage = ref(0);
@@ -55,6 +56,7 @@ async function loadCourse(code: string, retain = false) {
     progress.value = nextProgress;
   } catch (error) {
     if (request.signal.aborted) return;
+    if (error instanceof Error && error.message === '会话已失效') return emit('expired');
     const message = error instanceof Error && error.message === '找不到课程或课节'
       ? '找不到这门课程' : '暂时无法读取课程与学习进度';
     if (retain) updateError.value = '暂时无法确认学习进度，请刷新重试';
@@ -102,9 +104,10 @@ async function toggle(id: string) {
   saving.value = id;
   updateError.value = '';
   try {
-    await api.setCompletion(code, id, next);
+    await api.setCompletion(code, id, next, session.csrf);
     if (activeCode.value === code) await loadCourse(code, true);
-  } catch {
+  } catch (error) {
+    if (error instanceof Error && error.message === '会话已失效') return emit('expired');
     if (activeCode.value === code) updateError.value = '暂时无法确认学习进度，请刷新重试';
   } finally {
     saving.value = '';
@@ -129,8 +132,11 @@ onUnmounted(() => {
         <span class="brand-icon"><Coffee :size="21" aria-hidden="true" /></span>
         <span>Java Mastery</span>
       </div>
-      <span class="top-separator" aria-hidden="true"></span>
-      <span class="workspace-name">学习工作台</span>
+      <button v-if="session.username" class="text-button signout" :disabled="!!saving" @click="emit('logout')">
+        {{ session.username }} · 退出 <LogOut :size="16" aria-hidden="true" />
+      </button>
+      <span v-if="!session.username" class="top-separator" aria-hidden="true"></span>
+      <span v-if="!session.username" class="workspace-name">学习工作台</span>
     </header>
 
     <div class="workspace-body">

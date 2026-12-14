@@ -28,10 +28,19 @@ export interface CoursePage {
   total: number;
 }
 
+export interface Session {
+  enabled: boolean;
+  username: string | null;
+  csrf: string;
+}
+
 export interface CourseApi {
+  session(): Promise<Session>;
+  login(username: string, password: string, csrf: string): Promise<void>;
+  logout(csrf: string): Promise<void>;
   page(page: number, size: number, signal: AbortSignal): Promise<CoursePage>;
   list(signal: AbortSignal): Promise<Course[]>;
   detail(code: string, signal: AbortSignal): Promise<Detail>;
   progress(code: string, signal: AbortSignal): Promise<Progress>;
-  setCompletion(code: string, lesson: string, completed: boolean): Promise<void>;
+  setCompletion(code: string, lesson: string, completed: boolean, csrf: string): Promise<void>;
 }

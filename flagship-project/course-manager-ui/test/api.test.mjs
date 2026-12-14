@@ -15,10 +15,11 @@ test.skip('starter: implement pagination', t => checkPage(t, starter));
 
 function checkCompletion(t, client) {
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }));
-  return client.setCompletion('JAVA CORE', 'io/time', false).then(() => {
+  return client.setCompletion('JAVA CORE', 'io/time', false, 'write-token').then(() => {
     assert.equal(fetch.mock.callCount(), 1);
     const [url, options] = fetch.mock.calls[0].arguments;
     assert.equal(url, '/api/courses/JAVA%20CORE/lessons/io%2Ftime/progress');
+    assert.equal(options.headers['X-CSRF-TOKEN'], 'write-token');
     assert.equal(options.method, 'PUT');
     assert.deepEqual(JSON.parse(options.body), { completed: false });
   });
@@ -43,5 +44,21 @@ test('missing course and unconfirmed writes fail instead of reporting success', 
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 404 }));
   await assert.rejects(api.detail('UNKNOWN', new AbortController().signal), /找不到课程/);
   fetch.mock.mockImplementation(async () => new Response(null, { status: 200 }));
-  await assert.rejects(api.setCompletion('JAVA-CORE', 'core-oop', true), /未被确认/);
+  await assert.rejects(api.setCompletion('JAVA-CORE', 'core-oop', true, 'token'), /未被确认/);
 });
+
+async function checkSession(t, client) {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ csrf: 'guest' }));
+  const session = await client.session();
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 204 }));
+  await client.login('alice', 'a&b', session.csrf);
+  const [url, login] = fetch.mock.calls[1].arguments;
+  assert.equal(url, '/api/login');
+  assert.equal(login.body.get('password'), 'a&b');
+  assert.equal(login.headers['X-CSRF-TOKEN'], 'guest');
+  await client.logout('authenticated');
+  assert.equal(fetch.mock.calls[2].arguments[1].headers['X-CSRF-TOKEN'], 'authenticated');
+}
+
+test('login and logout send session tokens', t => checkSession(t, api));
+test.skip('starter: implement sessions', t => checkSession(t, starter));

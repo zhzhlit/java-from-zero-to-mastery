@@ -21,3 +21,11 @@ CREATE TABLE IF NOT EXISTS completed_lesson (
     PRIMARY KEY (course_code, lesson_id),
     FOREIGN KEY (course_code, lesson_id) REFERENCES lesson (course_code, lesson_id)
 );
+
+CREATE TABLE IF NOT EXISTS learner_completion (
+    learner VARCHAR(64) NOT NULL,
+    course_code VARCHAR(32) NOT NULL,
+    lesson_id VARCHAR(48) NOT NULL,
+    PRIMARY KEY (learner, course_code, lesson_id),
+    FOREIGN KEY (course_code, lesson_id) REFERENCES lesson (course_code, lesson_id)
+);

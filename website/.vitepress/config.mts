@@ -254,7 +254,8 @@ const projects = {
     { text: '主项目路线', link: '/zh-CN/projects/flagship-roadmap' },
     { text: 'Spring Boot 课程管理实战', link: '/zh-CN/projects/course-manager-web' },
     { text: 'Vue 课程工作台', link: '/zh-CN/projects/course-manager-ui' },
-    { text: '课程分页查询', link: '/zh-CN/projects/course-pagination' }
+    { text: '课程分页查询', link: '/zh-CN/projects/course-pagination' },
+    { text: '登录与个人进度', link: '/zh-CN/projects/learner-sessions' }
   ]
 }
 

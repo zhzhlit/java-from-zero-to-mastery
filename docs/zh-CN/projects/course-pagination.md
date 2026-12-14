@@ -30,3 +30,5 @@ GET /api/courses/catalog/pages?page=2&size=1
 mvn -B -pl flagship-project/course-manager-web/solution -am test
 npm test --prefix flagship-project/course-manager-ui
 ```
+
+下一步：[登录与个人进度](./learner-sessions.md)。

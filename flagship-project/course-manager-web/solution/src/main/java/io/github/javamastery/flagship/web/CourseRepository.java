@@ -45,7 +45,14 @@ class CourseRepository {
                 row.getString("title"), row.getInt("duration_minutes")), code);
     }
 
-    List<String> completedLessonIds(String code) {
+    List<String> completedLessonIds(String code, String learner) {
+        if (learner != null) {
+            return jdbc.queryForList("""
+                    SELECT l.lesson_id FROM lesson l
+                    JOIN learner_completion c ON c.course_code = l.course_code AND c.lesson_id = l.lesson_id
+                    WHERE l.course_code = ? AND c.learner = ? ORDER BY l.display_order
+                    """, String.class, code, learner);
+        }
         return jdbc.queryForList("""
                 SELECT lesson.lesson_id FROM lesson
                 JOIN completed_lesson ON completed_lesson.course_code = lesson.course_code
@@ -54,7 +61,15 @@ class CourseRepository {
                 """, String.class, code);
     }
 
-    void setCompletion(String code, String lessonId, boolean completed) {
+    void setCompletion(String code, String lessonId, boolean completed, String learner) {
+        if (learner != null) {
+            String sql = completed ? """
+                    MERGE INTO learner_completion (learner, course_code, lesson_id)
+                    KEY (learner, course_code, lesson_id) VALUES (?, ?, ?)
+                    """ : "DELETE FROM learner_completion WHERE learner = ? AND course_code = ? AND lesson_id = ?";
+            jdbc.update(sql, learner, code, lessonId);
+            return;
+        }
         if (completed) {
             jdbc.update("MERGE INTO completed_lesson (course_code, lesson_id) KEY (course_code, lesson_id) VALUES (?, ?)",
                     code, lessonId);

@@ -20,19 +20,19 @@ class CourseServiceTest {
     @Test
     void calculatesAWholePercentageAndNormalizesTheCourseCode() {
         stubCourse();
-        when(repository.completedLessonIds("JAVA-CORE")).thenReturn(List.of("core-oop"));
+        when(repository.completedLessonIds("JAVA-CORE", "alice")).thenReturn(List.of("core-oop"));
         assertEquals(new CourseData.Progress("JAVA-CORE", 3, List.of("core-oop"), 33),
-                service.progress(" java-core "));
+                service.progress(" java-core ", "alice"));
     }
 
     @Test
     void onlyWritesCompletionForARealLessonInTheRequestedCourse() {
         stubCourse();
         assertThrows(CourseNotFoundException.class,
-                () -> service.setCompletion("JAVA-CORE", "basics-methods", true));
-        verify(repository, never()).setCompletion("JAVA-CORE", "basics-methods", true);
-        service.setCompletion("java-core", " CORE-OOP ", true);
-        verify(repository).setCompletion("JAVA-CORE", "core-oop", true);
+                () -> service.setCompletion("JAVA-CORE", "basics-methods", true, "alice"));
+        verify(repository, never()).setCompletion("JAVA-CORE", "basics-methods", true, "alice");
+        service.setCompletion("java-core", " CORE-OOP ", true, "alice");
+        verify(repository).setCompletion("JAVA-CORE", "core-oop", true, "alice");
     }
 
     private void stubCourse() {

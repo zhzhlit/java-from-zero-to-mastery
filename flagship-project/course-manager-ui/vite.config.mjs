@@ -5,7 +5,7 @@ const port = Number(process.env.COURSE_API_PORT ?? '8080');
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('COURSE_API_PORT must be a valid TCP port');
 }
-const proxy = { '^/api/courses(?:/|$)': { target: `http://127.0.0.1:${port}` } };
+const proxy = { '^/api/(?:courses(?:/|$)|session$|login$|logout$)': { target: `http://127.0.0.1:${port}` } };
 
 export default defineConfig({
   plugins: [vue()],

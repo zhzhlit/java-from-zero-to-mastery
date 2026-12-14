@@ -23,11 +23,11 @@ class CourseService {
         throw new UnsupportedOperationException("Implement the course detail");
     }
 
-    CourseData.Progress progress(String input) {
+    CourseData.Progress progress(String input, String learner) {
         throw new UnsupportedOperationException("Implement the progress summary");
     }
 
-    void setCompletion(String input, String lessonId, boolean completed) {
+    void setCompletion(String input, String lessonId, boolean completed, String learner) {
         throw new UnsupportedOperationException("Implement the completion update");
     }
 }

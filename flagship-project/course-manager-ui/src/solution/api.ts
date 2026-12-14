@@ -1,4 +1,4 @@
-import type { Course, CourseApi, CoursePage, Detail, Progress } from '../contracts';
+import type { Course, CourseApi, CoursePage, Detail, Progress, Session } from '../contracts';
 
 const courses = '/api/courses';
 const course = (code: string) => `${courses}/${encodeURIComponent(code)}`;
@@ -11,6 +11,9 @@ async function request(path: string, init: RequestInit = {}) {
   });
   if (!response.ok) {
     await response.body?.cancel();
+    if (response.status === 401 || response.status === 403) {
+      throw new Error(path === '/api/login' && response.status === 401 ? '账号或密码不正确' : '会话已失效');
+    }
     if (response.status === 404) throw new Error('找不到课程或课节');
     if (response.status === 400) throw new Error('学习状态更新未被接受');
     throw new Error('课程服务暂不可用');
@@ -24,15 +27,27 @@ async function read<T>(path: string, signal: AbortSignal): Promise<T> {
 }
 
 export const api: CourseApi = {
+  async session() {
+    const response = await request('/api/session', { cache: 'no-store' });
+    return response.json() as Promise<Session>;
+  },
+  async login(username, password, csrf) {
+    await request('/api/login', {
+      method: 'POST', headers: { 'X-CSRF-TOKEN': csrf }, body: new URLSearchParams({ username, password })
+    });
+  },
+  async logout(csrf) {
+    await request('/api/logout', { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf } });
+  },
   page: (page, size, signal) =>
     read<CoursePage>(`${courses}/catalog/pages?page=${page}&size=${size}`, signal),
   list: signal => read<Course[]>(courses, signal),
   detail: (code, signal) => read<Detail>(course(code), signal),
   progress: (code, signal) => read<Progress>(`${course(code)}/progress`, signal),
-  async setCompletion(code, lesson, completed) {
+  async setCompletion(code, lesson, completed, csrf) {
     const response = await request(`${course(code)}/lessons/${encodeURIComponent(lesson)}/progress`, {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'X-CSRF-TOKEN': csrf, 'Content-Type': 'application/json' },
       body: JSON.stringify({ completed })
     });
     if (response.status !== 204) {
