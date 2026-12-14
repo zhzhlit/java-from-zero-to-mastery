@@ -4,6 +4,10 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.9.1 Vue 课程工作台
+
+启动下方 Spring Boot solution 后，按 [前端运行说明](course-manager-ui/README.md) 启动工作台，查看课程、切换课节完成状态并复验持久化。
+
 ## v0.9.0 Spring Boot 课程管理
 
 [`course-manager-web`](course-manager-web/README.md) 提供课程列表、课节详情和学习进度 API，用 H2 本地文件保留数据。starter 和 solution 各有独立入口，CLI 和旧学习记录不变。
@@ -50,4 +54,4 @@ java -cp flagship-project/course-manager-cli/target/classes io.github.javamaster
 - 前端页面
 - Docker 或 Kubernetes 部署文件
 
-Web 版见上面的 v0.9.0 入口。前端、部署和其他后续实现仍按路线图逐阶段补充。
+前后端入口见上方。部署和其他后续实现仍按路线图逐阶段补充。

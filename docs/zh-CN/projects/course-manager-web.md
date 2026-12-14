@@ -48,4 +48,4 @@ curl -fsS http://127.0.0.1:8080/api/courses/JAVA-BASICS/progress
 mvn -B -pl flagship-project/course-manager-web/starter -am verify
 ```
 
-服务层测试检查编号规范化与跨课程写入，HTTP 测试使用独立内存数据库和随机端口，检查 204、重复写入、取消完成、400 与 404。启动文件数据库复验属于独立检查。下一步按 [主项目路线](./flagship-roadmap.md)构建课程列表、详情和学习进度前端。
+服务层测试检查编号规范化与跨课程写入，HTTP 测试使用独立内存数据库和随机端口，检查 204、重复写入、取消完成、400 与 404。启动文件数据库复验属于独立检查。下一步构建 [Vue 课程工作台](./course-manager-ui.md)。

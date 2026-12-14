@@ -1,0 +1,41 @@
+import type { Course, CourseApi, Detail, Progress } from '../contracts';
+
+const courses = '/api/courses';
+const course = (code: string) => `${courses}/${encodeURIComponent(code)}`;
+
+async function request(path: string, init: RequestInit = {}) {
+  const timeout = AbortSignal.timeout(5000);
+  const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
+  const response = await fetch(path, {
+    ...init, signal, headers: { Accept: 'application/json', ...init.headers }
+  });
+  if (!response.ok) {
+    await response.body?.cancel();
+    if (response.status === 404) throw new Error('找不到课程或课节');
+    if (response.status === 400) throw new Error('学习状态更新未被接受');
+    throw new Error('课程服务暂不可用');
+  }
+  return response;
+}
+
+async function read<T>(path: string, signal: AbortSignal): Promise<T> {
+  const response = await request(path, { signal, cache: 'no-store' });
+  return response.json();
+}
+
+export const api: CourseApi = {
+  list: signal => read<Course[]>(courses, signal),
+  detail: (code, signal) => read<Detail>(course(code), signal),
+  progress: (code, signal) => read<Progress>(`${course(code)}/progress`, signal),
+  async setCompletion(code, lesson, completed) {
+    const response = await request(`${course(code)}/lessons/${encodeURIComponent(lesson)}/progress`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ completed })
+    });
+    if (response.status !== 204) {
+      await response.body?.cancel();
+      throw new Error('学习状态更新未被确认');
+    }
+  }
+};

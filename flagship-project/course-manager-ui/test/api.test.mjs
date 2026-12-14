@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { api } from '../src/solution/api.ts';
+import { api as starter } from '../src/starter/api.ts';
+
+function checkCompletion(t, client) {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }));
+  return client.setCompletion('JAVA CORE', 'io/time', false).then(() => {
+    assert.equal(fetch.mock.callCount(), 1);
+    const [url, options] = fetch.mock.calls[0].arguments;
+    assert.equal(url, '/api/courses/JAVA%20CORE/lessons/io%2Ftime/progress');
+    assert.equal(options.method, 'PUT');
+    assert.deepEqual(JSON.parse(options.body), { completed: false });
+  });
+}
+
+test('completion encodes identifiers and accepts an empty 204', t => checkCompletion(t, api));
+test.skip('starter: implement completion', t => checkCompletion(t, starter));
+
+test('progress reads the current course and propagates cancellation', async t => {
+  const request = new AbortController();
+  const expected = { courseCode: 'JAVA-CORE', completionPercent: 33 };
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(expected));
+  assert.deepEqual(await api.progress('JAVA-CORE', request.signal), expected);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, '/api/courses/JAVA-CORE/progress');
+  assert.equal(options.cache, 'no-store');
+  request.abort();
+  assert.equal(options.signal.aborted, true);
+});
+
+test('missing course and unconfirmed writes fail instead of reporting success', async t => {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 404 }));
+  await assert.rejects(api.detail('UNKNOWN', new AbortController().signal), /找不到课程/);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 200 }));
+  await assert.rejects(api.setCompletion('JAVA-CORE', 'core-oop', true), /未被确认/);
+});
