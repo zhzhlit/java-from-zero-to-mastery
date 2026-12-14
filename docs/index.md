@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/projects/progress-stats
+      link: /zh-CN/projects/stats-ui
 
 features:
   - title: 学习路线
@@ -42,8 +42,8 @@ features:
     details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
     link: /zh-CN/guide/07-java-advanced/09-advanced-basics-review
   - title: 主项目
-    details: 工作台即时记录学习进度，后台按账号统计已完成课节数和总时长。
-    link: /zh-CN/projects/progress-stats
+    details: 在工作台记录即时学习进度，查看后台统计的已完成课节时长。
+    link: /zh-CN/projects/stats-ui
   - title: 微服务与云原生
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
     link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review

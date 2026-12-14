@@ -47,3 +47,5 @@ mvn -B -pl flagship-project/course-manager-web/starter -am test
 ```
 
 这里的任务表合并了中间状态，适用于只关心最新结果的统计。若每次变更都要通知学习者，就需要单独保存事件，不能复用这张表覆盖历史。
+
+下一步：[工作台统计刷新](./stats-ui.md)。

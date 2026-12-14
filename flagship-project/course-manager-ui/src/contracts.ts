@@ -21,6 +21,11 @@ export interface Progress {
   completionPercent: number;
 }
 
+export type ProgressStats = { attempts: number } & (
+  | { state: 'READY'; completedCount: number; completedMinutes: number }
+  | { state: 'PENDING' | 'FAILED'; completedCount: null; completedMinutes: null }
+);
+
 export interface CoursePage {
   items: Course[];
   page: number;
@@ -41,6 +46,7 @@ export interface CourseApi {
   page(page: number, size: number, signal: AbortSignal, keyword?: string, descending?: boolean): Promise<CoursePage>;
   list(signal: AbortSignal): Promise<Course[]>;
   detail(code: string, signal: AbortSignal): Promise<Detail>;
+  stats(code: string, signal: AbortSignal): Promise<ProgressStats>;
   progress(code: string, signal: AbortSignal): Promise<Progress>;
   setCompletion(code: string, lesson: string, completed: boolean, csrf: string): Promise<void>;
 }

@@ -73,3 +73,20 @@ async function checkSession(t, client) {
 
 test('login and logout send session tokens', t => checkSession(t, api));
 test.skip('starter: implement sessions', t => checkSession(t, starter));
+
+async function checkStats(t, client) {
+  const pending = { state: 'PENDING', attempts: 1, completedCount: null, completedMinutes: null };
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(pending));
+  const controller = new AbortController();
+  assert.deepEqual(await client.stats('JAVA CORE', controller.signal), pending);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, '/api/courses/JAVA%20CORE/stats');
+  assert.equal(options.cache, 'no-store');
+  controller.abort();
+  assert.equal(options.signal.aborted, true);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 401 }));
+  await assert.rejects(client.stats('JAVA-CORE', new AbortController().signal), /会话已失效/);
+}
+
+test('statistics keep pending values nullable and propagate cancellation and expiry', t => checkStats(t, api));
+test.skip('starter: implement statistics', t => checkStats(t, starter));

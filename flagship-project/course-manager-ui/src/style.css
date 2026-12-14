@@ -101,6 +101,11 @@ h1 { font-size: 36px; line-height: 1.25; font-weight: 750; overflow-wrap: anywhe
 .progress-section { border-block: 1px solid var(--line); padding: 22px 0 25px; }
 .progress-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 14px; }
 .progress-top p { margin-top: 7px; color: var(--muted); font-size: 13px; }
+.stats-line {
+  display: flex; align-items: center; gap: 8px; min-height: 30px;
+  margin-top: 6px; color: var(--muted); font-size: 13px;
+}
+.stats-line .text-button { padding: 6px; }
 .progress-top output { font-size: 28px; font-weight: 740; font-variant-numeric: tabular-nums; color: var(--green); }
 .progress-top output span { font-size: 17px; margin-left: 2px; }
 progress {
