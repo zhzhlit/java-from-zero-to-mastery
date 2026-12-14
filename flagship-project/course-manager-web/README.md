@@ -1,6 +1,6 @@
 # 主项目：Spring Boot 课程管理
 
-`solution` 可运行；`starter` 已给出 HTTP 入口、JDBC 仓库和数据脚本，需补齐 `CourseService` 并移除对应测试上的 `@Disabled`。原 CLI 和它的学习记录不变。
+`solution` 可运行；`starter` 已给出 HTTP 入口、JDBC 仓库和数据脚本，需补齐 `CourseService` 和 `CourseSearch` 并移除对应测试上的 `@Disabled`。原 CLI 和它的学习记录不变。
 
 根目录执行（Java 21）：
 
@@ -20,7 +20,7 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 | 方法与路径 | 结果 |
 | --- | --- |
 | `GET /api/courses` | 课程列表 |
-| `GET /api/courses/catalog/pages?page=1&size=10` | [分页查询](../../docs/zh-CN/projects/course-pagination.md)，每页最多 50 条 |
+| `GET /api/courses/catalog/pages?page=1&size=10` | [分页查询](../../docs/zh-CN/projects/course-pagination.md)，每页最多 50 条，支持[关键词与编号排序](../../docs/zh-CN/projects/course-search.md) `q=java&order=DESC` |
 | `GET /api/courses/{code}` | 课程和按学习顺序排列的课节 |
 | `GET /api/courses/{code}/progress` | 已完成课节、总数、完成百分比 |
 | `PUT /api/courses/{code}/lessons/{lessonId}/progress` | 写入完成状态，返回 204；重复写入不增加记录 |

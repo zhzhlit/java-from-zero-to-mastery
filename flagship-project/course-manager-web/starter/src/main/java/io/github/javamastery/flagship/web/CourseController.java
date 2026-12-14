@@ -4,6 +4,8 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.io.IOException;
 import java.security.Principal;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -21,8 +23,10 @@ import org.springframework.web.bind.annotation.RestController;
 class CourseController {
     private final CourseService courses;
     private final CourseDetailCache details;
+    private final CourseSearch search;
 
-    CourseController(CourseService courses, CourseDetailCache details) {
+    CourseController(CourseService courses, CourseDetailCache details, CourseSearch search) {
+        this.search = search;
         this.details = details;
         this.courses = courses;
     }
@@ -34,8 +38,11 @@ class CourseController {
 
     @GetMapping("/catalog/pages")
     CourseData.Page page(@RequestParam(name = "page", defaultValue = "1") @Min(1) int page,
-                         @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(50) int size) {
-        return courses.page(page, size);
+                         @RequestParam(name = "size", defaultValue = "10") @Min(1) @Max(50) int size,
+                         @RequestParam(name = "q", defaultValue = "") @Size(max = 100) String keyword,
+                         @RequestParam(name = "order", defaultValue = "ASC") CourseSearch.Order order) throws IOException {
+        if (keyword.isBlank() && order == CourseSearch.Order.ASC) return courses.page(page, size);
+        return search.page(keyword.strip(), order, page, size);
     }
 
     @GetMapping("/{code}")

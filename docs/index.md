@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/projects/course-detail-cache
+      link: /zh-CN/projects/course-search
 
 features:
   - title: 学习路线
@@ -42,8 +42,8 @@ features:
     details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
     link: /zh-CN/guide/07-java-advanced/09-advanced-basics-review
   - title: 主项目
-    details: 用 Redis 缓存公开课程详情，个人进度仍按账号从数据库读取。
-    link: /zh-CN/projects/course-detail-cache
+    details: 在 Vue 工作台搜索和排序课程，用 Lucene 检索目录、Redis 缓存详情。
+    link: /zh-CN/projects/course-search
   - title: 微服务与云原生
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
     link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review

@@ -13,6 +13,16 @@ async function checkPage(t, client) {
 test('catalog requests a bounded page and preserves its total', t => checkPage(t, api));
 test.skip('starter: implement pagination', t => checkPage(t, starter));
 
+async function checkSearch(t, client) {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json({ items: [] }));
+  await client.page(2, 1, new AbortController().signal, 'Java & 核心', true);
+  const query = new URL(fetch.mock.calls[0].arguments[0], 'http://localhost').searchParams;
+  assert.deepEqual(Object.fromEntries(query), { page: '2', size: '1', q: 'Java & 核心', order: 'DESC' });
+}
+
+test('search retains keyword and sort across pages', t => checkSearch(t, api));
+test.skip('starter: implement course search', t => checkSearch(t, starter));
+
 function checkCompletion(t, client) {
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }));
   return client.setCompletion('JAVA CORE', 'io/time', false, 'write-token').then(() => {

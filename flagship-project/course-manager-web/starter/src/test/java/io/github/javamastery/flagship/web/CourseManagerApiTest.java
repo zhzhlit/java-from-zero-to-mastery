@@ -53,8 +53,32 @@ class CourseManagerApiTest {
     }
 
     @Test
+    void searchesByTitleAndCodeWithStableOrdering() {
+        String url = COURSES + "/catalog/pages?";
+        var chinese = http.getForObject(url + "q={q}", JsonNode.class, "Java 核心");
+        assertEquals(1, chinese.get("total").asInt());
+        assertEquals("JAVA-CORE", chinese.at("/items/0/code").asText());
+        var code = http.getForObject(url + "q=basics", JsonNode.class);
+        assertEquals("JAVA-BASICS", code.at("/items/0/code").asText());
+        var first = http.getForObject(url + "q=java&order=DESC&size=1", JsonNode.class);
+        assertEquals(2, first.get("total").asInt());
+        assertEquals("JAVA-CORE", first.at("/items/0/code").asText());
+        var second = http.getForObject(url + "q=java&order=DESC&size=1&page=2", JsonNode.class);
+        assertEquals("JAVA-BASICS", second.at("/items/0/code").asText());
+        var sorted = http.getForObject(url + "order=DESC", JsonNode.class);
+        assertEquals("JAVA-CORE", sorted.at("/items/0/code").asText());
+        var beyond = http.getForObject(url + "q=java&page=2147483647", JsonNode.class);
+        assertEquals(2, beyond.get("total").asInt());
+        assertEquals(0, beyond.get("items").size());
+        for (String query : new String[]{"!!!", "redis", "java redis"}) {
+            assertEquals(0, http.getForObject(url + "q={q}", JsonNode.class, query).get("total").asInt());
+        }
+    }
+
+    @Test
     void rejectsInvalidPageParameters() {
-        for (String query : new String[]{"page=0", "page=-1", "size=0", "size=51", "page=x", "size=1.5"}) {
+        for (String query : new String[]{"page=0", "page=-1", "size=0", "size=51", "page=x", "size=1.5",
+                "order=other", "q=" + "x".repeat(101)}) {
             var result = http.getForEntity(COURSES + "/catalog/pages?" + query, JsonNode.class);
             assertEquals(HttpStatus.BAD_REQUEST, result.getStatusCode(), query);
             assertEquals("invalid_page", result.getBody().get("code").asText());

@@ -38,7 +38,7 @@ export interface CourseApi {
   session(): Promise<Session>;
   login(username: string, password: string, csrf: string): Promise<void>;
   logout(csrf: string): Promise<void>;
-  page(page: number, size: number, signal: AbortSignal): Promise<CoursePage>;
+  page(page: number, size: number, signal: AbortSignal, keyword?: string, descending?: boolean): Promise<CoursePage>;
   list(signal: AbortSignal): Promise<Course[]>;
   detail(code: string, signal: AbortSignal): Promise<Detail>;
   progress(code: string, signal: AbortSignal): Promise<Progress>;

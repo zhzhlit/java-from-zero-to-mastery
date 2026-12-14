@@ -26,7 +26,7 @@ class ApiExceptionHandler {
     @ExceptionHandler({HandlerMethodValidationException.class, MethodArgumentTypeMismatchException.class})
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     ErrorBody invalidPage() {
-        return new ErrorBody("invalid_page", "Use page >= 1 and size between 1 and 50");
+        return new ErrorBody("invalid_page", "Use page >= 1, size 1-50, q up to 100 characters and order ASC or DESC");
     }
 
     record ErrorBody(String code, String message) {}

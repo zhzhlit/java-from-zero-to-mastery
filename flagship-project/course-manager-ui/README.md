@@ -24,4 +24,4 @@ npm run dev
 - 请求契约测试：`npm test`。补完 starter 后在 `test/api.test.mjs` 移除对应的 `test.skip`。
 - 检查构建：`npm run build`（含类型检查），再用 `npm run preview` 预览 solution。构建文件位于 `dist/`；直接打开 HTML 不会获得 API 代理。
 
-用例和故障验收见[中文课程](../../docs/zh-CN/projects/course-manager-ui.md)。[课程分页查询](../../docs/zh-CN/projects/course-pagination.md) 介绍加载更多和失败重试。默认单人运行，可切换到[双账号登录](../../docs/zh-CN/projects/learner-sessions.md)，勿将开发服务器暴露到公网。
+[课程搜索与排序](../../docs/zh-CN/projects/course-search.md) 支持按编号和标题检索，清空筛选不影响详情。用例和故障验收见[中文课程](../../docs/zh-CN/projects/course-manager-ui.md)。[课程分页查询](../../docs/zh-CN/projects/course-pagination.md) 介绍加载更多和失败重试。默认单人运行，可切换到[双账号登录](../../docs/zh-CN/projects/learner-sessions.md)，勿将开发服务器暴露到公网。

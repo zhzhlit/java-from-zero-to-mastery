@@ -41,8 +41,12 @@ export const api: CourseApi = {
   async logout(csrf) {
     await request('/api/logout', { method: 'POST', headers: { 'X-CSRF-TOKEN': csrf } });
   },
-  page: (page, size, signal) =>
-    read<CoursePage>(`${courses}/catalog/pages?page=${page}&size=${size}`, signal),
+  page(page, size, signal, keyword = '', descending = false) {
+    const params = new URLSearchParams({ page: String(page), size: String(size) });
+    if (keyword) params.set('q', keyword);
+    if (descending) params.set('order', 'DESC');
+    return read<CoursePage>(`${courses}/catalog/pages?${params}`, signal);
+  },
   list: signal => read<Course[]>(courses, signal),
   detail: (code, signal) => read<Detail>(course(code), signal),
   progress: (code, signal) => read<Progress>(`${course(code)}/progress`, signal),

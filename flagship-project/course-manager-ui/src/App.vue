@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { BookOpen, Check, ChevronRight, CircleAlert, Clock3, Coffee, ListChecks, LoaderCircle, LogOut, RotateCw }
+import { ArrowDownAZ, ArrowUpZA, Search, X, BookOpen, Check, ChevronRight, CircleAlert, Clock3, Coffee, ListChecks, LoaderCircle, LogOut, RotateCw }
   from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import type { Course, CourseApi, Detail, Progress, Session } from './contracts';
@@ -7,6 +7,9 @@ import type { Course, CourseApi, Detail, Progress, Session } from './contracts';
 const { api, session } = defineProps<{ api: CourseApi; session: Session }>();
 const emit = defineEmits<{ logout: []; expired: [] }>();
 const catalog = ref<Course[]>([]);
+const draft = ref('');
+const keyword = ref('');
+const descending = ref(false);
 const pageSize = ref(10);
 const currentPage = ref(0);
 const total = ref(0);
@@ -67,11 +70,16 @@ async function loadCourse(code: string, retain = false) {
 }
 
 function syncRoute() {
-  if (catalog.value.length === 0) return;
   const fromUrl = routeCode();
+  if (!fromUrl && catalog.value.length === 0) return;
   const code = fromUrl || catalog.value[0].code;
   if (!fromUrl) history.replaceState(null, '', address(code));
   if (activeCode.value !== code || (!detail.value && !coursePending.value)) void loadCourse(code);
+}
+
+function search(value: string) {
+  draft.value = keyword.value = value.trim();
+  void loadCatalog();
 }
 
 async function loadCatalog(page = 1) {
@@ -82,7 +90,7 @@ async function loadCatalog(page = 1) {
   listError.value = '';
   moreError.value = false;
   try {
-    const result = await api.page(page, pageSize.value, request.signal);
+    const result = await api.page(page, pageSize.value, request.signal, keyword.value, descending.value);
     if (request.signal.aborted) return;
     currentPage.value = result.page;
     total.value = result.total;
@@ -145,6 +153,18 @@ onUnmounted(() => {
           <h2><BookOpen :size="17" aria-hidden="true" /> 我的课程</h2>
           <span v-if="catalog.length" class="count">{{ String(total).padStart(2, '0') }}</span>
         </div>
+        <form role="search" class="catalog-search" @submit.prevent="search(draft)">
+          <input v-model="draft" maxlength="100" aria-label="搜索课程" placeholder="课程名或编号" />
+          <button v-if="draft || keyword" type="button" title="清空搜索" aria-label="清空搜索" @click="search('')">
+            <X :size="16" />
+          </button>
+          <button type="submit" title="搜索" aria-label="搜索"><Search :size="17" /></button>
+          <button type="button" :title="descending ? '按编号升序' : '按编号降序'"
+            :aria-label="descending ? '按编号升序' : '按编号降序'"
+            @click="descending = !descending; search(draft)">
+            <ArrowUpZA v-if="descending" :size="18" /><ArrowDownAZ v-else :size="18" />
+          </button>
+        </form>
         <ul v-if="catalog.length" class="course-links">
           <li v-for="course in catalog" :key="course.code">
             <a :href="address(course.code)" :aria-current="course.code === activeCode ? 'page' : undefined">
@@ -158,7 +178,7 @@ onUnmounted(() => {
           </li>
         </ul>
         <p v-else-if="listPending" class="catalog-state">课程加载中</p>
-        <p v-else-if="!listError" class="catalog-state">暂无课程</p>
+        <p v-else-if="!listError" class="catalog-state" role="status">{{ keyword ? '没有匹配的课程' : '暂无课程' }}</p>
         <div v-if="catalog.length" class="catalog-pages">
           <label>每页
             <select v-model.number="pageSize" :disabled="listPending" @change="loadCatalog()">

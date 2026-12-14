@@ -51,6 +51,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   font: inherit; background: white; color: inherit; padding: 6px;
   border: 1px solid var(--line); border-radius: 5px;
 }
+.catalog-search {
+  display: flex; align-items: center; margin-bottom: 12px; background: white;
+  border: 1px solid var(--line); border-radius: 6px;
+}
+.catalog-search input {
+  flex: 1; min-width: 0; padding: 9px; font: inherit; font-size: 14px; border: 0; background: transparent;
+}
+.catalog-search button {
+  display: grid; place-items: center; width: 34px; height: 36px; padding: 0;
+  color: var(--green); background: transparent; border: 0; border-radius: 5px;
+}
+.catalog-search button:hover { background: var(--accent); }
 .course-links { display: grid; gap: 7px; }
 .course-links a {
   display: grid; grid-template-columns: 34px minmax(0, 1fr) 15px; align-items: center;
