@@ -5,6 +5,7 @@
   "scripts": {
     "docs:dev": "vitepress dev .",
     "docs:build": "vitepress build .",
+    "postdocs:build": "node scripts/check-pages.mjs",
     "docs:preview": "vitepress preview .",
     "check:links": "node scripts/check-links.mjs",
     "check:ci": "node scripts/check-ci.mjs",
