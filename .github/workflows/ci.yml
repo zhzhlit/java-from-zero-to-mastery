@@ -65,6 +65,8 @@ jobs:
           set -o pipefail
           npm run check:links --prefix website 2>&1 | tee target/ci-evidence/links.log
       - name: Build documentation
+        env:
+          PAGES_BASE_PATH: /${{ github.event.repository.name }}
         shell: bash
         run: |
           set -o pipefail

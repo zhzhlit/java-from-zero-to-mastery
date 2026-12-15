@@ -279,7 +279,7 @@ const references = {
 export default defineConfig({
   title: 'Java 从零到精通',
   description: '以 Java 21 为基线的系统化 Java 学习项目',
-  base: '/',
+  base: (process.env.PAGES_BASE_PATH || '').replace(/\/+$/, '') + '/',
   srcDir: '../docs',
   outDir: './.vitepress/dist',
   rewrites: {

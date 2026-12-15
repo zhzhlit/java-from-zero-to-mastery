@@ -26,8 +26,11 @@ jobs:
           cache-dependency-path: website/package-lock.json
       - run: npm ci --prefix website
       - run: npm run check:links --prefix website
-      - run: npm run docs:build --prefix website
       - uses: actions/configure-pages@v5
+        id: pages
+      - run: npm run docs:build --prefix website
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: website/.vitepress/dist

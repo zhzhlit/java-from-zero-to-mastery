@@ -66,6 +66,10 @@ npm run check:ci --prefix website
 npm run docs:build --prefix website
 ```
 
+本地默认使用根路径。GitHub Pages 部署时自动读取站点路径。模拟项目子路径构建可运行
+`PAGES_BASE_PATH=/java-from-zero-to-mastery npm run docs:build --prefix website`。
+构建后会检查首页的 CSS、JavaScript 和学习路线是否指向实际生成的文件。
+
 ## 从这里开始
 
 - [学习路线](docs/zh-CN/roadmap/index.md)
