@@ -163,13 +163,13 @@ class PrometheusScrapingIT {
     @Test
     void validatesAlertRulesWithDeterministicPromtoolFixtures() throws Exception {
         ok(true, "exec", "-T", "prometheus", "promtool", "check", "rules", "/etc/prometheus/alerts.yml");
-        Path fixture = work.resolve("alerts.test.yml");
         try (var input = getClass().getResourceAsStream("/prometheus/alerts.test.yml")) {
             assertNotNull(input);
-            Files.copy(input, fixture);
+            // Docker cp rejects a read-only rootfs. Write to the mounted tmpfs as the container user.
+            ok(true, "exec", "-T", "prometheus", "sh", "-c",
+                    "printf '%s' \"$1\" > /tmp/alerts.test.yml", "sh",
+                    new String(input.readAllBytes(), StandardCharsets.UTF_8));
         }
-        assertTrue(fixture.toFile().setReadable(true, false));
-        ok(true, "cp", fixture.toString(), "prometheus:/tmp/alerts.test.yml");
         ok(true, "exec", "-T", "prometheus", "promtool", "test", "rules", "/tmp/alerts.test.yml");
     }
 
