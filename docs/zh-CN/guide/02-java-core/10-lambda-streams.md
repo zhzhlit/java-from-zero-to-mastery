@@ -202,14 +202,14 @@ assertThrows(UnsupportedOperationException.class,
 
 - [`StudyStreamAnalyzer`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/main/java/io/github/javamastery/core/oop/StudyStreamAnalyzer.java) 展示 lambda、`Predicate`、`filter`、`map`、`sorted`、`mapToInt`、`max` 和方法引用。
 - [`StudyStreamAnalyzerTest`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-core/src/test/java/io/github/javamastery/core/oop/StudyStreamAnalyzerTest.java) 覆盖筛选、排序、统计、通过报告、最佳报告、不可修改结果和非法输入。
-- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/object-oriented) 提供同主题 starter/solution。
+- [面向对象练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/oop) 提供同主题 starter/solution。
 
 使用 Java 21 运行对应测试：
 
 ```bash
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
-mvn -B -pl exercises/object-oriented/solution -am test
+mvn -B -pl exercises/basics/oop/starter -am compile
+mvn -B -pl exercises/basics/oop/solution -am test
 ```
 
 ## 常见错误与调试提示

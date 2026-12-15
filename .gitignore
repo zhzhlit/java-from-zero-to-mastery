@@ -9,3 +9,5 @@ node_modules/
 website/.vitepress/cache/
 website/.vitepress/dist/
 *.log
+.course-manager/
+flagship-project/course-manager-ui/dist/

@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.7.2 已提供以下连续学习内容：
+v0.9.9 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -89,5 +89,40 @@ v0.7.2 已提供以下连续学习内容：
 51. [并发基础与线程任务](../guide/07-java-advanced/01-concurrency-basics.md)
 52. [线程池队列与拒绝策略](../guide/07-java-advanced/02-thread-pool-queues.md)
 53. [锁与复合状态](../guide/07-java-advanced/03-locks-composite-state.md)
+54. [内存模型与安全发布](../guide/07-java-advanced/04-memory-model-publication.md)
+55. [JVM 内存与运行时诊断](../guide/07-java-advanced/05-jvm-memory-diagnostics.md)
+56. [虚拟线程与资源限流](../guide/07-java-advanced/06-virtual-thread-limits.md)
+57. [Java 模块化与依赖边界](../guide/07-java-advanced/07-java-module-boundaries.md)
+58. [JFR 事件与性能观察](../guide/07-java-advanced/08-jfr-task-observation.md)
+59. [Java 高级综合复盘](../guide/07-java-advanced/09-advanced-basics-review.md)
+60. [健康检查与就绪状态](../guide/08-microservices-cloud-native/01-service-health-probes.md)
+61. [优雅停机与在途请求](../guide/08-microservices-cloud-native/02-graceful-shutdown.md)
+62. [可执行 JAR 与外部化配置](../guide/08-microservices-cloud-native/03-executable-jar-config.md)
+63. [容器镜像与非 root 运行](../guide/08-microservices-cloud-native/04-container-nonroot.md)
+64. [Compose 与外部 PostgreSQL](../guide/08-microservices-cloud-native/05-compose-postgres.md)
+65. [Flyway 与数据库版本迁移](../guide/08-microservices-cloud-native/06-flyway-migrations.md)
+66. [构建镜像与归档交付](../guide/08-microservices-cloud-native/07-image-delivery.md)
+67. [服务指标与低基数标签](../guide/08-microservices-cloud-native/08-service-metrics.md)
+68. [Prometheus 采集与查询](../guide/08-microservices-cloud-native/09-prometheus-scraping.md)
+69. [Prometheus 告警规则与验证](../guide/08-microservices-cloud-native/10-prometheus-alert-rules.md)
+70. [链路追踪与上下文传播](../guide/08-microservices-cloud-native/11-trace-context-propagation.md)
+71. [超时预算与受控重试](../guide/08-microservices-cloud-native/12-timeout-retry-budget.md)
+72. [并发隔离与快速失败](../guide/08-microservices-cloud-native/13-bulkhead-fail-fast.md)
+73. [熔断与半开恢复](../guide/08-microservices-cloud-native/14-circuit-breaker-recovery.md)
+74. [CI 分层验证与构建门禁](../guide/08-microservices-cloud-native/15-layered-ci-gates.md)
+75. [CI 失败证据与诊断](../guide/08-microservices-cloud-native/16-ci-failure-evidence.md)
+76. [Maven 依赖审计与升级验证](../guide/08-microservices-cloud-native/17-dependency-audit.md)
+77. [蓝绿发布与回滚演练](../guide/08-microservices-cloud-native/18-blue-green-release.md)
+78. [数据库扩展、收缩与应用回滚](../guide/08-microservices-cloud-native/19-schema-rollout.md)
+79. [微服务与云原生综合复盘](../guide/08-microservices-cloud-native/20-cloud-native-review.md)
+80. [主项目实战：Spring Boot 课程管理](../projects/course-manager-web.md)
+81. [主项目实战：Vue 课程工作台](../projects/course-manager-ui.md)
+82. [主项目实战：课程分页查询](../projects/course-pagination.md)
+83. [主项目实战：登录与个人进度](../projects/learner-sessions.md)
+84. [主项目实战：跨域会话与预检](../projects/course-cors.md)
+85. [主项目实战：Redis 课程详情缓存](../projects/course-detail-cache.md)
+86. [主项目实战：课程搜索与排序](../projects/course-search.md)
+87. [主项目实战：异步学习统计](../projects/progress-stats.md)
+88. [主项目实战：工作台统计刷新](../projects/stats-ui.md)
 
-Java 核心阶段已提供连续课程、分级练习和主项目命令行课程管理入口。计算机与工程基础、数据库与 Web、企业级开发及中间件组合实践均已有递进练习。Java 高级已提供线程任务、有界队列、拒绝策略、原子计数与锁保护，下一步学习内存模型与安全发布，再进入 JVM 和虚拟线程；外部数据库及生产部署在后续云原生阶段展开。
+Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

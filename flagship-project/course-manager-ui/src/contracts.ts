@@ -1,0 +1,52 @@
+export interface Course {
+  code: string;
+  title: string;
+  level: string;
+}
+
+export interface Lesson {
+  id: string;
+  title: string;
+  durationMinutes: number;
+}
+
+export interface Detail extends Course {
+  lessons: Lesson[];
+}
+
+export interface Progress {
+  courseCode: string;
+  totalLessons: number;
+  completedLessonIds: string[];
+  completionPercent: number;
+}
+
+export type ProgressStats = { attempts: number } & (
+  | { state: 'READY'; completedCount: number; completedMinutes: number }
+  | { state: 'PENDING' | 'FAILED'; completedCount: null; completedMinutes: null }
+);
+
+export interface CoursePage {
+  items: Course[];
+  page: number;
+  size: number;
+  total: number;
+}
+
+export interface Session {
+  enabled: boolean;
+  username: string | null;
+  csrf: string;
+}
+
+export interface CourseApi {
+  session(): Promise<Session>;
+  login(username: string, password: string, csrf: string): Promise<void>;
+  logout(csrf: string): Promise<void>;
+  page(page: number, size: number, signal: AbortSignal, keyword?: string, descending?: boolean): Promise<CoursePage>;
+  list(signal: AbortSignal): Promise<Course[]>;
+  detail(code: string, signal: AbortSignal): Promise<Detail>;
+  stats(code: string, signal: AbortSignal): Promise<ProgressStats>;
+  progress(code: string, signal: AbortSignal): Promise<Progress>;
+  setCompletion(code: string, lesson: string, completed: boolean, csrf: string): Promise<void>;
+}

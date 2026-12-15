@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: service-tracing-basics
+server:
+  address: 127.0.0.1
+  port: 18083
+  error:
+    include-message: never
+    include-stacktrace: never
+learning:
+  catalog:
+    base-url: http://127.0.0.1:18084
+management:
+  endpoints:
+    enabled-by-default: false
+  metrics:
+    use-global-registry: false
+  tracing:
+    propagation:
+      type: w3c
+    sampling:
+      probability: 1.0

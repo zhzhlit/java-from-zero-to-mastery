@@ -15,13 +15,13 @@ verifiedAt: "2026-11-13"
 
 先完成[可靠发布](./08-outbox-stream-publishing.md)、[搜索基础](./09-search-basics.md)及[RPC 基础](./10-rpc-basics.md)。本章复用三个模块的 solution 作为已完成的基础库；starter 不依赖本章 solution，也不复制引擎代码。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware-basics-review/starter)：完成 release、processBatch 和 backfill，移除对应测试类的 `@Disabled`。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware-basics-review/solution)：完整链路与启用测试。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware-basics-review#readme)：专用 Redis、运行演示与失败窗口表。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/review/starter)：完成 release、processBatch 和 backfill，移除对应测试类的 `@Disabled`。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/review/solution)：完整链路与启用测试。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/review#readme)：专用 Redis、运行演示与失败窗口表。
 
 ```bash
-mvn -B -pl exercises/middleware-basics-review/solution -am verify
-mvn -B -pl exercises/middleware-basics-review/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/review/solution -am verify
+mvn -B -pl exercises/middleware/review/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
 本模块有 9 项默认测试、5 项真实 Redis 集成测试；`-am` 还会构建并验证前置模块。默认测试使用真实 H2、Lucene 和模拟 Redis，不能替代 Redis profile。

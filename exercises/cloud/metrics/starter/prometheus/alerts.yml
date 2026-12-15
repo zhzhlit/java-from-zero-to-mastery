@@ -1,0 +1,11 @@
+groups:
+  - name: course-service
+    rules:
+      - alert: CourseServiceDown
+        expr: up{job="course-service"} < 0
+        for: 4s
+        labels:
+          severity: warning
+        annotations:
+          summary: Course service target is down
+          description: Prometheus cannot scrape {{ $labels.instance }}.

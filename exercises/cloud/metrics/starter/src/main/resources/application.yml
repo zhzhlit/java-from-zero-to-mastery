@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: service-metrics-basics
+  lifecycle:
+    timeout-per-shutdown-phase: 5s
+server:
+  address: 127.0.0.1
+  shutdown: graceful
+  error:
+    include-message: never
+    include-stacktrace: never
+management:
+  server:
+    address: 127.0.0.1
+    port: 9091
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  metrics:
+    use-global-registry: false
+  endpoint:
+    health:
+      show-details: never
+      show-components: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState

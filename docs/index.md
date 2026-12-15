@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/guide/07-java-advanced/03-locks-composite-state
+      link: /zh-CN/projects/stats-ui
 
 features:
   - title: 学习路线
@@ -39,9 +39,12 @@ features:
     details: 组合数据库、可靠事件、搜索和 RPC，验证异步可见性、幂等与失败恢复。
     link: /zh-CN/guide/06-middleware-distributed/11-middleware-basics-review
   - title: Java 高级
-    details: 从线程任务、有界队列进入锁保护，验证名额约束、复合修改和一致快照。
-    link: /zh-CN/guide/07-java-advanced/03-locks-composite-state
+    details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
+    link: /zh-CN/guide/07-java-advanced/09-advanced-basics-review
   - title: 主项目
-    details: 跟随命令行课程管理项目，逐步演进到完整后端应用。
-    link: /zh-CN/projects/flagship-roadmap
+    details: 在工作台记录即时学习进度，查看后台统计的已完成课节时长。
+    link: /zh-CN/projects/stats-ui
+  - title: 微服务与云原生
+    details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
+    link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review
 ---

@@ -24,19 +24,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的 HTTP 基础练习：
 
-- [`exercises/http-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/http-basics/starter)：学习者编辑区。
-- [`exercises/http-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/http-basics/solution)：参考实现和完整测试。
+- [`exercises/web/http/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/http/starter)：学习者编辑区。
+- [`exercises/web/http/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web/http/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/http-basics/starter -am test
+mvn -B -pl exercises/web/http/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/http-basics/solution -am test
+mvn -B -pl exercises/web/http/solution -am test
 ```
 
 ## HTTP 是什么

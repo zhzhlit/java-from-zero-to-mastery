@@ -84,7 +84,7 @@ index == values.length - 1
 ```bash
 mvn -B -pl examples/java-basics -am \
   -Dtest=DebuggingScenariosTest test
-mvn -B -pl exercises/java-basics/solution -am \
+mvn -B -pl exercises/basics/language/solution -am \
   -Dtest=ScoreParserTest,ScoreStatisticsTest,ScoreReportTest test
 ```
 
@@ -189,6 +189,6 @@ if (name.equals(target)) {
 
 下一章：[类与对象](../02-java-core/01-classes-and-objects.md)
 
-综合练习：[成绩统计器](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/java-basics)
+综合练习：[成绩统计器](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/language)
 
 继续查看：[学习路线](../../roadmap/index.md)

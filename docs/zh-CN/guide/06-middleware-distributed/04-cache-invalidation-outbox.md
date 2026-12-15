@@ -16,19 +16,19 @@ verifiedAt: "2026-11-12"
 
 ## 前置知识
 
-已完成 [事务提交后缓存失效](./03-cache-commit-invalidation.md)。本章继续扩展已有 `exercises/redis-cache`，复用 Spring JDBC、H2 和 Jedis，不新增依赖，也不改掉前几章的独立演示。
+已完成 [事务提交后缓存失效](./03-cache-commit-invalidation.md)。本章继续扩展已有 `exercises/middleware/redis`，复用 Spring JDBC、H2 和 Jedis，不新增依赖，也不改掉前几章的独立演示。
 
 ## 练习入口
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache/starter)：完成 OutboxCourseService、InvalidationOutbox 与 OutboxDispatcher。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache/solution)：完整实现，新增 11 项默认测试及 4 项真实 Redis 测试。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis/starter)：完成 OutboxCourseService、InvalidationOutbox 与 OutboxDispatcher。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis/solution)：完整实现，新增 11 项默认测试及 4 项真实 Redis 测试。
 
 ```bash
-mvn -B -pl exercises/redis-cache/solution -am test
-mvn -B -pl exercises/redis-cache/solution -am verify -Predis-it -Dredis.port=16389
+mvn -B -pl exercises/middleware/redis/solution -am test
+mvn -B -pl exercises/middleware/redis/solution -am verify -Predis-it -Dredis.port=16389
 ```
 
-包含前几章后，模块共 30 项默认测试、14 项 Redis 集成测试。starter 对应测试类初始禁用，完成后移除标记。专用 Redis 与恢复示例的运行命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/redis-cache#readme)。
+包含前几章后，模块共 30 项默认测试、14 项 Redis 集成测试。starter 对应测试类初始禁用，完成后移除标记。专用 Redis 与恢复示例的运行命令见 [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/redis#readme)。
 
 ## 为什么还需要任务表
 

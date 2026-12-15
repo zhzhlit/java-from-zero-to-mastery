@@ -71,7 +71,7 @@ flagship-project/
 ```bash
 mvn -B verify
 mvn -B -pl examples/java-core -am test
-mvn -B -pl exercises/object-oriented/starter -am compile
+mvn -B -pl exercises/basics/oop/starter -am compile
 mvn -B -pl flagship-project/course-manager-cli -am test
 ```
 

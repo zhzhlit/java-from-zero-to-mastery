@@ -24,19 +24,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的操作系统基础练习：
 
-- [`exercises/operating-system-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/operating-system-basics/starter)：学习者编辑区。
-- [`exercises/operating-system-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/operating-system-basics/solution)：参考实现和完整测试。
+- [`exercises/foundation/os/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/os/starter)：学习者编辑区。
+- [`exercises/foundation/os/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation/os/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/operating-system-basics/starter -am test
+mvn -B -pl exercises/foundation/os/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/operating-system-basics/solution -am test
+mvn -B -pl exercises/foundation/os/solution -am test
 ```
 
 ## 为什么先做模型

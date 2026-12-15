@@ -103,12 +103,12 @@ String result = report.toString();
 
 - [`StringInspector`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-basics/src/main/java/io/github/javamastery/basics/strings/StringInspector.java) 展示空白规范化和内容比较。
 - [`ReportBuilder`](https://github.com/zhzhlit/java-from-zero-to-mastery/blob/main/examples/java-basics/src/main/java/io/github/javamastery/basics/strings/ReportBuilder.java) 展示编号报告生成。
-- [成绩统计器练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/java-basics) 组合文本解析、数组统计和报告输出。
+- [成绩统计器练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/language) 组合文本解析、数组统计和报告输出。
 
 ```bash
 mvn -B -pl examples/java-basics -am \
   -Dtest=StringInspectorTest,ReportBuilderTest test
-mvn -B -pl exercises/java-basics/solution -am \
+mvn -B -pl exercises/basics/language/solution -am \
   -Dtest=ScoreParserTest,ScoreReportTest test
 ```
 

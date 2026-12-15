@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>io.github.javamastery</groupId>
+        <artifactId>exercises</artifactId>
+        <version>0.8.15-SNAPSHOT</version>
+    </parent>
+    <artifactId>exercises-spring</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>boot</module>
+        <module>config</module>
+        <module>validation</module>
+        <module>layers</module>
+        <module>transactions</module>
+        <module>logging</module>
+        <module>security</module>
+        <module>review</module>
+    </modules>
+</project>

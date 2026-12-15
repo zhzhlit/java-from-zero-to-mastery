@@ -1,0 +1,38 @@
+# 主项目：Spring Boot 课程管理
+
+`solution` 可运行；`starter` 已给出 HTTP 入口、JDBC 仓库和数据脚本，需补齐 `CourseService`、`CourseSearch` 和 `ProgressStats` 并移除对应测试上的 `@Disabled`。原 CLI 和它的学习记录不变。
+
+根目录执行（Java 21）：
+
+```bash
+mvn -B -pl flagship-project/course-manager-web -am verify
+java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
+```
+
+服务默认监听 `127.0.0.1:8080`。8080 被占用时，可追加 `--server.port=18080` 并替换下列端口。H2 数据保存在启动目录的 `.course-manager/solution.mv.db`，同一目录重启会保留记录；starter 使用独立文件。停止服务用 Ctrl+C，勿同时打开同一 H2 文件。
+
+下列命令默认使用单人模式。双账号模式需设置两个密码并启用 `--course.login.enabled=true`，详见[登录与个人进度](../../docs/zh-CN/projects/learner-sessions.md)。该模式下读取进度需要登录，写入还需要 CSRF 令牌。
+
+默认不开放跨域读取。可选 `--course.cors.ui-port=5173` 仅允许来自 `http://127.0.0.1:5173` 的工作台直连，详见[跨域会话与预检](../../docs/zh-CN/projects/course-cors.md)。starter 需实现 `CourseCors.forPort` 并启用 `CourseCorsTest`。
+
+可选[Redis 课程详情缓存](../../docs/zh-CN/projects/course-detail-cache.md)默认关闭。使用专用本机实例时添加 `--course.cache.enabled=true --course.cache.port=16389`，详情缓存 60 秒；个人进度不缓存。starter 需补齐 `CourseDetailCache.find` 并启用对应练习测试。
+
+| 方法与路径 | 结果 |
+| --- | --- |
+| `GET /api/courses` | 课程列表 |
+| `GET /api/courses/catalog/pages?page=1&size=10` | [分页查询](../../docs/zh-CN/projects/course-pagination.md)，每页最多 50 条，支持[关键词与编号排序](../../docs/zh-CN/projects/course-search.md) `q=java&order=DESC` |
+| `GET /api/courses/{code}` | 课程和按学习顺序排列的课节 |
+| `GET /api/courses/{code}/stats` | [异步学习统计](../../docs/zh-CN/projects/progress-stats.md)：任务状态、失败次数、完成课节数与分钟数 |
+| `GET /api/courses/{code}/progress` | 已完成课节、总数、完成百分比 |
+| `PUT /api/courses/{code}/lessons/{lessonId}/progress` | 写入完成状态，返回 204；重复写入不增加记录 |
+
+```bash
+curl -fsS http://127.0.0.1:8080/api/courses/JAVA-BASICS
+curl -fsS -X PUT -H 'Content-Type: application/json' -d '{"completed":true}' \
+  http://127.0.0.1:8080/api/courses/JAVA-BASICS/lessons/basics-variables/progress
+curl -fsS http://127.0.0.1:8080/api/courses/JAVA-BASICS/progress
+```
+
+第一次完成一节后总数为 2，完成度为 50%；把请求体改为 `{"completed":false}` 可取消。不存在的课程、课节不在该课程下时返回 404，请求体无合法布尔值时返回 400。
+
+详见 [中文实战课程](../../docs/zh-CN/projects/course-manager-web.md)。

@@ -18,14 +18,14 @@ verifiedAt: "2026-11-13"
 
 先掌握[网络基础](../03-engineering-foundation/05-network-basics.md)、异常与接口，建议完成[搜索基础](./09-search-basics.md)。本章以独立只读课程目录演示同步 RPC，不把所有调用场景都改成消息队列或远程调用。
 
-- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/rpc-basics/starter)：补齐服务方法及客户端调用，两个测试类均使用 `@Disabled`。
-- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/rpc-basics/solution)：完整实现与 16 项启用测试。
-- [contract](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/rpc-basics/contract)：共享 Protobuf 定义和代码生成配置。
-- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/rpc-basics#readme)：运行演示、版本与边界。
+- [starter](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/rpc/starter)：补齐服务方法及客户端调用，两个测试类均使用 `@Disabled`。
+- [solution](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/rpc/solution)：完整实现与 16 项启用测试。
+- [contract](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/rpc/contract)：共享 Protobuf 定义和代码生成配置。
+- [模块 README](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware/rpc#readme)：运行演示、版本与边界。
 
 ```bash
-mvn -B -pl exercises/rpc-basics/starter -am test
-mvn -B -pl exercises/rpc-basics/solution -am verify
+mvn -B -pl exercises/middleware/rpc/starter -am test
+mvn -B -pl exercises/middleware/rpc/solution -am verify
 ```
 
 ## 契约先于具体类

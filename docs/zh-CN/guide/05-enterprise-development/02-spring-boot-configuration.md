@@ -23,19 +23,19 @@ verifiedAt: "2026-07-01"
 
 本章对应仓库中的 Spring Boot 配置练习：
 
-- [`exercises/spring-boot-configuration/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-configuration/starter)：学习者编辑区。
-- [`exercises/spring-boot-configuration/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-configuration/solution)：参考实现和完整测试。
+- [`exercises/spring/config/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/config/starter)：学习者编辑区。
+- [`exercises/spring/config/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/config/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/spring-boot-configuration/starter -am test
+mvn -B -pl exercises/spring/config/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/spring-boot-configuration/solution -am test
+mvn -B -pl exercises/spring/config/solution -am test
 ```
 
 ## 为什么需要配置

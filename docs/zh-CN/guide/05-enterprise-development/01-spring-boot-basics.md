@@ -23,19 +23,19 @@ verifiedAt: "2026-06-30"
 
 本章对应仓库中的 Spring Boot 基础练习：
 
-- [`exercises/spring-boot-basics/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-basics/starter)：学习者编辑区。
-- [`exercises/spring-boot-basics/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring-boot-basics/solution)：参考实现和完整测试。
+- [`exercises/spring/boot/starter`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/boot/starter)：学习者编辑区。
+- [`exercises/spring/boot/solution`](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring/boot/solution)：参考实现和完整测试。
 
 运行 starter：
 
 ```bash
-mvn -B -pl exercises/spring-boot-basics/starter -am test
+mvn -B -pl exercises/spring/boot/starter -am test
 ```
 
 运行参考答案：
 
 ```bash
-mvn -B -pl exercises/spring-boot-basics/solution -am test
+mvn -B -pl exercises/spring/boot/solution -am test
 ```
 
 ## 最小启动类
