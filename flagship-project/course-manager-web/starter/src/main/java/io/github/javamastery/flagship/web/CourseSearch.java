@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @DependsOnDatabaseInitialization
-class CourseSearch {
+class CourseSearch implements AutoCloseable {
     enum Order { ASC, DESC }
 
     private final CourseRepository courses;
@@ -16,6 +16,11 @@ class CourseSearch {
     }
 
     CourseData.Page page(String keyword, Order order, int page, int size) throws IOException {
-        throw new UnsupportedOperationException("Index courses and return sorted keyword matches");
+        throw new UnsupportedOperationException("Use index sorting and keep exact totals separate from page collection");
+    }
+
+    @Override
+    public void close() throws IOException {
+        // Release the reader, directory and analyzer once the exercise creates them.
     }
 }

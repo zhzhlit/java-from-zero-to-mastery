@@ -40,3 +40,5 @@ jfr view hot-methods catalog.jfr
 ## 练习
 
 完成 benchmark 的 starter 响应校验，启用测试，尝试交换前两条结果并观察断言。CI 只运行确定性的校验测试，不用开发机的微秒数作为合并门槛。
+
+下一步：[Lucene 索引排序与性能对比](./search-sort.md)。
