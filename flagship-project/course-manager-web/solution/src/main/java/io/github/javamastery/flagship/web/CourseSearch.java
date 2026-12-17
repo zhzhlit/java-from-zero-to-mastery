@@ -17,6 +17,7 @@ import org.apache.lucene.search.IndexSearcher;
 import org.apache.lucene.search.MatchAllDocsQuery;
 import org.apache.lucene.search.Sort;
 import org.apache.lucene.search.SortField;
+import org.apache.lucene.search.TopFieldCollectorManager;
 import org.apache.lucene.store.ByteBuffersDirectory;
 import org.apache.lucene.util.BytesRef;
 import org.apache.lucene.util.IOUtils;
@@ -29,12 +30,16 @@ import org.springframework.stereotype.Component;
 class CourseSearch implements AutoCloseable {
     enum Order { ASC, DESC }
 
+    private static final Sort ASCENDING = new Sort(new SortField("sortCode", SortField.Type.STRING));
+    private static final Sort DESCENDING = new Sort(new SortField("sortCode", SortField.Type.STRING, true));
+
     private final ByteBuffersDirectory directory = new ByteBuffersDirectory();
     private final CJKAnalyzer analyzer = new CJKAnalyzer();
     private final IndexSearcher searcher;
 
     CourseSearch(CourseRepository courses) throws IOException {
-        try (var writer = new IndexWriter(directory, new IndexWriterConfig(analyzer))) {
+        var config = new IndexWriterConfig(analyzer).setIndexSort(ASCENDING);
+        try (var writer = new IndexWriter(directory, config)) {
             for (var course : courses.list()) {
                 var document = new Document();
                 document.add(new StoredField("code", course.code()));
@@ -55,9 +60,10 @@ class CourseSearch implements AutoCloseable {
         long offset = (page - 1L) * size;
         if (offset >= total) return new CourseData.Page(List.of(), page, size, total);
 
-        var sort = new Sort(new SortField("sortCode", SortField.Type.STRING, order == Order.DESC));
+        var sort = order == Order.DESC ? DESCENDING : ASCENDING;
         int end = (int) Math.min(total, offset + size);
-        var hits = searcher.search(query, end, sort).scoreDocs;
+        // count() already supplied the exact total, so sorted segments may terminate early.
+        var hits = searcher.search(query, new TopFieldCollectorManager(sort, end, 0)).scoreDocs;
         var fields = searcher.storedFields();
         var items = new ArrayList<CourseData.Summary>();
         for (int i = (int) offset; i < hits.length; i++) {

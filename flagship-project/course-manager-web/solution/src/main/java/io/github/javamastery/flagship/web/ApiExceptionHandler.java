@@ -23,7 +23,16 @@ class ApiExceptionHandler {
         return new ErrorBody("invalid_request", "Provide a JSON body with a boolean completed field");
     }
 
-    @ExceptionHandler({HandlerMethodValidationException.class, MethodArgumentTypeMismatchException.class})
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    ErrorBody invalidParameter(MethodArgumentTypeMismatchException error) {
+        if ("revision".equals(error.getName())) {
+            return new ErrorBody("invalid_revision", "Use a valid failure revision UUID");
+        }
+        return invalidPage();
+    }
+
+    @ExceptionHandler(HandlerMethodValidationException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     ErrorBody invalidPage() {
         return new ErrorBody("invalid_page", "Use page >= 1, size 1-50, q up to 100 characters and order ASC or DESC");

@@ -16,6 +16,7 @@ final class CourseCors {
         source.registerCorsConfiguration("/api/login", policy(port, "POST"));
         source.registerCorsConfiguration("/api/logout", policy(port, "POST"));
         source.registerCorsConfiguration("/api/courses/*/lessons/*/progress", policy(port, "PUT"));
+        source.registerCorsConfiguration("/api/courses/*/stats/retry", policy(port, "POST"));
         source.registerCorsConfiguration("/api/courses/**", policy(port, "GET"));
         return source;
     }

@@ -23,7 +23,8 @@ export interface Progress {
 
 export type ProgressStats = { attempts: number } & (
   | { state: 'READY'; completedCount: number; completedMinutes: number }
-  | { state: 'PENDING' | 'FAILED'; completedCount: null; completedMinutes: null }
+  | { state: 'PENDING'; completedCount: null; completedMinutes: null }
+  | { state: 'FAILED'; failedRevision: string; completedCount: null; completedMinutes: null }
 );
 
 export interface CoursePage {
@@ -39,7 +40,13 @@ export interface Session {
   csrf: string;
 }
 
+export interface CompletionNotice {
+  courseCode: string;
+  notifiedAt: string;
+}
+
 export interface CourseApi {
+  notices(signal: AbortSignal): Promise<CompletionNotice[]>;
   session(): Promise<Session>;
   login(username: string, password: string, csrf: string): Promise<void>;
   logout(csrf: string): Promise<void>;
@@ -47,6 +54,7 @@ export interface CourseApi {
   list(signal: AbortSignal): Promise<Course[]>;
   detail(code: string, signal: AbortSignal): Promise<Detail>;
   stats(code: string, signal: AbortSignal): Promise<ProgressStats>;
+  retryStats(code: string, revision: string, csrf: string, signal: AbortSignal): Promise<void>;
   progress(code: string, signal: AbortSignal): Promise<Progress>;
   setCompletion(code: string, lesson: string, completed: boolean, csrf: string): Promise<void>;
 }

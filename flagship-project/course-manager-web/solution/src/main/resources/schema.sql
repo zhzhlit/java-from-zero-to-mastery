@@ -41,6 +41,10 @@ CREATE TABLE IF NOT EXISTS progress_stats (
     PRIMARY KEY (learner, course_code)
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS progress_stats_revision ON progress_stats(revision);
+
+ALTER TABLE progress_stats ADD COLUMN IF NOT EXISTS notified_at TIMESTAMP WITH TIME ZONE;
+
 -- Seed missing jobs for progress recorded before statistics were introduced.
 INSERT INTO progress_stats (learner, course_code)
 SELECT old.learner, old.course_code FROM (

@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.9.9。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。
+> 当前学习版本：v0.10.1。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。
 
 ## 三条学习主线
 
@@ -21,7 +21,7 @@
 
 ## 快速开始
 
-验证全部 Java 示例和练习：
+验证全部 Java 示例和练习（课程版本表示学习进度，Maven 的 SNAPSHOT 版本用于标识构建产物，两者独立）：
 
 ```bash
 mvn -B verify
@@ -57,7 +57,7 @@ npm install --prefix website
 npm run docs:dev --prefix website
 ```
 
-构建并检查文档：
+构建并检查文档及仓库 README 链接：
 
 ```bash
 npm run check:links --prefix website
@@ -66,27 +66,28 @@ npm run check:ci --prefix website
 npm run docs:build --prefix website
 ```
 
+验证 Vue 工作台（Node.js 22.12 及以上的 22.x 版本）：
+
+```bash
+npm ci --prefix flagship-project/course-manager-ui
+npm test --prefix flagship-project/course-manager-ui
+npm run build --prefix flagship-project/course-manager-ui
+```
+
 本地默认使用根路径。GitHub Pages 部署时自动读取站点路径。模拟项目子路径构建可运行
 `PAGES_BASE_PATH=/java-from-zero-to-mastery npm run docs:build --prefix website`。
 构建后会检查首页的 CSS、JavaScript 和学习路线是否指向实际生成的文件。
 
 ## 从这里开始
 
-- [学习路线](docs/zh-CN/roadmap/index.md)
-- [第一个 Java 程序](docs/zh-CN/guide/01-getting-started/01-first-java-program.md)
-- [开发环境与 IntelliJ IDEA](docs/zh-CN/guide/01-getting-started/02-development-environment-and-idea.md)
-- [练习索引](exercises/README.md)
-- [命令行课程管理主项目](flagship-project/README.md)
-- [Spring Boot 课程管理实战](docs/zh-CN/projects/course-manager-web.md)
-- [Vue 课程工作台实战](docs/zh-CN/projects/course-manager-ui.md)
-- [课程分页查询](docs/zh-CN/projects/course-pagination.md)
-- [登录与个人进度](docs/zh-CN/projects/learner-sessions.md)
-- [跨域会话与预检](docs/zh-CN/projects/course-cors.md)
-- [Redis 课程详情缓存](docs/zh-CN/projects/course-detail-cache.md)
-- [课程搜索与排序](docs/zh-CN/projects/course-search.md)
-- [异步学习统计](docs/zh-CN/projects/progress-stats.md)
-- [工作台统计刷新](docs/zh-CN/projects/stats-ui.md)
-- [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)
+| 你的目标 | 学习入口 | 可验证的成果 |
+| --- | --- | --- |
+| 第一次写 Java | [第一个程序](docs/zh-CN/guide/01-getting-started/01-first-java-program.md) · [配置 IDEA](docs/zh-CN/guide/01-getting-started/02-development-environment-and-idea.md) | 在命令行运行 HelloJava |
+| 按阶段练习 | [学习路线](docs/zh-CN/roadmap/index.md) · [练习索引](exercises/README.md) | 独立完成 starter，再对照 solution |
+| 开发课程管理系统 | [命令行](flagship-project/README.md) · [Spring Boot](flagship-project/course-manager-web/README.md) · [Vue](flagship-project/course-manager-ui/README.md) | 更新学习进度、查询统计和结课通知 |
+| 复现性能优化 | [压测基线](docs/zh-CN/projects/catalog-baseline.md) · [索引排序](docs/zh-CN/projects/search-sort.md) | 对比相同负载下的延迟和吞吐量 |
+
+[主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)介绍各阶段的目标与边界。[逐课源码](docs/zh-CN/roadmap/index.md#主项目实战)按提交固定版本，适合从早期课程开始复现。
 
 <details>
 <summary>工具手册与贡献指南</summary>

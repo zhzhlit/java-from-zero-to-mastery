@@ -90,3 +90,43 @@ async function checkStats(t, client) {
 
 test('statistics keep pending values nullable and propagate cancellation and expiry', t => checkStats(t, api));
 test.skip('starter: implement statistics', t => checkStats(t, starter));
+
+async function checkNotices(t, client) {
+  const items = [{ courseCode: 'JAVA-CORE', notifiedAt: '2026-07-01T10:30:00+08:00' }];
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(items));
+  const controller = new AbortController();
+  assert.deepEqual(await client.notices(controller.signal), items);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, '/api/courses/catalog/notices');
+  assert.equal(options.cache, 'no-store');
+  controller.abort();
+  assert.equal(options.signal.aborted, true);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 401 }));
+  await assert.rejects(client.notices(new AbortController().signal), /会话已失效/);
+}
+
+test('notices use the current session and support cancellation', t => checkNotices(t, api));
+test.skip('starter: implement notices', t => checkNotices(t, starter));
+
+async function checkRetry(t, client) {
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 202 }));
+  const controller = new AbortController();
+  const send = () => client.retryStats('JAVA CORE', 'v+1', 'token', controller.signal);
+  await send();
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, '/api/courses/JAVA%20CORE/stats/retry?revision=v%2B1');
+  assert.equal(options.method, 'POST');
+  assert.equal(options.headers['X-CSRF-TOKEN'], 'token');
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 409 }));
+  await send();
+  assert.equal(fetch.mock.callCount(), 2);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 403 }));
+  await assert.rejects(send(), /会话已失效/);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 200 }));
+  await assert.rejects(send(), /统计重试未确认/);
+  controller.abort();
+  assert.equal(options.signal.aborted, true);
+}
+
+test('retry posts one version with CSRF and lets the caller re-read on conflict', t => checkRetry(t, api));
+test.skip('starter: implement statistics retry', t => checkRetry(t, starter));

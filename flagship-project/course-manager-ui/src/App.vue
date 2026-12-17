@@ -2,6 +2,7 @@
 import { ArrowDownAZ, ArrowUpZA, Search, X, BookOpen, Check, ChevronRight, CircleAlert, Clock3, Coffee, ListChecks, LoaderCircle, LogOut, RotateCw }
   from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
+import CompletionNotices from './CompletionNotices.vue';
 import StatsLine from './StatsLine.vue';
 import type { Course, CourseApi, Detail, Progress, Session } from './contracts';
 
@@ -192,6 +193,7 @@ onUnmounted(() => {
             {{ listPending ? '加载中' : moreError ? '重试下一页' : '加载更多' }}
           </button>
         </div>
+        <CompletionNotices :api="api" @expired="emit('expired')" />
       </nav>
 
       <main class="main" id="main-content">
@@ -235,7 +237,7 @@ onUnmounted(() => {
               <output aria-live="polite">{{ progress.completionPercent }}<span>%</span></output>
             </div>
             <progress :value="progress.completionPercent" max="100" aria-labelledby="progress-title"></progress>
-            <StatsLine :api="api" :progress="progress" @expired="emit('expired')" />
+            <StatsLine :api="api" :progress="progress" :csrf="session.csrf" @expired="emit('expired')" />
           </section>
 
           <section aria-labelledby="lesson-title" class="lesson-section">

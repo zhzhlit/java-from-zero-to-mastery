@@ -8,9 +8,12 @@ import jakarta.validation.constraints.Size;
 import java.io.IOException;
 import java.security.Principal;
 import java.util.List;
+import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -47,6 +50,11 @@ class CourseController {
         return search.page(keyword.strip(), order, page, size);
     }
 
+    @GetMapping("/catalog/notices")
+    List<ProgressStats.Notice> notices(Principal learner) {
+        return stats.notices(learner == null ? "" : learner.getName());
+    }
+
     @GetMapping("/{code}")
     CourseData.Detail detail(@PathVariable("code") String code) {
         return details.find(code);
@@ -60,6 +68,13 @@ class CourseController {
     @GetMapping("/{code}/stats")
     ProgressStats.Result stats(@PathVariable("code") String code, Principal learner) {
         return stats.read(code, learner == null ? "" : learner.getName());
+    }
+
+    @PostMapping("/{code}/stats/retry")
+    ResponseEntity<Void> retry(@PathVariable("code") String code, @RequestParam("revision") UUID revision,
+                               Principal learner) {
+        boolean accepted = stats.retry(code, learner == null ? "" : learner.getName(), revision);
+        return ResponseEntity.status(accepted ? HttpStatus.ACCEPTED : HttpStatus.CONFLICT).build();
     }
 
     @PutMapping("/{code}/lessons/{lessonId}/progress")

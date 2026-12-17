@@ -2,6 +2,8 @@
 
 `solution` 可运行；`starter` 已给出 HTTP 入口、JDBC 仓库和数据脚本，需补齐 `CourseService`、`CourseSearch` 和 `ProgressStats` 并移除对应测试上的 `@Disabled`。原 CLI 和它的学习记录不变。
 
+[课程搜索压测基线](../../docs/zh-CN/projects/catalog-baseline.md)使用独立内存库。脚本和响应校验练习见 [benchmark](./benchmark/README.md)。[索引排序与性能对比](../../docs/zh-CN/projects/search-sort.md)介绍升序分页优化，starter 实现 `CourseSearch` 后启用 `CourseSearchTest`。
+
 根目录执行（Java 21）：
 
 ```bash
@@ -15,6 +17,8 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 
 默认不开放跨域读取。可选 `--course.cors.ui-port=5173` 仅允许来自 `http://127.0.0.1:5173` 的工作台直连，详见[跨域会话与预检](../../docs/zh-CN/projects/course-cors.md)。starter 需实现 `CourseCors.forPort` 并启用 `CourseCorsTest`。
 
+可选[Redis Streams 统计消费](../../docs/zh-CN/projects/stats-stream.md)使用独立的本机实例，启动参数 `--course.stats.stream-port=16390`。默认端口配置为 0，仍直接处理 H2 任务。starter 补齐 `StatsStream.run` 和 `ProgressStats.consume`。
+
 可选[Redis 课程详情缓存](../../docs/zh-CN/projects/course-detail-cache.md)默认关闭。使用专用本机实例时添加 `--course.cache.enabled=true --course.cache.port=16389`，详情缓存 60 秒；个人进度不缓存。starter 需补齐 `CourseDetailCache.find` 并启用对应练习测试。
 
 | 方法与路径 | 结果 |
@@ -22,7 +26,9 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 | `GET /api/courses` | 课程列表 |
 | `GET /api/courses/catalog/pages?page=1&size=10` | [分页查询](../../docs/zh-CN/projects/course-pagination.md)，每页最多 50 条，支持[关键词与编号排序](../../docs/zh-CN/projects/course-search.md) `q=java&order=DESC` |
 | `GET /api/courses/{code}` | 课程和按学习顺序排列的课节 |
+| `GET /api/courses/catalog/notices` | [异步结课通知](../../docs/zh-CN/projects/completion-notices.md)：当前学习者的课程编号与首次通知时间 |
 | `GET /api/courses/{code}/stats` | [异步学习统计](../../docs/zh-CN/projects/progress-stats.md)：任务状态、失败次数、完成课节数与分钟数 |
+| `POST /api/courses/{code}/stats/retry?revision={failedRevision}` | [失败统计任务重试](../../docs/zh-CN/projects/stats-retry.md)：携带会话和 CSRF 令牌，成功入队返回 202 |
 | `GET /api/courses/{code}/progress` | 已完成课节、总数、完成百分比 |
 | `PUT /api/courses/{code}/lessons/{lessonId}/progress` | 写入完成状态，返回 204；重复写入不增加记录 |
 

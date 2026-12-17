@@ -1,5 +1,5 @@
 ---
-status: planned
+status: learning-ready
 javaVersion: "21"
 verifiedAt: "2026-06-24"
 ---
@@ -13,6 +13,8 @@ v0.3.11 已提供第一阶段的命令行课程管理入口：`flagship-project/
 v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完成第二阶段课程、课节和学习进度 API。
 
 ## 九阶段演进路线
+
+前五阶段已有练习，第六阶段已提供压测和索引排序。第七至九阶段为规划内容。按课复现时，从[学习路线](../roadmap/index.md#主项目实战)选择对应源码，下载该提交的 ZIP 并解压到独立目录，避免共用 H2 数据文件。
 
 ### 1. 命令行课程管理
 
@@ -141,7 +143,7 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 
 **引入技术**
 
-- RabbitMQ、Kafka 或 RocketMQ
+- Redis Streams、RabbitMQ、Kafka 或 RocketMQ
 - Spring AMQP 或 Spring for Apache Kafka
 - 定时任务
 - 幂等键与重试策略
@@ -151,9 +153,11 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 
 - v0.9.8：[异步学习统计](./progress-stats.md) 使用持久化任务表、版本校验和有限重试刷新课节数与时长。
 - v0.9.9：[工作台统计刷新](./stats-ui.md) 支持限次轮询、失败提示和手动刷新。
-- 评论、问答或系统通知的异步处理流程。
-- 消息消费失败、重复消费和重试的测试用例。
-- 异步任务运行与排查说明。
+- v0.9.10：[异步结课通知](./completion-notices.md) 按学习者和课程保留首次通知，防止重复处理和旧任务误发。
+- v0.9.11：[工作台结课通知](./notices-ui.md) 按需读取个人通知，支持刷新和取消请求。
+- v0.9.12：[失败统计任务重试](./stats-retry.md) 从失败版本定位日志，按账号和版本重新排队。
+- v0.9.13：[工作台统计重试](./retry-ui.md) 区分只读刷新和重试，处理版本冲突与结果未知。
+- v0.9.14：[Redis Streams 统计消费](./stats-stream.md) 验证失败重试、重复消费和确认前中断。
 
 **非目标**
 
@@ -179,9 +183,8 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 
 **交付物**
 
-- 至少一个核心接口的压测脚本和基线结果。
-- 慢查询或热点接口的定位记录与优化方案。
-- 优化前后的指标对比。
+- v0.10.0：[课程搜索压测基线](./catalog-baseline.md) 固定样本和并发，记录三轮延迟与吞吐量。
+- v0.10.1：[Lucene 索引排序与性能对比](./search-sort.md) 根据 JFR 热点优化升序分页，对比相同负载下的延迟和吞吐量。
 - 针对并发更新、重复提交或缓存击穿的保护措施。
 
 **非目标**

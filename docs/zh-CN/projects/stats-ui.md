@@ -10,7 +10,7 @@
 | --- | --- |
 | READY | 展示分钟数，0 是有效结果 |
 | PENDING | 每隔两秒再读一次，最多追加三次。仍未完成时显示刷新按钮 |
-| FAILED | 显示后台失败次数，不再自动请求 |
+| FAILED | 显示后台失败次数，不再自动请求；有失败版本时可[手动重试](./retry-ui.md) |
 | 请求失败 | 单独提示统计不可用，保留进度和课节操作 |
 
 `attempts` 是后台任务的失败次数，与浏览器查询次数无关。刷新只执行 GET，不会重新提交课节或重启失败任务。切换课程、重新获取进度或退出工作台时，组件取消旧请求并清理定时器。
@@ -28,3 +28,5 @@
 npm test --prefix flagship-project/course-manager-ui
 npm run build --prefix flagship-project/course-manager-ui
 ```
+
+下一步：[异步结课通知](./completion-notices.md)。
