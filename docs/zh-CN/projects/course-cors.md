@@ -37,7 +37,7 @@ COURSE_API_DIRECT=true COURSE_API_PORT=8080 npm run dev -- --port 5173 --strictP
 
 ## 练习与反例
 
-1. 在后端 starter 中补齐 `CourseCors.forPort`，只允许指定的本机来源。课程和会话查询只需 GET，登录退出使用 POST，进度更新使用 PUT。按更具体的路径优先匹配，允许 `Content-Type` 和 `X-CSRF-TOKEN`。解除 `CourseCorsTest` 的禁用标记，运行 `mvn -B -pl flagship-project/course-manager-web/starter -am test`。
+1. 在后端 starter 中补齐 `CourseCors.forPort`，只允许指定的本机来源。课程和会话查询只需 GET，登录、退出和 `/api/courses/*/stats/retry` 使用 POST，进度更新使用 PUT。按更具体的路径优先匹配，允许 `Content-Type` 和 `X-CSRF-TOKEN`。解除 `CourseCorsTest` 的禁用标记，运行 `mvn -B -pl flagship-project/course-manager-web/starter -am test`。
 2. 前端 starter 的请求入口读取 `import.meta.env.COURSE_API_ORIGIN`，无直连地址时保留相对路径。不要从页面参数接收登录目标地址。
 3. 只把前端端口改为 5174，后端仍允许 5173。浏览器不能读取会话；恢复 5173 后，错误密码返回 401，缺少令牌的写入返回 403。跨域许可不能替代身份验证。
 4. 恢复默认模式时去掉后端跨域参数，前端不设置 `COURSE_API_DIRECT`，重新启动两端。此时网络面板显示的是前端端口。

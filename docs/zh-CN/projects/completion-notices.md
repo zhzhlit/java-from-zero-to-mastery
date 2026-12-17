@@ -35,6 +35,6 @@ curl -fsS "$api/catalog/notices"
 mvn -B -pl flagship-project/course-manager-web/starter -Dtest=ProgressStatsTest test
 ```
 
-若没有通知，先核对账号和即时进度，再查统计状态。`FAILED` 表示已耗尽三次尝试；按日志中的版本号定位失败，修复后重新提交进度以创建新任务。
+若没有通知，先核对账号和即时进度，再查统计状态。`FAILED` 表示已耗尽三次尝试；按日志中的版本号定位失败，修复后可直接[重试失败任务](./stats-retry.md)。
 
 下一步：[工作台结课通知](./notices-ui.md)。

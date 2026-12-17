@@ -23,3 +23,5 @@
 npm test --prefix flagship-project/course-manager-ui
 npm run build --prefix flagship-project/course-manager-ui
 ```
+
+下一步：[失败统计任务重试](./stats-retry.md)。

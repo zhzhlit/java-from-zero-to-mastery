@@ -25,6 +25,11 @@ class CourseCorsTest {
 
     @Test
     void preflightDoesNotRequireLoginButProgressStillDoes() throws Exception {
+        mvc.perform(options("/api/courses/JAVA-BASICS/stats/retry").header("Origin", UI)
+                .header("Access-Control-Request-Method", "POST")
+                .header("Access-Control-Request-Headers", "x-csrf-token"))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Access-Control-Allow-Methods", "POST"));
         mvc.perform(options(UPDATE).header("Origin", UI)
                         .header("Access-Control-Request-Method", "PUT")
                         .header("Access-Control-Request-Headers", "content-type,x-csrf-token"))

@@ -26,16 +26,39 @@ class ProgressStatsTest {
     }
 
     @Test
+    void retryPreservesProgressAndNoticeAndDoesNotReplayAnOlderFailure() {
+        courses.setCompletion(CODE, "basics-variables", true, null);
+        courses.setCompletion(CODE, "basics-methods", true, null);
+        stats.refreshPending();
+        var notices = stats.notices("");
+        courses.setCompletion(CODE, "basics-methods", false, null);
+        var failing = mock(CourseRepository.class);
+        when(failing.completedLessonIds(CODE, null)).thenThrow(new DataIntegrityViolationException("test"));
+        var worker = new ProgressStats(jdbc, failing);
+        for (int i = 0; i < 3; i++) worker.refreshPending();
+        var old = stats.read(CODE, "").failedRevision();
+        assertTrue(stats.retry(CODE, "", old));
+        for (int i = 0; i < 3; i++) worker.refreshPending();
+        var current = stats.read(CODE, "").failedRevision();
+        assertNotEquals(old, current);
+        assertFalse(stats.retry(CODE, "", old));
+        assertTrue(stats.retry(CODE, "", current));
+        stats.refreshPending();
+        assertEquals(new ProgressStats.Result("READY", 0, 1, 45L, null), stats.read(CODE, ""));
+        assertEquals(notices, stats.notices(""));
+    }
+
+    @Test
     void mergesDuplicatesAndRecomputesFromCurrentProgress() {
         courses.setCompletion(CODE, "basics-variables", true, "alice");
         courses.setCompletion(CODE, "basics-variables", true, "alice");
         courses.setCompletion(CODE, "basics-methods", true, null);
-        assertEquals(new ProgressStats.Result("PENDING", 0, null, null), stats.read(CODE, "alice"));
+        assertEquals(new ProgressStats.Result("PENDING", 0, null, null, null), stats.read(CODE, "alice"));
         stats.refreshPending();
         stats.refreshPending();
-        assertEquals(new ProgressStats.Result("READY", 0, 1, 45L), stats.read(CODE, "alice"));
-        assertEquals(new ProgressStats.Result("READY", 0, 1, 60L), stats.read(CODE, ""));
-        assertEquals(new ProgressStats.Result("READY", 0, 0, 0L), stats.read(CODE, "bob"));
+        assertEquals(new ProgressStats.Result("READY", 0, 1, 45L, null), stats.read(CODE, "alice"));
+        assertEquals(new ProgressStats.Result("READY", 0, 1, 60L, null), stats.read(CODE, ""));
+        assertEquals(new ProgressStats.Result("READY", 0, 0, 0L, null), stats.read(CODE, "bob"));
         courses.setCompletion(CODE, "basics-variables", false, "alice");
         stats.refreshPending();
         assertEquals(0L, stats.read(CODE, "alice").completedMinutes());
@@ -97,7 +120,7 @@ class ProgressStatsTest {
         new ProgressStats(jdbc, concurrent).refreshPending();
         assertEquals("PENDING", stats.read(CODE, "").state());
         stats.refreshPending();
-        assertEquals(new ProgressStats.Result("READY", 0, 2, 105L), stats.read(CODE, ""));
+        assertEquals(new ProgressStats.Result("READY", 0, 2, 105L, null), stats.read(CODE, ""));
     }
 
     @Test
@@ -107,14 +130,16 @@ class ProgressStatsTest {
         when(failing.completedLessonIds(CODE, "alice")).thenThrow(new DataIntegrityViolationException("test"));
         var worker = new ProgressStats(jdbc, failing);
         worker.refreshPending();
-        assertEquals(new ProgressStats.Result("PENDING", 1, null, null), stats.read(CODE, "alice"));
+        assertEquals(new ProgressStats.Result("PENDING", 1, null, null, null), stats.read(CODE, "alice"));
         worker.refreshPending();
         worker.refreshPending();
         worker.refreshPending();
         verify(failing, times(3)).completedLessonIds(CODE, "alice");
-        assertEquals(new ProgressStats.Result("FAILED", 3, null, null), stats.read(CODE, "alice"));
+        var failure = stats.read(CODE, "alice");
+        assertNotNull(failure.failedRevision());
+        assertEquals(new ProgressStats.Result("FAILED", 3, null, null, failure.failedRevision()), failure);
         courses.setCompletion(CODE, "basics-variables", true, "alice");
         stats.refreshPending();
-        assertEquals(new ProgressStats.Result("READY", 0, 1, 45L), stats.read(CODE, "alice"));
+        assertEquals(new ProgressStats.Result("READY", 0, 1, 45L, null), stats.read(CODE, "alice"));
     }
 }

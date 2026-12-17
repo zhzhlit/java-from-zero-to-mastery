@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -12,7 +13,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @SpringBootTest(properties = {
-        "spring.datasource.url=jdbc:h2:mem:learner-test",
+        "spring.datasource.url=jdbc:h2:mem:learner-test", "course.stats.enabled=false",
         "course.login.enabled=true", "course.alice.password=first-test", "course.bob.password=second-test"
 })
 @AutoConfigureMockMvc
@@ -22,6 +23,7 @@ class LearnerSessionTest {
 
     @Autowired MockMvc mvc;
     @Autowired ObjectMapper mapper;
+    @Autowired JdbcTemplate jdbc;
 
     private String token(MockHttpSession session) throws Exception {
         var response = mvc.perform(get("/api/session").session(session))
@@ -75,6 +77,33 @@ class LearnerSessionTest {
         org.junit.jupiter.api.Assertions.assertTrue(alice.isInvalid());
         mvc.perform(get(PROGRESS).session(login("alice", "first-test")))
                 .andExpect(jsonPath("$.completionPercent").value(50));
+    }
+
+    @Test
+    void retryRequiresTheOwnerTokenAndCurrentFailure() throws Exception {
+        var alice = login("alice", "first-test");
+        var bob = login("bob", "second-test");
+        String path = "/api/courses/JAVA-CORE/stats";
+        jdbc.update("""
+                INSERT INTO progress_stats (learner, course_code, state, attempts)
+                VALUES ('alice', 'JAVA-CORE', 'FAILED', 3)
+                """);
+        var response = mvc.perform(get(path).session(alice)).andExpect(status().isOk())
+                .andReturn().getResponse();
+        String revision = mapper.readTree(response.getContentAsString()).get("failedRevision").asText();
+        String retry = path + "/retry";
+        mvc.perform(post(retry).session(alice).param("revision", revision)).andExpect(status().isForbidden());
+        mvc.perform(post(retry).session(bob).header("X-CSRF-TOKEN", token(bob))
+                .param("learner", "alice").param("revision", revision)).andExpect(status().isConflict());
+        mvc.perform(post(retry).session(alice).header("X-CSRF-TOKEN", token(alice))
+                .param("revision", "invalid")).andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("invalid_revision"));
+        mvc.perform(post(retry).session(alice).header("X-CSRF-TOKEN", token(alice))
+                .param("revision", revision)).andExpect(status().isAccepted());
+        mvc.perform(post(retry).session(alice).header("X-CSRF-TOKEN", token(alice))
+                .param("revision", revision)).andExpect(status().isConflict());
+        mvc.perform(get(path).session(alice)).andExpect(jsonPath("$.state").value("PENDING"))
+                .andExpect(jsonPath("$.attempts").value(0)).andExpect(jsonPath("$.failedRevision").doesNotExist());
     }
 
     private void update(MockHttpSession session, boolean completed) throws Exception {

@@ -1,5 +1,6 @@
 package io.github.javamastery.flagship.web;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import java.time.OffsetDateTime;
 import java.util.HashSet;
 import java.util.List;
@@ -14,7 +15,8 @@ import org.springframework.stereotype.Service;
 @Service
 class ProgressStats {
     record Notice(String courseCode, OffsetDateTime notifiedAt) {}
-    record Result(String state, int attempts, Integer completedCount, Long completedMinutes) {}
+    record Result(String state, int attempts, Integer completedCount, Long completedMinutes,
+                  @JsonInclude(JsonInclude.Include.NON_NULL) UUID failedRevision) {}
     private record Job(String learner, String code, UUID revision) {}
     private static final Logger log = LoggerFactory.getLogger(ProgressStats.class);
 
@@ -26,15 +28,28 @@ class ProgressStats {
         this.courses = courses;
     }
 
-    Result read(String input, String learner) {
+    private String courseCode(String input) {
         String code = input.strip().toUpperCase(Locale.ROOT);
         courses.find(code).orElseThrow(() -> new CourseNotFoundException("Course not found"));
+        return code;
+    }
+
+    boolean retry(String input, String learner, UUID revision) {
+        return jdbc.update("""
+                UPDATE progress_stats SET state = 'PENDING', attempts = 0, revision = RANDOM_UUID()
+                WHERE learner = ? AND course_code = ? AND revision = ? AND state = 'FAILED'
+                """, learner, courseCode(input), revision) == 1;
+    }
+
+    Result read(String input, String learner) {
+        String code = courseCode(input);
         return jdbc.query("""
-                SELECT state, attempts, completed_count, completed_minutes
+                SELECT state, attempts, completed_count, completed_minutes,
+                       CASE WHEN state = 'FAILED' THEN revision END
                 FROM progress_stats WHERE learner = ? AND course_code = ?
                 """, (row, index) -> new Result(row.getString(1), row.getInt(2),
-                row.getObject(3, Integer.class), row.getObject(4, Long.class)), learner, code)
-                .stream().findFirst().orElse(new Result("READY", 0, 0, 0L));
+                row.getObject(3, Integer.class), row.getObject(4, Long.class), row.getObject(5, UUID.class)), learner, code)
+                .stream().findFirst().orElse(new Result("READY", 0, 0, 0L, null));
     }
 
     List<Notice> notices(String learner) {
