@@ -1,5 +1,5 @@
 ---
-status: planned
+status: learning-ready
 javaVersion: "21"
 verifiedAt: "2026-06-24"
 ---
@@ -13,6 +13,8 @@ v0.3.11 已提供第一阶段的命令行课程管理入口：`flagship-project/
 v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完成第二阶段课程、课节和学习进度 API。
 
 ## 九阶段演进路线
+
+前五阶段已有练习，第六阶段已提供压测和索引排序。第七至九阶段为规划内容。按课复现时，从[学习路线](../roadmap/index.md#主项目实战)选择对应源码，下载该提交的 ZIP 并解压到独立目录，避免共用 H2 数据文件。
 
 ### 1. 命令行课程管理
 

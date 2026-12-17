@@ -10,7 +10,10 @@ hero:
       text: 查看学习路线
       link: /zh-CN/roadmap/
     - theme: alt
-      text: 进入当前阶段
+      text: 从第一课开始
+      link: /zh-CN/guide/01-getting-started/01-first-java-program
+    - theme: alt
+      text: 最新课程
       link: /zh-CN/projects/search-sort
 
 features:
@@ -25,26 +28,26 @@ features:
     link: /zh-CN/guide/02-java-core/01-classes-and-objects
   - title: 工程基础
     details: 建立测试、Maven、CI、JUnit 5、数据结构、算法、网络和操作系统基础。
-    link: /zh-CN/guide/03-engineering-foundation/06-operating-system-basics
+    link: /zh-CN/guide/03-engineering-foundation/01-testing-maven-ci
   - title: 数据库与 Web
     details: 从表结构、SQL、JDBC、HTTP、Servlet 和综合 Web API 练习开始进入后端开发。
-    link: /zh-CN/guide/04-database-web/05-web-basics-review
+    link: /zh-CN/guide/04-database-web/01-database-basics
   - title: 企业级开发
     details: 将 Spring Boot 配置、分层架构、JDBC 事务、请求日志与安全组合成可验证的报名链路。
-    link: /zh-CN/guide/05-enterprise-development/08-enterprise-basics-review
+    link: /zh-CN/guide/05-enterprise-development/01-spring-boot-basics
   - title: 练习模块
     details: 通过 starter/solution 双模块完成基础、工程、Web、企业开发、缓存、搜索和 RPC 练习。
     link: https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises
   - title: 中间件与分布式
     details: 组合数据库、可靠事件、搜索和 RPC，验证异步可见性、幂等与失败恢复。
-    link: /zh-CN/guide/06-middleware-distributed/11-middleware-basics-review
+    link: /zh-CN/guide/06-middleware-distributed/01-cache-basics
   - title: Java 高级
     details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
-    link: /zh-CN/guide/07-java-advanced/09-advanced-basics-review
+    link: /zh-CN/guide/07-java-advanced/01-concurrency-basics
   - title: 主项目
-    details: 从 JFR 样本定位搜索热点，用索引排序优化分页，再用 k6 验证效果。
-    link: /zh-CN/projects/search-sort
+    details: 从 Spring Boot 课程 API 到 Vue 工作台，再到异步统计和搜索压测。
+    link: /zh-CN/projects/course-manager-web
   - title: 微服务与云原生
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
-    link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review
+    link: /zh-CN/guide/08-microservices-cloud-native/01-service-health-probes
 ---

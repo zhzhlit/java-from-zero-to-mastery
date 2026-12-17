@@ -80,28 +80,14 @@ npm run build --prefix flagship-project/course-manager-ui
 
 ## 从这里开始
 
-- [学习路线](docs/zh-CN/roadmap/index.md)
-- [第一个 Java 程序](docs/zh-CN/guide/01-getting-started/01-first-java-program.md)
-- [开发环境与 IntelliJ IDEA](docs/zh-CN/guide/01-getting-started/02-development-environment-and-idea.md)
-- [练习索引](exercises/README.md)
-- [命令行课程管理主项目](flagship-project/README.md)
-- [Spring Boot 课程管理实战](docs/zh-CN/projects/course-manager-web.md)
-- [Vue 课程工作台实战](docs/zh-CN/projects/course-manager-ui.md)
-- [课程分页查询](docs/zh-CN/projects/course-pagination.md)
-- [登录与个人进度](docs/zh-CN/projects/learner-sessions.md)
-- [跨域会话与预检](docs/zh-CN/projects/course-cors.md)
-- [Redis 课程详情缓存](docs/zh-CN/projects/course-detail-cache.md)
-- [课程搜索与排序](docs/zh-CN/projects/course-search.md)
-- [异步学习统计](docs/zh-CN/projects/progress-stats.md)
-- [工作台统计刷新](docs/zh-CN/projects/stats-ui.md)
-- [异步结课通知](docs/zh-CN/projects/completion-notices.md)
-- [工作台结课通知](docs/zh-CN/projects/notices-ui.md)
-- [失败统计任务重试](docs/zh-CN/projects/stats-retry.md)
-- [工作台统计重试](docs/zh-CN/projects/retry-ui.md)
-- [Redis Streams 统计消费](docs/zh-CN/projects/stats-stream.md)
-- [课程搜索压测基线](docs/zh-CN/projects/catalog-baseline.md)
-- [Lucene 索引排序与性能对比](docs/zh-CN/projects/search-sort.md)
-- [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)
+| 你的目标 | 学习入口 | 可验证的成果 |
+| --- | --- | --- |
+| 第一次写 Java | [第一个程序](docs/zh-CN/guide/01-getting-started/01-first-java-program.md) · [配置 IDEA](docs/zh-CN/guide/01-getting-started/02-development-environment-and-idea.md) | 在命令行运行 HelloJava |
+| 按阶段练习 | [学习路线](docs/zh-CN/roadmap/index.md) · [练习索引](exercises/README.md) | 独立完成 starter，再对照 solution |
+| 开发课程管理系统 | [命令行](flagship-project/README.md) · [Spring Boot](flagship-project/course-manager-web/README.md) · [Vue](flagship-project/course-manager-ui/README.md) | 更新学习进度、查询统计和结课通知 |
+| 复现性能优化 | [压测基线](docs/zh-CN/projects/catalog-baseline.md) · [索引排序](docs/zh-CN/projects/search-sort.md) | 对比相同负载下的延迟和吞吐量 |
+
+[主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)介绍各阶段的目标与边界。[逐课源码](docs/zh-CN/roadmap/index.md#主项目实战)按提交固定版本，适合从早期课程开始复现。
 
 <details>
 <summary>工具手册与贡献指南</summary>

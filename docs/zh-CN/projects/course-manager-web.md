@@ -2,6 +2,8 @@
 
 [命令行课程管理](./flagship-roadmap.md) 已经有课程、课节和学习完成度。本章用一个 Spring Boot 单体暴露相同的核心业务，将进度存进本地 H2。课程编号和课节 ID 与 CLI 一致，但不会导入或改写现有的 `properties` 文件。
 
+本章对应 [v0.9.0 单人版源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e2975b9e98dc8c51c76a7e3f3833bb53eb228a11)，以下练习以这个版本为准。当前主分支还支持 [Vue 工作台](./course-manager-ui.md)和[可选登录](./learner-sessions.md)。复现本章时请使用独立目录。
+
 ## 运行并观察
 
 需要 Java 21。以下命令从仓库根目录执行：
@@ -42,7 +44,7 @@ curl -fsS http://127.0.0.1:8080/api/courses/JAVA-BASICS/progress
 
 ## 编写 starter
 
-打开 [starter/solution 和运行说明](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/flagship-project/course-manager-web)。starter 已实现 HTTP、数据结构和 JDBC。补全 `CourseService`：课程编号转大写、课节 ID 转小写；课节必须属于指定课程，进度按当前课程总课节数计算。移除 starter 测试上的 `@Disabled` 后运行：
+打开 [starter/solution 和运行说明](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e2975b9e98dc8c51c76a7e3f3833bb53eb228a11/flagship-project/course-manager-web)。starter 已实现 HTTP、数据结构和 JDBC。补全 `CourseService`：课程编号转大写、课节 ID 转小写；课节必须属于指定课程，进度按当前课程总课节数计算。移除 starter 测试上的 `@Disabled` 后运行：
 
 ```bash
 mvn -B -pl flagship-project/course-manager-web/starter -am verify

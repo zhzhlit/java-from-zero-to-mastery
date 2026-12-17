@@ -34,16 +34,30 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.10.1 已提供以下连续学习内容：
+第 1 至 9 阶段按顺序学习。主项目从第 80 课开始，可在完成企业级开发后穿插练习。第 10 阶段为扩展方向，尚未开课。
+
+### 阶段 1：开发准备
+
+运行第一个程序，确认 IDE 和命令行使用同一套 JDK。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics)
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
+
+### 阶段 2：Java 基础
+
+完成数组与字符串练习，使用断点解释一次循环。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/language)
+
 3. [变量与数据类型](../guide/01-getting-started/03-variables-and-data-types.md)
 4. [流程控制](../guide/01-getting-started/04-control-flow.md)
 5. [方法](../guide/01-getting-started/05-methods.md)
 6. [数组](../guide/01-getting-started/06-arrays.md)
 7. [字符串与 StringBuilder](../guide/01-getting-started/07-strings-and-stringbuilder.md)
 8. [IntelliJ IDEA 调试](../guide/01-getting-started/08-debugging-with-intellij-idea.md)
+
+### 阶段 3：Java 核心
+
+用对象和集合建模，验证异常输入和文件读写。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/basics/oop)
+
 9. [类与对象](../guide/02-java-core/01-classes-and-objects.md)
 10. [封装](../guide/02-java-core/02-encapsulation.md)
 11. [继承与多态](../guide/02-java-core/03-inheritance-and-polymorphism.md)
@@ -56,17 +70,32 @@ v0.10.1 已提供以下连续学习内容：
 18. [Lambda 与 Stream API](../guide/02-java-core/10-lambda-streams.md)
 19. [枚举与常用标准库](../guide/02-java-core/11-enums-standard-library.md)
 20. [Java 核心综合复盘](../guide/02-java-core/12-java-core-review.md)
+
+### 阶段 4：计算机与工程基础
+
+为算法补齐边界用例，用 Maven 运行测试。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/foundation)
+
 21. [测试、Maven 与工程化验证](../guide/03-engineering-foundation/01-testing-maven-ci.md)
 22. [JUnit 5 专项练习](../guide/03-engineering-foundation/02-junit5-testing-basics.md)
 23. [数据结构基础](../guide/03-engineering-foundation/03-data-structures-basics.md)
 24. [算法入门](../guide/03-engineering-foundation/04-algorithms-basics.md)
 25. [网络基础](../guide/03-engineering-foundation/05-network-basics.md)
 26. [操作系统基础](../guide/03-engineering-foundation/06-operating-system-basics.md)
+
+### 阶段 5：数据库与 Web
+
+用 JDBC 保存数据，通过 HTTP 查询并验证错误响应。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/web)
+
 27. [数据库基础](../guide/04-database-web/01-database-basics.md)
 28. [JDBC 基础](../guide/04-database-web/02-jdbc-basics.md)
 29. [HTTP 基础](../guide/04-database-web/03-http-basics.md)
 30. [Servlet 基础](../guide/04-database-web/04-servlet-basics.md)
 31. [Web 基础综合复盘](../guide/04-database-web/05-web-basics-review.md)
+
+### 阶段 6：企业级开发
+
+验证报名接口的权限、事务回滚和请求日志。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/spring)
+
 32. [Spring Boot 基础](../guide/05-enterprise-development/01-spring-boot-basics.md)
 33. [Spring Boot 配置](../guide/05-enterprise-development/02-spring-boot-configuration.md)
 34. [Spring Boot REST 校验](../guide/05-enterprise-development/03-spring-boot-rest-validation.md)
@@ -75,6 +104,11 @@ v0.10.1 已提供以下连续学习内容：
 37. [Spring Boot 日志与请求追踪](../guide/05-enterprise-development/06-spring-boot-logging.md)
 38. [Spring Security 基础](../guide/05-enterprise-development/07-spring-boot-security.md)
 39. [企业级开发综合复盘](../guide/05-enterprise-development/08-enterprise-basics-review.md)
+
+### 阶段 7：中间件与分布式
+
+复现重复投递，验证幂等处理与失败恢复。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware)
+
 40. [缓存基础](../guide/06-middleware-distributed/01-cache-basics.md)
 41. [Redis 共享缓存](../guide/06-middleware-distributed/02-redis-cache.md)
 42. [事务提交后缓存失效](../guide/06-middleware-distributed/03-cache-commit-invalidation.md)
@@ -86,6 +120,11 @@ v0.10.1 已提供以下连续学习内容：
 48. [搜索基础](../guide/06-middleware-distributed/09-search-basics.md)
 49. [RPC 基础](../guide/06-middleware-distributed/10-rpc-basics.md)
 50. [中间件综合实践](../guide/06-middleware-distributed/11-middleware-basics-review.md)
+
+### 阶段 8：Java 高级
+
+限制并发资源，使用 JFR 解释一次运行结果。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced)
+
 51. [并发基础与线程任务](../guide/07-java-advanced/01-concurrency-basics.md)
 52. [线程池队列与拒绝策略](../guide/07-java-advanced/02-thread-pool-queues.md)
 53. [锁与复合状态](../guide/07-java-advanced/03-locks-composite-state.md)
@@ -95,6 +134,11 @@ v0.10.1 已提供以下连续学习内容：
 57. [Java 模块化与依赖边界](../guide/07-java-advanced/07-java-module-boundaries.md)
 58. [JFR 事件与性能观察](../guide/07-java-advanced/08-jfr-task-observation.md)
 59. [Java 高级综合复盘](../guide/07-java-advanced/09-advanced-basics-review.md)
+
+### 阶段 9：微服务与云原生
+
+完成健康检查、指标采集与回滚演练。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud)
+
 60. [健康检查与就绪状态](../guide/08-microservices-cloud-native/01-service-health-probes.md)
 61. [优雅停机与在途请求](../guide/08-microservices-cloud-native/02-graceful-shutdown.md)
 62. [可执行 JAR 与外部化配置](../guide/08-microservices-cloud-native/03-executable-jar-config.md)
@@ -115,21 +159,26 @@ v0.10.1 已提供以下连续学习内容：
 77. [蓝绿发布与回滚演练](../guide/08-microservices-cloud-native/18-blue-green-release.md)
 78. [数据库扩展、收缩与应用回滚](../guide/08-microservices-cloud-native/19-schema-rollout.md)
 79. [微服务与云原生综合复盘](../guide/08-microservices-cloud-native/20-cloud-native-review.md)
-80. [主项目实战：Spring Boot 课程管理](../projects/course-manager-web.md)
-81. [主项目实战：Vue 课程工作台](../projects/course-manager-ui.md)
-82. [主项目实战：课程分页查询](../projects/course-pagination.md)
-83. [主项目实战：登录与个人进度](../projects/learner-sessions.md)
-84. [主项目实战：跨域会话与预检](../projects/course-cors.md)
-85. [主项目实战：Redis 课程详情缓存](../projects/course-detail-cache.md)
-86. [主项目实战：课程搜索与排序](../projects/course-search.md)
-87. [主项目实战：异步学习统计](../projects/progress-stats.md)
-88. [主项目实战：工作台统计刷新](../projects/stats-ui.md)
-89. [主项目实战：异步结课通知](../projects/completion-notices.md)
-90. [主项目实战：工作台结课通知](../projects/notices-ui.md)
-91. [主项目实战：失败统计任务重试](../projects/stats-retry.md)
-92. [主项目实战：工作台统计重试](../projects/retry-ui.md)
-93. [主项目实战：Redis Streams 统计消费](../projects/stats-stream.md)
-94. [主项目实战：课程搜索压测基线](../projects/catalog-baseline.md)
-95. [主项目实战：Lucene 索引排序与性能对比](../projects/search-sort.md)
+
+### 主项目实战
+
+从课程 API 开始，逐步接入工作台，最后复现搜索压测。 [演进路线](../projects/flagship-roadmap.md) · 选择「源码」查看该课首次发布时的完整仓库。
+
+80. [主项目实战：Spring Boot 课程管理](../projects/course-manager-web.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e2975b9e98dc8c51c76a7e3f3833bb53eb228a11)
+81. [主项目实战：Vue 课程工作台](../projects/course-manager-ui.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/9e6597cc864a802a1fd4a5baec5c2345e2140b64)
+82. [主项目实战：课程分页查询](../projects/course-pagination.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/69ec5313228485128b55247c8b6bbc14f6b0fe1a)
+83. [主项目实战：登录与个人进度](../projects/learner-sessions.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3997c1d7964e4b018dd4cad0a8d24b60a0258888)
+84. [主项目实战：跨域会话与预检](../projects/course-cors.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/d6348aeaf3300b1767e5c5e02ae789f7ef25f100)
+85. [主项目实战：Redis 课程详情缓存](../projects/course-detail-cache.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/c2420b2a49117030bd15b5d3cdd36dad3940d71e)
+86. [主项目实战：课程搜索与排序](../projects/course-search.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/b1fcfa39f59f35a083edde5f68c6cad68eb3064e)
+87. [主项目实战：异步学习统计](../projects/progress-stats.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/7c1973f0c2a2cd0a0432221a2f24c7a9cf14a45a)
+88. [主项目实战：工作台统计刷新](../projects/stats-ui.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/8601567fdb728aa3ad8a73dbd17539730017d948)
+89. [主项目实战：异步结课通知](../projects/completion-notices.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/d0cd038b5075a8bbc561a1e09777cb606cbc267d)
+90. [主项目实战：工作台结课通知](../projects/notices-ui.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/727886ceecf08a0e0120aaeafc5f74087ff874e0)
+91. [主项目实战：失败统计任务重试](../projects/stats-retry.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/43fd689413a6b97ebdee4354ddc7375051ef7a8e)
+92. [主项目实战：工作台统计重试](../projects/retry-ui.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/15b83f8089fcf9b0f97fc412e1d220a545ec0073)
+93. [主项目实战：Redis Streams 统计消费](../projects/stats-stream.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/11ef7ea088ea94c65668a818f3cf82636e42938f)
+94. [主项目实战：课程搜索压测基线](../projects/catalog-baseline.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/6d83956546c726edbe7d7fcfd91a9a06dca2ae8f)
+95. [主项目实战：Lucene 索引排序与性能对比](../projects/search-sort.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3aef6bb82185844dfcc4b2187f3b6ca108d1c87b)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
