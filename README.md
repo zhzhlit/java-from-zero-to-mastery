@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.9.13。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。
+> 当前学习版本：v0.9.14。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。
 
 ## 三条学习主线
 
@@ -90,6 +90,7 @@ npm run docs:build --prefix website
 - [工作台结课通知](docs/zh-CN/projects/notices-ui.md)
 - [失败统计任务重试](docs/zh-CN/projects/stats-retry.md)
 - [工作台统计重试](docs/zh-CN/projects/retry-ui.md)
+- [Redis Streams 统计消费](docs/zh-CN/projects/stats-stream.md)
 - [主项目演进路线](docs/zh-CN/projects/flagship-roadmap.md)
 
 <details>

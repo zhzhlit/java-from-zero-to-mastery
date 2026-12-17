@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 class ProgressStats {
+    record Delivery(UUID revision, int attempts) {}
     record Notice(String courseCode, OffsetDateTime notifiedAt) {}
     record Result(String state, int attempts, Integer completedCount, Long completedMinutes,
                   @JsonInclude(JsonInclude.Include.NON_NULL) UUID failedRevision) {}
@@ -47,7 +48,18 @@ class ProgressStats {
         throw new UnsupportedOperationException("Read completion notices for this learner only");
     }
 
+    List<Delivery> pending() {
+        return jdbc.query("""
+                SELECT revision, attempts FROM progress_stats
+                WHERE state = 'PENDING' ORDER BY attempts, learner, course_code LIMIT 50
+                """, (row, index) -> new Delivery(row.getObject(1, UUID.class), row.getInt(2)));
+    }
+
     void refreshPending() {
         throw new UnsupportedOperationException("Refresh pending jobs and guard updates by revision");
+    }
+
+    void consume(Delivery delivery) {
+        throw new UnsupportedOperationException("Consume only the current revision and attempt");
     }
 }

@@ -24,3 +24,5 @@ npm run build --prefix flagship-project/course-manager-ui
 ```
 
 检查契约测试里的模拟响应：202 和 409 后都不应由 API 客户端再发 POST，403 要报告会话失效，意外的 200 也不能当作重试确认。
+
+下一步：[Redis Streams 统计消费](./stats-stream.md)。

@@ -3,10 +3,13 @@ package io.github.javamastery.flagship.web;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.EnabledIfSystemProperty;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.jdbc.core.JdbcTemplate;
+import redis.clients.jedis.JedisPooled;
+import redis.clients.jedis.StreamEntryID;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -23,6 +26,66 @@ class ProgressStatsTest {
         jdbc.update("DELETE FROM progress_stats");
         jdbc.update("DELETE FROM completed_lesson");
         jdbc.update("DELETE FROM learner_completion");
+    }
+
+    @Test
+    void duplicateDeliveryCannotSpendAnotherAttemptOrReplaceNewProgress() {
+        courses.setCompletion(CODE, "basics-variables", true, "alice");
+        var first = stats.pending().getFirst();
+        var failing = mock(CourseRepository.class);
+        when(failing.completedLessonIds(CODE, "alice")).thenThrow(new DataIntegrityViolationException("test"));
+        var worker = new ProgressStats(jdbc, failing);
+        worker.consume(first);
+        worker.consume(first);
+        verify(failing, times(1)).completedLessonIds(CODE, "alice");
+        assertEquals(1, stats.read(CODE, "alice").attempts());
+        var retry = stats.pending().getFirst();
+        courses.setCompletion(CODE, "basics-methods", true, "alice");
+        stats.consume(retry);
+        assertEquals("PENDING", stats.read(CODE, "alice").state());
+        var latest = stats.pending().getFirst();
+        stats.consume(latest);
+        var notice = stats.notices("alice");
+        stats.consume(latest);
+        assertEquals(1, notice.size());
+        assertEquals(notice, stats.notices("alice"));
+        assertEquals(105L, stats.read(CODE, "alice").completedMinutes());
+    }
+
+    @Test
+    @EnabledIfSystemProperty(named = "stats.redis.port", matches = "[0-9]+")
+    void redisRedeliversAfterLostAcknowledgmentAndDrainsBrokenMessages() {
+        courses.setCompletion(CODE, "basics-variables", true, "alice");
+        try (var redis = new JedisPooled("127.0.0.1", Integer.getInteger("stats.redis.port"))) {
+            String key = "test:stats:" + java.util.UUID.randomUUID();
+            var queue = new StatsStream(redis, key);
+            try {
+                var interrupted = spy(stats);
+                doAnswer(call -> {
+                    call.callRealMethod();
+                    throw new IllegalStateException("interrupted before ACK");
+                }).when(interrupted).consume(any());
+                assertThrows(IllegalStateException.class, () -> queue.run(interrupted));
+                assertEquals(1L, redis.xinfoGroups(key).getFirst().getPending());
+                assertEquals(45L, stats.read(CODE, "alice").completedMinutes());
+                queue.run(stats);
+                assertEquals(0L, redis.xinfoGroups(key).getFirst().getPending());
+                assertEquals(0L, redis.xlen(key));
+                redis.xadd(key, StreamEntryID.NEW_ENTRY, java.util.Map.of("broken", "1"));
+                queue.run(stats);
+                assertEquals(0L, redis.xlen(key));
+                courses.setCompletion(CODE, "basics-methods", true, "alice");
+                var failing = mock(CourseRepository.class);
+                when(failing.completedLessonIds(CODE, "alice")).thenThrow(new DataIntegrityViolationException("test"));
+                queue.run(new ProgressStats(jdbc, failing));
+                assertEquals(1, stats.read(CODE, "alice").attempts());
+                queue.run(stats);
+                assertEquals(105L, stats.read(CODE, "alice").completedMinutes());
+                assertEquals(1, stats.notices("alice").size());
+            } finally {
+                redis.del(key);
+            }
+        }
     }
 
     @Test

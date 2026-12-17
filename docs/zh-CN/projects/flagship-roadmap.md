@@ -141,7 +141,7 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 
 **引入技术**
 
-- RabbitMQ、Kafka 或 RocketMQ
+- Redis Streams、RabbitMQ、Kafka 或 RocketMQ
 - Spring AMQP 或 Spring for Apache Kafka
 - 定时任务
 - 幂等键与重试策略
@@ -153,9 +153,9 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 - v0.9.9：[工作台统计刷新](./stats-ui.md) 支持限次轮询、失败提示和手动刷新。
 - v0.9.10：[异步结课通知](./completion-notices.md) 按学习者和课程保留首次通知，防止重复处理和旧任务误发。
 - v0.9.11：[工作台结课通知](./notices-ui.md) 按需读取个人通知，支持刷新和取消请求。
-- 消息消费失败、重复消费和重试的测试用例。
 - v0.9.12：[失败统计任务重试](./stats-retry.md) 从失败版本定位日志，按账号和版本重新排队。
 - v0.9.13：[工作台统计重试](./retry-ui.md) 区分只读刷新和重试，处理版本冲突与结果未知。
+- v0.9.14：[Redis Streams 统计消费](./stats-stream.md) 验证失败重试、重复消费和确认前中断。
 
 **非目标**
 

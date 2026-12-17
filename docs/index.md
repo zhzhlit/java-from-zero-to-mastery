@@ -11,7 +11,7 @@ hero:
       link: /zh-CN/roadmap/
     - theme: alt
       text: 进入当前阶段
-      link: /zh-CN/projects/retry-ui
+      link: /zh-CN/projects/stats-stream
 
 features:
   - title: 学习路线
@@ -42,8 +42,8 @@ features:
     details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
     link: /zh-CN/guide/07-java-advanced/09-advanced-basics-review
   - title: 主项目
-    details: 从课程进度和结课通知出发，定位统计失败并安全重试。
-    link: /zh-CN/projects/retry-ui
+    details: 用 Redis Streams 分发统计任务，观察消费失败、重复投递和恢复。
+    link: /zh-CN/projects/stats-stream
   - title: 微服务与云原生
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
     link: /zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review

@@ -14,10 +14,11 @@ import org.springframework.stereotype.Service;
 
 @Service
 class ProgressStats {
+    record Delivery(UUID revision, int attempts) {}
     record Notice(String courseCode, OffsetDateTime notifiedAt) {}
     record Result(String state, int attempts, Integer completedCount, Long completedMinutes,
                   @JsonInclude(JsonInclude.Include.NON_NULL) UUID failedRevision) {}
-    private record Job(String learner, String code, UUID revision) {}
+    private record Job(String learner, String code, UUID revision, int attempts) {}
     private static final Logger log = LoggerFactory.getLogger(ProgressStats.class);
 
     private final JdbcTemplate jdbc;
@@ -60,22 +61,39 @@ class ProgressStats {
                 """, (row, index) -> new Notice(row.getString(1), row.getObject(2, OffsetDateTime.class)), learner);
     }
 
-    void refreshPending() {
-        var jobs = jdbc.query("""
-                SELECT learner, course_code, revision FROM progress_stats
+    List<Delivery> pending() {
+        return jdbc.query("""
+                SELECT revision, attempts FROM progress_stats
                 WHERE state = 'PENDING' ORDER BY attempts, learner, course_code LIMIT 50
-                """, (row, index) -> new Job(row.getString(1), row.getString(2), row.getObject(3, UUID.class)));
-        for (Job job : jobs) {
-            try {
-                refresh(job);
-            } catch (DataAccessException failure) {
-                log.warn("Statistics refresh failed for revision {}", job.revision(), failure);
-                jdbc.update("""
-                        UPDATE progress_stats SET state = CASE WHEN attempts >= 2 THEN 'FAILED' ELSE 'PENDING' END,
-                            attempts = attempts + 1
-                        WHERE learner = ? AND course_code = ? AND revision = ? AND state = 'PENDING'
-                        """, job.learner(), job.code(), job.revision());
-            }
+                """, (row, index) -> new Delivery(row.getObject(1, UUID.class), row.getInt(2)));
+    }
+
+    void refreshPending() {
+        jdbc.query("""
+                SELECT learner, course_code, revision, attempts FROM progress_stats
+                WHERE state = 'PENDING' ORDER BY attempts, learner, course_code LIMIT 50
+                """, (row, index) -> new Job(row.getString(1), row.getString(2),
+                row.getObject(3, UUID.class), row.getInt(4))).forEach(this::process);
+    }
+
+    void consume(Delivery delivery) {
+        jdbc.query("""
+                SELECT learner, course_code FROM progress_stats
+                WHERE revision = ? AND attempts = ? AND state = 'PENDING'
+                """, (row, index) -> new Job(row.getString(1), row.getString(2), delivery.revision(), delivery.attempts()),
+                delivery.revision(), delivery.attempts()).forEach(this::process);
+    }
+
+    private void process(Job job) {
+        try {
+            refresh(job);
+        } catch (DataAccessException failure) {
+            log.warn("Statistics refresh failed for revision {}", job.revision(), failure);
+            jdbc.update("""
+                    UPDATE progress_stats SET state = CASE WHEN attempts >= 2 THEN 'FAILED' ELSE 'PENDING' END,
+                        attempts = attempts + 1
+                    WHERE learner = ? AND course_code = ? AND revision = ? AND attempts = ? AND state = 'PENDING'
+                    """, job.learner(), job.code(), job.revision(), job.attempts());
         }
     }
 
@@ -89,7 +107,7 @@ class ProgressStats {
         jdbc.update("""
                 UPDATE progress_stats SET state = 'READY', completed_count = ?, completed_minutes = ?,
                     notified_at = CASE WHEN ? AND notified_at IS NULL THEN CURRENT_TIMESTAMP ELSE notified_at END
-                WHERE learner = ? AND course_code = ? AND revision = ? AND state = 'PENDING'
-                """, ids.size(), minutes, complete, job.learner(), job.code(), job.revision());
+                WHERE learner = ? AND course_code = ? AND revision = ? AND attempts = ? AND state = 'PENDING'
+                """, ids.size(), minutes, complete, job.learner(), job.code(), job.revision(), job.attempts());
     }
 }
