@@ -2,6 +2,8 @@
 
 `solution` 可运行；`starter` 已给出 HTTP 入口、JDBC 仓库和数据脚本，需补齐 `CourseService`、`CourseSearch` 和 `ProgressStats` 并移除对应测试上的 `@Disabled`。原 CLI 和它的学习记录不变。
 
+[课程搜索压测基线](../../docs/zh-CN/projects/catalog-baseline.md)使用独立内存库。脚本和响应校验练习见 [benchmark](./benchmark/README.md)。
+
 根目录执行（Java 21）：
 
 ```bash

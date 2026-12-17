@@ -265,7 +265,8 @@ const projects = {
     { text: '工作台结课通知', link: '/zh-CN/projects/notices-ui' },
     { text: '失败统计任务重试', link: '/zh-CN/projects/stats-retry' },
     { text: '工作台统计重试', link: '/zh-CN/projects/retry-ui' },
-    { text: 'Redis Streams 统计消费', link: '/zh-CN/projects/stats-stream' }
+    { text: 'Redis Streams 统计消费', link: '/zh-CN/projects/stats-stream' },
+    { text: '课程搜索压测基线', link: '/zh-CN/projects/catalog-baseline' }
   ]
 }
 

@@ -41,3 +41,5 @@ mvn -B -pl flagship-project/course-manager-web/solution -Dtest=ProgressStatsTest
 ```
 
 未指定 `stats.redis.port` 时只跳过真实 Redis 用例。测试使用随机流名，结束时删除该流。这里固定单进程、单消费组，不能让多个应用共用同一条流；没有实现多实例接管或跨库事务。
+
+下一步：[课程搜索压测基线](./catalog-baseline.md)。
