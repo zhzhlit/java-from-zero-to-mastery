@@ -12,6 +12,11 @@
     </parent>
 
     <artifactId>basics-methods</artifactId>
+    <packaging>pom</packaging>
+    <modules>
+        <module>starter</module>
+        <module>solution</module>
+    </modules>
 
     <dependencies>
         <dependency>

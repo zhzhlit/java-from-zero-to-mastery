@@ -61,6 +61,8 @@ Maven artifactId 和 Java 主类名不变，课程站 URL 不变。旧的本地�
 
 ```bash
 mvn -B -pl examples/java-basics -am test
+mvn -B -pl exercises/basics/methods/starter -am compile
+mvn -B -pl exercises/basics/methods/solution -am test
 mvn -B -pl exercises/basics/language/starter -am compile
 mvn -B -pl exercises/basics/language/solution -am test
 ```

@@ -91,6 +91,8 @@ mvn -B -pl exercises/basics/language/solution -am test
 
 ## 分级练习
 
+在 `exercises/basics/methods/starter` 实现 `NumberClassifier.classify`，让 -3、0 和 8 分别返回 `negative`、`zero` 和 `positive`。移除 starter 中 `NumberClassifierTest` 的 `@Disabled`，执行 `mvn -B -pl exercises/basics/methods/starter -am test`，确认三组输入均通过。
+
 - **基础**：完成秒数到 `HH:mm:ss` 的格式化方法。
 - **进阶**：处理负数输入，并为 0、65、3661 秒编写测试。
 - **挑战**：把一个包含输入、计算、打印的长方法拆成至少三个有名称的步骤，并说明每个方法的职责。
