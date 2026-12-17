@@ -44,3 +44,5 @@ mvn -B -pl flagship-project/course-manager-web/solution -Dtest=ProgressStatsTest
 ## starter 练习
 
 在 Web starter 中实现 `ProgressStats.retry`。用一条 UPDATE 同时匹配学习者、课程、失败状态和版本，重置失败次数、生成新版本并转为 PENDING。用受影响行数判断是否成功，避免先查后改的竞争窗口。为 `CourseCors.forPort` 补充精确的 POST 路径，并启用上述三个练习测试。
+
+下一步：[工作台统计重试](./retry-ui.md)。

@@ -9,6 +9,7 @@ export const api: CourseApi = {
   async detail() { throw new Error('尚未接入课程详情'); },
   async notices() { throw new Error('尚未接入结课通知'); },
   async stats() { throw new Error('尚未接入学习统计'); },
+  async retryStats() { throw new Error('尚未接入统计重试'); },
   async progress() { throw new Error('尚未接入学习进度'); },
   async setCompletion() { throw new Error('尚未接入状态更新'); }
 };

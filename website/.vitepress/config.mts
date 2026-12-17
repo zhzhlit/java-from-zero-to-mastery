@@ -263,7 +263,8 @@ const projects = {
     { text: '工作台统计刷新', link: '/zh-CN/projects/stats-ui' },
     { text: '异步结课通知', link: '/zh-CN/projects/completion-notices' },
     { text: '工作台结课通知', link: '/zh-CN/projects/notices-ui' },
-    { text: '失败统计任务重试', link: '/zh-CN/projects/stats-retry' }
+    { text: '失败统计任务重试', link: '/zh-CN/projects/stats-retry' },
+    { text: '工作台统计重试', link: '/zh-CN/projects/retry-ui' }
   ]
 }
 

@@ -4,14 +4,14 @@ const origin = import.meta.env?.COURSE_API_ORIGIN ?? '';
 const courses = '/api/courses';
 const course = (code: string) => `${courses}/${encodeURIComponent(code)}`;
 
-async function request(path: string, init: RequestInit = {}) {
+async function request(path: string, init: RequestInit = {}, allowConflict = false) {
   const timeout = AbortSignal.timeout(5000);
   const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
   const response = await fetch(origin + path, {
     ...init, signal, credentials: origin ? 'include' : 'same-origin',
     headers: { Accept: 'application/json', ...init.headers }
   });
-  if (!response.ok) {
+  if (!response.ok && !(allowConflict && response.status === 409)) {
     await response.body?.cancel();
     if (response.status === 401 || response.status === 403) {
       throw new Error(path === '/api/login' && response.status === 401 ? '账号或密码不正确' : '会话已失效');
@@ -51,6 +51,15 @@ export const api: CourseApi = {
   detail: (code, signal) => read<Detail>(course(code), signal),
   notices: signal => read<CompletionNotice[]>(`${courses}/catalog/notices`, signal),
   stats: (code, signal) => read<ProgressStats>(`${course(code)}/stats`, signal),
+  async retryStats(code, revision, csrf, signal) {
+    const params = new URLSearchParams({ revision });
+    const response = await request(`${course(code)}/stats/retry?${params}`, {
+      method: 'POST', headers: { 'X-CSRF-TOKEN': csrf }, signal
+    }, true);
+    await response.body?.cancel();
+    // Both acceptance and a stale revision require a fresh read, never another POST.
+    if (response.status !== 202 && response.status !== 409) throw new Error('统计重试未确认');
+  },
   progress: (code, signal) => read<Progress>(`${course(code)}/progress`, signal),
   async setCompletion(code, lesson, completed, csrf) {
     const response = await request(`${course(code)}/lessons/${encodeURIComponent(lesson)}/progress`, {

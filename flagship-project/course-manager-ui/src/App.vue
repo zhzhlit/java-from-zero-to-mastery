@@ -237,7 +237,7 @@ onUnmounted(() => {
               <output aria-live="polite">{{ progress.completionPercent }}<span>%</span></output>
             </div>
             <progress :value="progress.completionPercent" max="100" aria-labelledby="progress-title"></progress>
-            <StatsLine :api="api" :progress="progress" @expired="emit('expired')" />
+            <StatsLine :api="api" :progress="progress" :csrf="session.csrf" @expired="emit('expired')" />
           </section>
 
           <section aria-labelledby="lesson-title" class="lesson-section">
