@@ -39,7 +39,13 @@ export interface Session {
   csrf: string;
 }
 
+export interface CompletionNotice {
+  courseCode: string;
+  notifiedAt: string;
+}
+
 export interface CourseApi {
+  notices(signal: AbortSignal): Promise<CompletionNotice[]>;
   session(): Promise<Session>;
   login(username: string, password: string, csrf: string): Promise<void>;
   logout(csrf: string): Promise<void>;

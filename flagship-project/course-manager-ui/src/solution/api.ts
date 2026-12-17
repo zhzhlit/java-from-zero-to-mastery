@@ -1,4 +1,4 @@
-import type { Course, CourseApi, CoursePage, Detail, Progress, ProgressStats, Session } from '../contracts';
+import type { CompletionNotice, Course, CourseApi, CoursePage, Detail, Progress, ProgressStats, Session } from '../contracts';
 
 const origin = import.meta.env?.COURSE_API_ORIGIN ?? '';
 const courses = '/api/courses';
@@ -49,6 +49,7 @@ export const api: CourseApi = {
   },
   list: signal => read<Course[]>(courses, signal),
   detail: (code, signal) => read<Detail>(course(code), signal),
+  notices: signal => read<CompletionNotice[]>(`${courses}/catalog/notices`, signal),
   stats: (code, signal) => read<ProgressStats>(`${course(code)}/stats`, signal),
   progress: (code, signal) => read<Progress>(`${course(code)}/progress`, signal),
   async setCompletion(code, lesson, completed, csrf) {

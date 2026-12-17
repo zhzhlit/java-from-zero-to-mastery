@@ -90,3 +90,20 @@ async function checkStats(t, client) {
 
 test('statistics keep pending values nullable and propagate cancellation and expiry', t => checkStats(t, api));
 test.skip('starter: implement statistics', t => checkStats(t, starter));
+
+async function checkNotices(t, client) {
+  const items = [{ courseCode: 'JAVA-CORE', notifiedAt: '2026-07-01T10:30:00+08:00' }];
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(items));
+  const controller = new AbortController();
+  assert.deepEqual(await client.notices(controller.signal), items);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  assert.equal(url, '/api/courses/catalog/notices');
+  assert.equal(options.cache, 'no-store');
+  controller.abort();
+  assert.equal(options.signal.aborted, true);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 401 }));
+  await assert.rejects(client.notices(new AbortController().signal), /会话已失效/);
+}
+
+test('notices use the current session and support cancellation', t => checkNotices(t, api));
+test.skip('starter: implement notices', t => checkNotices(t, starter));

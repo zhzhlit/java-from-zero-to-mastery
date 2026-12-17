@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-v0.9.10 已提供以下连续学习内容：
+v0.9.11 已提供以下连续学习内容：
 
 1. [第一个 Java 程序](../guide/01-getting-started/01-first-java-program.md)
 2. [开发环境与 IntelliJ IDEA](../guide/01-getting-started/02-development-environment-and-idea.md)
@@ -125,5 +125,6 @@ v0.9.10 已提供以下连续学习内容：
 87. [主项目实战：异步学习统计](../projects/progress-stats.md)
 88. [主项目实战：工作台统计刷新](../projects/stats-ui.md)
 89. [主项目实战：异步结课通知](../projects/completion-notices.md)
+90. [主项目实战：工作台结课通知](../projects/notices-ui.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

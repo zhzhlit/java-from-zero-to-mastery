@@ -261,7 +261,8 @@ const projects = {
     { text: '课程搜索与排序', link: '/zh-CN/projects/course-search' },
     { text: '异步学习统计', link: '/zh-CN/projects/progress-stats' },
     { text: '工作台统计刷新', link: '/zh-CN/projects/stats-ui' },
-    { text: '异步结课通知', link: '/zh-CN/projects/completion-notices' }
+    { text: '异步结课通知', link: '/zh-CN/projects/completion-notices' },
+    { text: '工作台结课通知', link: '/zh-CN/projects/notices-ui' }
   ]
 }
 
