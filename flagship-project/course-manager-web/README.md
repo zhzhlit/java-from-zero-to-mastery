@@ -22,6 +22,7 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 | `GET /api/courses` | 课程列表 |
 | `GET /api/courses/catalog/pages?page=1&size=10` | [分页查询](../../docs/zh-CN/projects/course-pagination.md)，每页最多 50 条，支持[关键词与编号排序](../../docs/zh-CN/projects/course-search.md) `q=java&order=DESC` |
 | `GET /api/courses/{code}` | 课程和按学习顺序排列的课节 |
+| `GET /api/courses/catalog/notices` | [异步结课通知](../../docs/zh-CN/projects/completion-notices.md)：当前学习者的课程编号与首次通知时间 |
 | `GET /api/courses/{code}/stats` | [异步学习统计](../../docs/zh-CN/projects/progress-stats.md)：任务状态、失败次数、完成课节数与分钟数 |
 | `GET /api/courses/{code}/progress` | 已完成课节、总数、完成百分比 |
 | `PUT /api/courses/{code}/lessons/{lessonId}/progress` | 写入完成状态，返回 204；重复写入不增加记录 |

@@ -44,6 +44,44 @@ class ProgressStatsTest {
     }
 
     @Test
+    void onlyFirstObservedCompletionNotifiesItsOwner() {
+        courses.setCompletion(CODE, "basics-variables", true, "alice");
+        stats.refreshPending();
+        assertTrue(stats.notices("alice").isEmpty());
+        courses.setCompletion(CODE, "basics-methods", true, "alice");
+        assertTrue(stats.notices("alice").isEmpty());
+        stats.refreshPending();
+        var first = stats.notices("alice");
+        assertEquals(List.of(CODE), first.stream().map(ProgressStats.Notice::courseCode).toList());
+        assertNotNull(first.getFirst().notifiedAt());
+        assertTrue(stats.notices("bob").isEmpty());
+        assertTrue(stats.notices("").isEmpty());
+        courses.setCompletion(CODE, "basics-methods", false, "alice");
+        stats.refreshPending();
+        assertEquals(first, stats.notices("alice"));
+        courses.setCompletion(CODE, "basics-methods", true, "alice");
+        stats.refreshPending();
+        stats.refreshPending();
+        assertEquals(first, stats.notices("alice"));
+    }
+
+    @Test
+    void supersededCompletionCannotNotify() {
+        courses.setCompletion(CODE, "basics-variables", true, null);
+        courses.setCompletion(CODE, "basics-methods", true, null);
+        var concurrent = mock(CourseRepository.class);
+        when(concurrent.completedLessonIds(CODE, null)).thenReturn(courses.completedLessonIds(CODE, null));
+        when(concurrent.lessons(CODE)).thenAnswer(call -> {
+            courses.setCompletion(CODE, "basics-methods", false, null);
+            return courses.lessons(CODE);
+        });
+        new ProgressStats(jdbc, concurrent).refreshPending();
+        assertTrue(stats.notices("").isEmpty());
+        stats.refreshPending();
+        assertTrue(stats.notices("").isEmpty());
+    }
+
+    @Test
     void failedProgressWriteRollsBackJob() {
         assertThrows(DataIntegrityViolationException.class,
                 () -> courses.setCompletion(CODE, "not-a-lesson", true, null));

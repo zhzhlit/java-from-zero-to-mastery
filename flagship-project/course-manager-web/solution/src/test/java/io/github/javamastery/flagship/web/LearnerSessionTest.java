@@ -48,6 +48,7 @@ class LearnerSessionTest {
     void rejectsAnonymousProgressBadCredentialsAndMissingTokens() throws Exception {
         mvc.perform(get("/api/courses")).andExpect(status().isOk());
         mvc.perform(get(PROGRESS)).andExpect(status().isUnauthorized());
+        mvc.perform(get("/api/courses/catalog/notices")).andExpect(status().isUnauthorized());
         mvc.perform(get("/api/courses/JAVA-BASICS/stats")).andExpect(status().isUnauthorized());
         var guest = new MockHttpSession();
         mvc.perform(post("/api/login").session(guest).param("username", "alice")

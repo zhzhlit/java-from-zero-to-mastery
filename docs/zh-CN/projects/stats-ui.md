@@ -28,3 +28,5 @@
 npm test --prefix flagship-project/course-manager-ui
 npm run build --prefix flagship-project/course-manager-ui
 ```
+
+下一步：[异步结课通知](./completion-notices.md)。

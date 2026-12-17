@@ -47,6 +47,11 @@ class CourseController {
         return search.page(keyword.strip(), order, page, size);
     }
 
+    @GetMapping("/catalog/notices")
+    List<ProgressStats.Notice> notices(Principal learner) {
+        return stats.notices(learner == null ? "" : learner.getName());
+    }
+
     @GetMapping("/{code}")
     CourseData.Detail detail(@PathVariable("code") String code) {
         return details.find(code);

@@ -1,6 +1,8 @@
 package io.github.javamastery.flagship.web;
 
+import java.time.OffsetDateTime;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
 import org.slf4j.Logger;
@@ -11,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 class ProgressStats {
+    record Notice(String courseCode, OffsetDateTime notifiedAt) {}
     record Result(String state, int attempts, Integer completedCount, Long completedMinutes) {}
     private record Job(String learner, String code, UUID revision) {}
     private static final Logger log = LoggerFactory.getLogger(ProgressStats.class);
@@ -34,6 +37,14 @@ class ProgressStats {
                 .stream().findFirst().orElse(new Result("READY", 0, 0, 0L));
     }
 
+    List<Notice> notices(String learner) {
+        return jdbc.query("""
+                SELECT course_code, notified_at FROM progress_stats
+                WHERE learner = ? AND notified_at IS NOT NULL
+                ORDER BY notified_at DESC, course_code
+                """, (row, index) -> new Notice(row.getString(1), row.getObject(2, OffsetDateTime.class)), learner);
+    }
+
     void refreshPending() {
         var jobs = jdbc.query("""
                 SELECT learner, course_code, revision FROM progress_stats
@@ -55,12 +66,15 @@ class ProgressStats {
 
     private void refresh(Job job) {
         var ids = new HashSet<>(courses.completedLessonIds(job.code(), job.learner().isEmpty() ? null : job.learner()));
-        long minutes = courses.lessons(job.code()).stream().filter(lesson -> ids.contains(lesson.id()))
+        var lessons = courses.lessons(job.code());
+        boolean complete = !lessons.isEmpty() && ids.size() == lessons.size();
+        long minutes = lessons.stream().filter(lesson -> ids.contains(lesson.id()))
                 .mapToLong(CourseData.Lesson::durationMinutes).sum();
         // A newer completion may have replaced the job while the worker was reading.
         jdbc.update("""
-                UPDATE progress_stats SET state = 'READY', completed_count = ?, completed_minutes = ?
+                UPDATE progress_stats SET state = 'READY', completed_count = ?, completed_minutes = ?,
+                    notified_at = CASE WHEN ? AND notified_at IS NULL THEN CURRENT_TIMESTAMP ELSE notified_at END
                 WHERE learner = ? AND course_code = ? AND revision = ? AND state = 'PENDING'
-                """, ids.size(), minutes, job.learner(), job.code(), job.revision());
+                """, ids.size(), minutes, complete, job.learner(), job.code(), job.revision());
     }
 }
