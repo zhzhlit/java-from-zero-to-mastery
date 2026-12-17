@@ -14,7 +14,9 @@ verify-docs
        四项结果 -> verify
 ```
 
-Java job 执行默认 mvn -B clean verify；文档 job 独立执行依赖安装、门禁测试、工作流契约、链接检查和构建。容器 job 依赖 Java，继续运行 Redis、非 root 容器、Compose/Flyway、Prometheus 及中间件运行示例；交付 job 依赖容器 job，校验并运行同一提交 SHA 的归档镜像。
+Java job 执行默认 `mvn -B clean verify`。文档 job 独立检查门禁契约、课程与仓库 README 链接，构建文档站，并对 Vue 工作台执行请求测试、类型检查和生产构建。
+
+容器 job 依赖 Java，使用 Redis 服务验证中间件练习和主项目的统计消息重投。主项目测试需传入 `-Dstats.redis.port=6379`，否则默认构建会跳过真实 Redis 用例。容器 job 还验证非 root 容器、Compose/Flyway、Prometheus 及中间件运行示例。交付 job 依赖容器 job，校验并运行同一提交 SHA 的归档镜像。
 
 每个 job 有自己的 runner 和工作目录，不能假定前一个 job 的 target 目录会自动出现。容器层按需要通过 Maven 构建相应模块；跨 runner 的镜像通过显式上传/下载 artifact 传递，交付层仍核对摘要、镜像 ID 和 revision，不通过重建镜像掩盖交付错误。
 

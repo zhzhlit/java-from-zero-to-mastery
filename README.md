@@ -21,7 +21,7 @@
 
 ## 快速开始
 
-验证全部 Java 示例和练习：
+验证全部 Java 示例和练习（课程版本表示学习进度，Maven 的 SNAPSHOT 版本用于标识构建产物，两者独立）：
 
 ```bash
 mvn -B verify
@@ -57,13 +57,21 @@ npm install --prefix website
 npm run docs:dev --prefix website
 ```
 
-构建并检查文档：
+构建并检查文档及仓库 README 链接：
 
 ```bash
 npm run check:links --prefix website
 npm run test:ci --prefix website
 npm run check:ci --prefix website
 npm run docs:build --prefix website
+```
+
+验证 Vue 工作台（Node.js 22.12 及以上的 22.x 版本）：
+
+```bash
+npm ci --prefix flagship-project/course-manager-ui
+npm test --prefix flagship-project/course-manager-ui
+npm run build --prefix flagship-project/course-manager-ui
 ```
 
 本地默认使用根路径。GitHub Pages 部署时自动读取站点路径。模拟项目子路径构建可运行

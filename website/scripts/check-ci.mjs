@@ -75,7 +75,10 @@ export function validateWorkflow(workflow) {
   for (const [command, file] of [
     ['npm ci --prefix website', 'install.log'], ['npm run test:ci --prefix website', 'tests.log'],
     ['npm run check:ci --prefix website', 'workflow.log'], ['npm run check:links --prefix website', 'links.log'],
-    ['npm run docs:build --prefix website', 'build.log']
+    ['npm run docs:build --prefix website', 'build.log'],
+    ['npm ci --prefix flagship-project/course-manager-ui', 'ui-install.log'],
+    ['npm test --prefix flagship-project/course-manager-ui', 'ui-tests.log'],
+    ['npm run build --prefix flagship-project/course-manager-ui', 'ui-build.log']
   ]) {
     const run = loggedCommand(command, file);
     hasRun(docs, run);
@@ -84,6 +87,8 @@ export function validateWorkflow(workflow) {
 
   assert.deepEqual(needs(containers), ['verify-java']);
   assert.equal(containers.services.redis.image, 'redis:7.4-alpine');
+  assert(containers.services.redis.ports.includes('6379:6379'));
+  hasRun(containers, 'mvn -B -pl flagship-project/course-manager-web/solution -Dtest=ProgressStatsTest -Dstats.redis.port=6379 test');
   assert.equal(hasAction(containers, 'actions/setup-java@v4')?.with['java-version'], '21');
   for (const command of [
     'mvn -B -pl exercises/middleware/redis/solution,exercises/middleware/messaging/solution,exercises/middleware/review/solution -am verify -Predis-it',

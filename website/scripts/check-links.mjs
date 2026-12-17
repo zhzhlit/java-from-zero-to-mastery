@@ -16,7 +16,7 @@ const scriptDirectory = path.dirname(fileURLToPath(import.meta.url))
 const repositoryRoot = path.resolve(scriptDirectory, '../..')
 const docsRoot = path.join(repositoryRoot, 'docs')
 
-async function collectMarkdownFiles(directory) {
+async function collectMarkdownFiles(directory, readmesOnly = false) {
   const entries = await readdir(directory, { withFileTypes: true })
   const files = []
 
@@ -24,8 +24,9 @@ async function collectMarkdownFiles(directory) {
     const entryPath = path.join(directory, entry.name)
 
     if (entry.isDirectory()) {
-      files.push(...await collectMarkdownFiles(entryPath))
-    } else if (entry.isFile() && entry.name.endsWith('.md')) {
+      if (readmesOnly && ['.git', 'node_modules', 'target', 'dist', 'work', 'outputs', 'docs'].includes(entry.name)) continue
+      files.push(...await collectMarkdownFiles(entryPath, readmesOnly))
+    } else if (entry.isFile() && (readmesOnly ? entry.name === 'README.md' : entry.name.endsWith('.md'))) {
       files.push(entryPath)
     }
   }
@@ -283,8 +284,8 @@ function localTarget(link) {
   }
 }
 
-async function checkDocs(root) {
-  const markdownFiles = (await collectMarkdownFiles(root)).sort()
+async function checkDocs(root, readmesOnly = false) {
+  const markdownFiles = (await collectMarkdownFiles(root, readmesOnly)).sort()
   const brokenLinks = []
 
   for (const sourceFile of markdownFiles) {
@@ -302,7 +303,7 @@ async function checkDocs(root) {
 
       if (
         !isWithinDocsRoot(resolvedTarget, root)
-        || !await targetExists(resolvedTarget)
+        || !(readmesOnly ? await stat(resolvedTarget).catch(() => null) : await targetExists(resolvedTarget))
       ) {
         brokenLinks.push({
           source: path.relative(root, sourceFile),
@@ -405,17 +406,22 @@ if (process.argv.includes('--self-test')) {
   await runSelfTest()
 } else {
   const result = await checkDocs(docsRoot)
+  const readmes = await checkDocs(repositoryRoot, true)
 
   for (const brokenLink of result.brokenLinks) {
     console.error(`Broken link: docs/${brokenLink.source} -> ${brokenLink.target}`)
   }
+  for (const brokenLink of readmes.brokenLinks) {
+    console.error(`Broken link: ${brokenLink.source} -> ${brokenLink.target}`)
+  }
+  const failures = result.brokenLinks.length + readmes.brokenLinks.length
 
   console.log(
-    `Checked ${result.fileCount} Markdown files; `
-      + `${result.brokenLinks.length} broken links.`
+    `Checked ${result.fileCount} docs and ${readmes.fileCount} READMEs; `
+      + `${failures} broken links.`
   )
 
-  if (result.brokenLinks.length > 0) {
+  if (failures > 0) {
     process.exitCode = 1
   }
 }

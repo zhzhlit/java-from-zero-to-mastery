@@ -41,7 +41,9 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: website/package-lock.json
+          cache-dependency-path: |
+            website/package-lock.json
+            flagship-project/course-manager-ui/package-lock.json
       - name: Prepare diagnostic directory
         run: mkdir -p target/ci-evidence
       - name: Install website dependencies
@@ -71,7 +73,22 @@ jobs:
         run: |
           set -o pipefail
           npm run docs:build --prefix website 2>&1 | tee target/ci-evidence/build.log
-      - name: Upload failed documentation checks
+      - name: Install course workbench dependencies
+        shell: bash
+        run: |
+          set -o pipefail
+          npm ci --prefix flagship-project/course-manager-ui 2>&1 | tee target/ci-evidence/ui-install.log
+      - name: Test course workbench
+        shell: bash
+        run: |
+          set -o pipefail
+          npm test --prefix flagship-project/course-manager-ui 2>&1 | tee target/ci-evidence/ui-tests.log
+      - name: Typecheck and build course workbench
+        shell: bash
+        run: |
+          set -o pipefail
+          npm run build --prefix flagship-project/course-manager-ui 2>&1 | tee target/ci-evidence/ui-build.log
+      - name: Upload failed documentation and workbench checks
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
@@ -103,6 +120,8 @@ jobs:
           cache: maven
       - name: Verify Redis integrations
         run: mvn -B -pl exercises/middleware/redis/solution,exercises/middleware/messaging/solution,exercises/middleware/review/solution -am verify -Predis-it
+      - name: Verify course statistics redelivery with Redis Streams
+        run: mvn -B -pl flagship-project/course-manager-web/solution -Dtest=ProgressStatsTest -Dstats.redis.port=6379 test
       - name: Verify container image and non-root runtime
         run: mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it
       - name: Verify Compose PostgreSQL persistence and Flyway migrations
