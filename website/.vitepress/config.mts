@@ -271,7 +271,8 @@ const projects = {
     { text: '课程详情缓存击穿保护', link: '/zh-CN/projects/cache-singleflight' },
     { text: '拆出只读课程目录服务', link: '/zh-CN/projects/catalog-service' },
     { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' },
-    { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' }
+    { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' },
+    { text: '微服务拆分复盘', link: '/zh-CN/projects/service-review' }
   ]
 }
 

@@ -71,6 +71,11 @@ export function validateWorkflow(workflow) {
   assert.equal(hasAction(java, 'actions/setup-java@v4')?.with['java-version'], '21');
   assert.equal(hasAction(docs, 'actions/setup-node@v4')?.with['node-version'], '22');
   hasRun(java, 'mvn -B clean verify');
+  assert.equal(hasAction(java, 'actions/setup-node@v4')?.with['node-version'], '22');
+  const review = 'node --test flagship-project/service-review/solution/review.test.mjs';
+  hasRun(java, review);
+  assert(java.steps.findIndex(step => step.run?.trim() === review)
+    > java.steps.findIndex(step => step.run?.trim() === 'mvn -B clean verify'), 'Build service artifacts before review');
   hasRun(docs, 'mkdir -p target/ci-evidence');
   for (const [command, file] of [
     ['npm ci --prefix website', 'install.log'], ['npm run test:ci --prefix website', 'tests.log'],

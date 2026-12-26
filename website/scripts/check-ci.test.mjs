@@ -23,6 +23,11 @@ const regressions = {
   'renamed required gate': workflow => { workflow.jobs.verify.name = 'all-good'; },
   'docs wait for Docker': workflow => { workflow.jobs['verify-docs'].needs = 'verify-containers'; },
   'Java silently skips': workflow => { workflow.jobs['verify-java'].if = false; },
+  'service review uses unbuilt artifacts': workflow => {
+    const steps = workflow.jobs['verify-java'].steps;
+    const index = steps.findIndex(step => step.run?.includes('service-review'));
+    steps.unshift(...steps.splice(index, 1));
+  },
   'validation failure is ignored': workflow => { workflow.jobs['verify-java'].steps.find(step => step.run === 'mvn -B clean verify')['continue-on-error'] = true; },
   'container job is allowed to fail': workflow => { workflow.jobs['verify-containers']['continue-on-error'] = true; },
   'Redis integration profile disappears': workflow => { workflow.jobs['verify-containers'].steps.find(step => step.run?.endsWith('-Predis-it')).run = 'mvn -B verify'; },

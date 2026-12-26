@@ -4,6 +4,10 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.11.3 微服务拆分复盘
+
+[自动演练](service-review/README.md)使用真实进程比较接口，验证目录停服期间的进度写入及恢复。
+
 ## v0.11.2 课程网关
 
 [课程网关](course-gateway/README.md)提供统一入口，按路径选择目录或 Web，工作台可通过 `COURSE_API_PORT=18080` 接入。

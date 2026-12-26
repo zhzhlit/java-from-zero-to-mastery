@@ -21,6 +21,12 @@ jobs:
           cache: maven
       - name: Verify Java without external services
         run: mvn -B clean verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify catalog outage and recovery through the gateway
+        timeout-minutes: 5
+        run: node --test flagship-project/service-review/solution/review.test.mjs
       - name: Upload failed Java test reports
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
