@@ -4,6 +4,10 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.12.2 本地 Kubernetes 部署
+
+[本地集群运行说明](k8s/README.md)包含三服务清单、ConfigMap 练习、Secret 注入和进度卷。
+
 ## v0.12.1 三服务 Compose 编排
 
 [课程与验收步骤](../docs/zh-CN/projects/course-compose.md)使用 [Compose 配置](compose.yml) 启动目录、Web 和网关。在仓库根目录执行：

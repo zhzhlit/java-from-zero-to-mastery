@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: catalog-config
+data:
+  SERVER_PORT: "8080"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: web-config
+data:
+  COURSE_LOGIN_ENABLED: "true"
+  COURSE_CATALOG_HOST: 127.0.0.1
+  COURSE_CATALOG_PORT: "18081"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: gateway-config
+data:
+  JAVA_TOOL_OPTIONS: "-Dweb.host=127.0.0.1 -Dcatalog.host=127.0.0.1"
