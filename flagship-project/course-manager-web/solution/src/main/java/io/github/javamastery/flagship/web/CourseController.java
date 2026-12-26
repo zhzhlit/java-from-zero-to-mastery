@@ -25,11 +25,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/courses")
 class CourseController {
     private final CourseService courses;
-    private final CourseDetailCache details;
+    private final CatalogClient details;
     private final CourseSearch search;
     private final ProgressStats stats;
 
-    CourseController(CourseService courses, CourseDetailCache details, CourseSearch search, ProgressStats stats) {
+    CourseController(CourseService courses, CatalogClient details, CourseSearch search, ProgressStats stats) {
         this.stats = stats;
         this.search = search;
         this.details = details;

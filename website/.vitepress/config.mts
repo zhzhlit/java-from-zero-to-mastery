@@ -268,7 +268,8 @@ const projects = {
     { text: 'Redis Streams 统计消费', link: '/zh-CN/projects/stats-stream' },
     { text: '课程搜索压测基线', link: '/zh-CN/projects/catalog-baseline' },
     { text: 'Lucene 索引排序与性能对比', link: '/zh-CN/projects/search-sort' },
-    { text: '课程详情缓存击穿保护', link: '/zh-CN/projects/cache-singleflight' }
+    { text: '课程详情缓存击穿保护', link: '/zh-CN/projects/cache-singleflight' },
+    { text: '拆出只读课程目录服务', link: '/zh-CN/projects/catalog-service' }
   ]
 }
 

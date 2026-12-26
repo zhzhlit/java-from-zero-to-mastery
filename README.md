@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.10.5。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。 最新实战：[课程详情缓存击穿保护](docs/zh-CN/projects/cache-singleflight.md)。
+> 当前学习版本：v0.11.0。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。最新实战：[拆出只读课程目录服务](docs/zh-CN/projects/catalog-service.md)。
 
 ## 三条学习主线
 
@@ -46,7 +46,7 @@ java -cp flagship-project/course-manager-cli/target/classes io.github.javamaster
 运行 [Spring Boot 课程管理主项目](flagship-project/course-manager-web/README.md)：
 
 ```bash
-mvn -B -pl flagship-project/course-manager-web -am verify
+mvn -B -pl flagship-project/course-manager-web/solution -am verify
 java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
 ```
 

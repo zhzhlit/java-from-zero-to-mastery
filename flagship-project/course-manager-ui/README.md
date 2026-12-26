@@ -5,7 +5,7 @@
 终端一启动 [Spring Boot API](../course-manager-web/README.md)：
 
 ```bash
-mvn -B -pl flagship-project/course-manager-web -am verify
+mvn -B -pl flagship-project/course-manager-web/solution -am verify
 java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
 ```
 

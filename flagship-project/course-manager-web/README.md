@@ -7,11 +7,13 @@
 根目录执行（Java 21）：
 
 ```bash
-mvn -B -pl flagship-project/course-manager-web -am verify
+mvn -B -pl flagship-project/course-manager-web/solution -am verify
 java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
 ```
 
 服务默认监听 `127.0.0.1:8080`。8080 被占用时，可追加 `--server.port=18080` 并替换下列端口。H2 数据保存在启动目录的 `.course-manager/solution.mv.db`，同一目录重启会保留记录；starter 使用独立文件。停止服务用 Ctrl+C，勿同时打开同一 H2 文件。
+
+可选[只读目录服务](../catalog-service/README.md)：追加 `--course.catalog.port=18081` 时公开详情改用远程快照，绕过本地详情缓存。默认端口 0 保留单体路径。
 
 下列命令默认使用单人模式。双账号模式需设置两个密码并启用 `--course.login.enabled=true`，详见[登录与个人进度](../../docs/zh-CN/projects/learner-sessions.md)。该模式下读取进度需要登录，写入还需要 CSRF 令牌。
 

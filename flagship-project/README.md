@@ -4,6 +4,10 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.11.0 只读课程目录
+
+[目录服务](catalog-service/README.md)独立运行，Web 可按需通过 HTTP 读取公开详情，个人进度仍由 Web 管理。
+
 ## v0.9.1 Vue 课程工作台
 
 启动下方 Spring Boot solution 后，按 [前端运行说明](course-manager-ui/README.md) 启动工作台，查看课程、切换课节完成状态并复验持久化。
