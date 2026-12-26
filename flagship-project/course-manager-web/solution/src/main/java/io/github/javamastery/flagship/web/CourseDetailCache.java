@@ -4,6 +4,9 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Locale;
 import java.util.Optional;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -18,6 +21,7 @@ class CourseDetailCache {
     private final Optional<JedisPooled> redis;
     private final ObjectMapper mapper;
     private final String prefix;
+    private final ConcurrentHashMap<String, CompletableFuture<CourseData.Detail>> inFlight = new ConcurrentHashMap<>();
 
     CourseDetailCache(CourseService courses, Optional<JedisPooled> redis, ObjectMapper mapper,
                       @Value("${course.cache.namespace:${spring.application.name}}") String namespace) {
@@ -30,6 +34,31 @@ class CourseDetailCache {
     CourseData.Detail find(String input) {
         if (redis.isEmpty()) return courses.detail(input);
         String code = input.strip().toUpperCase(Locale.ROOT);
+        var current = new CompletableFuture<CourseData.Detail>();
+        var existing = inFlight.putIfAbsent(code, current);
+        if (existing != null) {
+            try {
+                return existing.join();
+            } catch (CompletionException failure) {
+                // Keep the same HTTP error mapping for the leader and its followers.
+                if (failure.getCause() instanceof RuntimeException cause) throw cause;
+                if (failure.getCause() instanceof Error cause) throw cause;
+                throw failure;
+            }
+        }
+        try {
+            var detail = load(code);
+            current.complete(detail);
+            return detail;
+        } catch (RuntimeException | Error failure) {
+            current.completeExceptionally(failure);
+            throw failure;
+        } finally {
+            inFlight.remove(code, current);
+        }
+    }
+
+    private CourseData.Detail load(String code) {
         String key = prefix + code;
         var client = redis.get();
         try {

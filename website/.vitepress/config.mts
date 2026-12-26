@@ -267,7 +267,8 @@ const projects = {
     { text: '工作台统计重试', link: '/zh-CN/projects/retry-ui' },
     { text: 'Redis Streams 统计消费', link: '/zh-CN/projects/stats-stream' },
     { text: '课程搜索压测基线', link: '/zh-CN/projects/catalog-baseline' },
-    { text: 'Lucene 索引排序与性能对比', link: '/zh-CN/projects/search-sort' }
+    { text: 'Lucene 索引排序与性能对比', link: '/zh-CN/projects/search-sort' },
+    { text: '课程详情缓存击穿保护', link: '/zh-CN/projects/cache-singleflight' }
   ]
 }
 

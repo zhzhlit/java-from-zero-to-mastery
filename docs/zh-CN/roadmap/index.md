@@ -180,5 +180,6 @@ verifiedAt: "2026-06-26"
 93. [主项目实战：Redis Streams 统计消费](../projects/stats-stream.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/11ef7ea088ea94c65668a818f3cf82636e42938f)
 94. [主项目实战：课程搜索压测基线](../projects/catalog-baseline.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/6d83956546c726edbe7d7fcfd91a9a06dca2ae8f)
 95. [主项目实战：Lucene 索引排序与性能对比](../projects/search-sort.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3aef6bb82185844dfcc4b2187f3b6ca108d1c87b)
+96. [主项目实战：课程详情缓存击穿保护](../projects/cache-singleflight.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

@@ -21,6 +21,8 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 
 可选[Redis 课程详情缓存](../../docs/zh-CN/projects/course-detail-cache.md)默认关闭。使用专用本机实例时添加 `--course.cache.enabled=true --course.cache.port=16389`，详情缓存 60 秒；个人进度不缓存。starter 需补齐 `CourseDetailCache.find` 并启用对应练习测试。
 
+[缓存击穿保护](../../docs/zh-CN/projects/cache-singleflight.md)：启用缓存后，同一实例内同一课程的并发查询共享正在进行的加载。使用 `CourseDetailCacheTest` 验证失败传播与重试。
+
 | 方法与路径 | 结果 |
 | --- | --- |
 | `GET /api/courses` | 课程列表 |

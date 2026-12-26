@@ -23,6 +23,6 @@ class CourseDetailCache {
 
     CourseData.Detail find(String input) {
         if (redis.isEmpty()) return courses.detail(input);
-        throw new UnsupportedOperationException("Implement course detail cache-aside with expiration");
+        throw new UnsupportedOperationException("Share one cache-aside load per normalized course until it finishes");
     }
 }
