@@ -187,6 +187,7 @@ verifiedAt: "2026-06-26"
 100. [主项目实战：微服务拆分复盘](../projects/service-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/b7134b83feebcdb88bdb03ea39914e827f4141a1)
 101. [主项目实战：目录服务容器化与健康探针](../projects/catalog-image.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/7560d7ff817e76b57628edd17a08ac5d6265d0df)
 102. [主项目实战：三服务 Compose 编排](../projects/course-compose.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/1892ec3a4f595196f43caca4e59f1a654d8db043)
-103. [主项目实战：本地 Kubernetes 部署与配置](../projects/course-kubernetes.md)
+103. [主项目实战：本地 Kubernetes 部署与配置](../projects/course-kubernetes.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/857f14fcedbae5ec0dca8fea0e0138b50b12e7fc)
+104. [主项目实战：集群部署验收与证据](../projects/kind-review.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

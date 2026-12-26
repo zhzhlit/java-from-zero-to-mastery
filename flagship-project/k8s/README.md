@@ -1,5 +1,7 @@
 # 本地 Kubernetes 练习
 
+[第 104 课](../../docs/zh-CN/projects/kind-review.md)提供部署后验收。完成部署后用 Node.js 22 执行 `bash flagship-project/k8s/verify-kind.sh`。脚本仅在通过 HTTP 检查后写入 `target/review.json`。GitHub Actions 中的 Verify course cluster 使用独立临时集群。
+
 [第 103 课](../../docs/zh-CN/projects/course-kubernetes.md)部署目录、Web 与网关。仅用于全新、专用的 kind 练习集群。准备 JDK 21、Maven、Git、Docker、kind、kubectl、Bash 和 OpenSSL。
 
 在仓库根目录执行：
