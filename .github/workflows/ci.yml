@@ -128,6 +128,11 @@ jobs:
         run: mvn -B -pl exercises/middleware/redis/solution,exercises/middleware/messaging/solution,exercises/middleware/review/solution -am verify -Predis-it
       - name: Verify course statistics redelivery with Redis Streams
         run: mvn -B -pl flagship-project/course-manager-web/solution -Dtest=ProgressStatsTest -Dstats.redis.port=6379 test
+      - name: Build catalog service for image verification
+        run: mvn -B -pl flagship-project/catalog-service/solution -am clean verify
+      - name: Verify catalog image and health probes
+        timeout-minutes: 6
+        run: bash flagship-project/catalog-service/verify-image.sh solution
       - name: Verify container image and non-root runtime
         run: mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it
       - name: Verify Compose PostgreSQL persistence and Flyway migrations

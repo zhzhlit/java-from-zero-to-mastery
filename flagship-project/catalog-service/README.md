@@ -2,6 +2,8 @@
 
 [第 97 课](../../docs/zh-CN/projects/catalog-service.md)将公开课程详情从 Web 应用拆出。独立进程只监听本机 18081，不读写学习记录。
 
+[第 101 课：目录服务容器化与健康探针](../../docs/zh-CN/projects/catalog-image.md)提供探针和镜像练习。构建后执行 `bash flagship-project/catalog-service/verify-image.sh solution` 验证镜像，需要 Docker、curl 和 jq。
+
 从仓库根目录构建并运行：
 
 ```bash
