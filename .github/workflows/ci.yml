@@ -133,6 +133,11 @@ jobs:
       - name: Verify catalog image and health probes
         timeout-minutes: 6
         run: bash flagship-project/catalog-service/verify-image.sh solution
+      - name: Build Web and gateway for Compose
+        run: mvn -B -pl flagship-project/course-manager-web/solution,flagship-project/course-gateway/solution -am clean verify
+      - name: Verify flagship Compose routing and persistent progress
+        timeout-minutes: 8
+        run: bash flagship-project/verify-compose.sh
       - name: Verify container image and non-root runtime
         run: mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it
       - name: Verify Compose PostgreSQL persistence and Flyway migrations

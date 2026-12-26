@@ -14,7 +14,7 @@
 | PUT /api/courses/{code}/lessons/{id}/progress | Web，原样传递 JSON |
 | POST /api/courses/{code}/stats/retry | Web，保留 revision，原样返回 202 或 409 |
 
-工作台仍走 Web 路径。公开目录入口用于比较两条调用链，不传 Cookie、CSRF 或任意查询参数，也不接收目录下发的 Set-Cookie。上游主机固定为本机，端口只在启动时配置。路由先匹配原始路径，再构造目标地址，不接受任意代理目标。
+工作台仍走 Web 路径。公开目录入口用于比较两条调用链，不传 Cookie、CSRF 或任意查询参数，也不接收目录下发的 Set-Cookie。上游主机默认是本机，主机与端口只在启动时配置。路由先匹配原始路径，再构造目标地址，不接受任意代理目标。
 
 ## 启动和故障演练
 

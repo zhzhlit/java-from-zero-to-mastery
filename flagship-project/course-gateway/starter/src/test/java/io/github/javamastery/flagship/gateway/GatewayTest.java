@@ -68,6 +68,15 @@ class GatewayTest {
     }
 
     @Test
+    void serviceNamesAreNotUrls() {
+        assertEquals(URI.create("http://web:8080"), CourseGateway.endpoint("web", 8080));
+        assertEquals(URI.create("http://catalog:18081"), CourseGateway.endpoint("catalog", 18081));
+        assertThrows(IllegalArgumentException.class, () -> CourseGateway.endpoint("web/path", 8080));
+        assertThrows(IllegalArgumentException.class, () -> CourseGateway.endpoint("user@web", 8080));
+        assertThrows(IllegalArgumentException.class, () -> CourseGateway.endpoint("web", 65536));
+    }
+
+    @Test
     void catalogRewritesPathAndIsolatesBothDirections() throws Exception {
         var response = send("GET", "/api/catalog/courses/JAVA-CORE", "");
         assertEquals("catalog GET /catalog/courses/JAVA-CORE null null null ", response.body());

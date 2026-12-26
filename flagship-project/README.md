@@ -4,6 +4,17 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.12.1 三服务 Compose 编排
+
+[课程与验收步骤](../docs/zh-CN/projects/course-compose.md)使用 [Compose 配置](compose.yml) 启动目录、Web 和网关。在仓库根目录执行：
+
+```bash
+mvn -B -pl flagship-project/catalog-service/solution,flagship-project/course-manager-web/solution,flagship-project/course-gateway/solution -am clean verify
+docker compose -f flagship-project/compose.yml up -d --build
+```
+
+网关入口为 http://127.0.0.1:18080，普通 `docker compose -f flagship-project/compose.yml down` 保留进度卷。单独执行 `bash flagship-project/verify-compose.sh` 使用临时项目验证容器重建与故障恢复。
+
 ## v0.11.3 微服务拆分复盘
 
 [自动演练](service-review/README.md)使用真实进程比较接口，验证目录停服期间的进度写入及恢复。

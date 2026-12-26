@@ -21,24 +21,36 @@ public final class CourseGateway implements AutoCloseable {
     private final HttpServer server;
     private final ExecutorService workers = Executors.newVirtualThreadPerTaskExecutor();
     private final HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofMillis(500)).build();
-    private final int web;
-    private final int catalog;
+    private final URI web;
+    private final URI catalog;
 
     public static void main(String[] args) throws IOException {
-        var gateway = new CourseGateway(Integer.getInteger("gateway.port", 18080),
-                Integer.getInteger("web.port", 8080), Integer.getInteger("catalog.port", 18081));
+        String address = System.getProperty("gateway.address", "127.0.0.1");
+        var gateway = new CourseGateway(address, Integer.getInteger("gateway.port", 18080),
+                endpoint(System.getProperty("web.host", "127.0.0.1"), Integer.getInteger("web.port", 8080)),
+                endpoint(System.getProperty("catalog.host", "127.0.0.1"), Integer.getInteger("catalog.port", 18081)));
         Runtime.getRuntime().addShutdownHook(new Thread(gateway::close));
-        System.out.println("Course gateway: http://127.0.0.1:" + gateway.port());
+        System.out.println("Course gateway: http://" + address + ":" + gateway.port());
     }
 
     CourseGateway(int port, int web, int catalog) throws IOException {
-        if (web < 1 || web > 65535 || catalog < 1 || catalog > 65535
-                || web == catalog || web == port || catalog == port) {
-            throw new IllegalArgumentException("Use distinct gateway, web and catalog ports");
+        this("127.0.0.1", port, endpoint("127.0.0.1", web), endpoint("127.0.0.1", catalog));
+    }
+
+    static URI endpoint(String host, int port) {
+        if (!"127.0.0.1".equals(host) || port < 1 || port > 65535) {
+            throw new IllegalArgumentException("Implement validated service DNS names");
+        }
+        return URI.create("http://" + host + ":" + port);
+    }
+
+    private CourseGateway(String address, int port, URI web, URI catalog) throws IOException {
+        if (web.equals(catalog) || web.getPort() == port || catalog.getPort() == port) {
+            throw new IllegalArgumentException("Use distinct gateway and upstream endpoints");
         }
         this.web = web;
         this.catalog = catalog;
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", port), 0);
+        server = HttpServer.create(new InetSocketAddress(address, port), 0);
         server.setExecutor(workers);
         server.createContext("/", this::handle);
         server.start();
@@ -65,8 +77,8 @@ public final class CourseGateway implements AutoCloseable {
                 exchange.sendResponseHeaders(400, -1);
                 return;
             }
-            int port = route.catalog() ? catalog : web;
-            var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + route.path()))
+            URI upstream = route.catalog() ? catalog : web;
+            var request = HttpRequest.newBuilder(upstream.resolve(route.path()))
                     .method(method, HttpRequest.BodyPublishers.ofByteArray(body));
             for (String name : route.requestHeaders()) {
                 for (String value : exchange.getRequestHeaders().getOrDefault(name, List.of())) {

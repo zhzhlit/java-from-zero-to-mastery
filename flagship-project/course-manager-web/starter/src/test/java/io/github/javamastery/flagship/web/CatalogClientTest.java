@@ -60,13 +60,19 @@ class CatalogClientTest {
             }
         });
         server.start();
-        client = new CatalogClient(local, new ObjectMapper(), server.getAddress().getPort(), budget, fallback);
+        client = new CatalogClient(local, new ObjectMapper(), "127.0.0.1", server.getAddress().getPort(), budget, fallback);
         return client;
     }
 
     @Test
+    void rejectsCatalogUrlInsteadOfHost() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new CatalogClient(local, new ObjectMapper(), "host/path", 8080, budget, false));
+    }
+
+    @Test
     void portZeroKeepsLocalCache() {
-        new CatalogClient(local, new ObjectMapper(), 0, budget, true).find("java-core");
+        new CatalogClient(local, new ObjectMapper(), "127.0.0.1", 0, budget, true).find("java-core");
         verify(local).find("java-core");
     }
 

@@ -23,11 +23,12 @@ class CatalogClient implements AutoCloseable {
     private final CourseDetailCache local;
     private final ObjectMapper mapper;
     private final HttpClient remote;
-    private final int port;
+    private final URI base;
     private final long budget;
     private final boolean fallback;
 
     CatalogClient(CourseDetailCache local, ObjectMapper mapper,
+                  @Value("${course.catalog.host:127.0.0.1}") String host,
                   @Value("${course.catalog.port:0}") int port,
                   @Value("${course.catalog.budget-ms:2000}") int budgetMillis,
                   @Value("${course.catalog.fallback:false}") boolean fallback) {
@@ -35,7 +36,9 @@ class CatalogClient implements AutoCloseable {
         if (budgetMillis < 1 || budgetMillis > 30000) throw new IllegalArgumentException("Invalid catalog budget");
         this.local = local;
         this.mapper = mapper;
-        this.port = port;
+        if (!host.matches("[A-Za-z0-9.-]+")) throw new IllegalArgumentException("Expected catalog host only");
+        this.base = URI.create("http://" + host + ":" + port + "/catalog/courses/");
+        if (base.getHost() == null) throw new IllegalArgumentException("Invalid catalog host");
         this.budget = TimeUnit.MILLISECONDS.toNanos(budgetMillis);
         this.fallback = fallback;
         remote = port == 0 ? null : HttpClient.newBuilder().connectTimeout(Duration.ofMillis(500)).build();

@@ -99,6 +99,8 @@ export function validateWorkflow(workflow) {
     'mvn -B -pl exercises/middleware/redis/solution,exercises/middleware/messaging/solution,exercises/middleware/review/solution -am verify -Predis-it',
     'mvn -B -pl flagship-project/catalog-service/solution -am clean verify',
     'bash flagship-project/catalog-service/verify-image.sh solution',
+    'mvn -B -pl flagship-project/course-manager-web/solution,flagship-project/course-gateway/solution -am clean verify',
+    'bash flagship-project/verify-compose.sh',
     'mvn -B -pl exercises/cloud/health/solution -am verify -Pcontainer-it',
     'mvn -B -pl exercises/cloud/postgres/solution -am verify -Pcompose-it',
     'mvn -B -pl exercises/cloud/metrics/solution -am verify -Pprometheus-it'
