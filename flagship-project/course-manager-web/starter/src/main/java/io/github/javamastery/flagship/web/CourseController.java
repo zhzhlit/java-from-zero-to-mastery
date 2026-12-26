@@ -56,8 +56,11 @@ class CourseController {
     }
 
     @GetMapping("/{code}")
-    CourseData.Detail detail(@PathVariable("code") String code) {
-        return details.find(code);
+    ResponseEntity<CourseData.Detail> detail(@PathVariable("code") String code) {
+        var result = details.find(code);
+        var response = ResponseEntity.ok();
+        if (result.degraded()) response.header("X-Catalog-Source", "local-fallback").header("Cache-Control", "no-store");
+        return response.body(result.detail());
     }
 
     @GetMapping("/{code}/progress")

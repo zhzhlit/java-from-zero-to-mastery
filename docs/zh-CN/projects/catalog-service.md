@@ -48,7 +48,9 @@ curl -i http://127.0.0.1:8080/api/courses/java-core/progress
 
 1. 在 `flagship-project/catalog-service/starter` 中完成 `CatalogController.detail`：去除首尾空白，按固定语言环境转大写，未知编号返回 404。
 2. 在 `flagship-project/course-manager-web/starter` 中完成 `CatalogClient.find`。只传课程编号；保留 404，将网络失败、服务端错误和编号不符的响应映射为 503。
-3. 分别移除两个测试类的 `@Disabled`，确认服务端 2 项、客户端 5 项均执行。客户端测试使用本机临时 HTTP 服务，不要求手动启动目录进程。
+3. 分别移除两个测试类的 `@Disabled`，确认服务端 2 项、客户端测试均执行。客户端测试使用本机临时 HTTP 服务，不要求手动启动目录进程。
+
+本课[原始版本](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/5da81c81a6958d04498b9294a933f55b22d1d88d)有 5 项客户端测试。当前版本还需完成[目录调用超时、重试与降级](./catalog-resilience.md)的练习。
 
 ```bash
 mvn -B -pl flagship-project/catalog-service/starter -Dtest=CatalogApiTest test

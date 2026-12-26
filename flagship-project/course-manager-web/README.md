@@ -15,6 +15,8 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 
 可选[只读目录服务](../catalog-service/README.md)：追加 `--course.catalog.port=18081` 时公开详情改用远程快照，绕过本地详情缓存。默认端口 0 保留单体路径。
 
+[目录调用超时、重试与降级](../../docs/zh-CN/projects/catalog-resilience.md)：远程等待预算 `--course.catalog.budget-ms=2000`，503 最多重试一次。`--course.catalog.fallback=true` 允许暂时不可用时返回本地详情，响应标记 `X-Catalog-Source: local-fallback`，默认关闭。
+
 下列命令默认使用单人模式。双账号模式需设置两个密码并启用 `--course.login.enabled=true`，详见[登录与个人进度](../../docs/zh-CN/projects/learner-sessions.md)。该模式下读取进度需要登录，写入还需要 CSRF 令牌。
 
 默认不开放跨域读取。可选 `--course.cors.ui-port=5173` 仅允许来自 `http://127.0.0.1:5173` 的工作台直连，详见[跨域会话与预检](../../docs/zh-CN/projects/course-cors.md)。starter 需实现 `CourseCors.forPort` 并启用 `CourseCorsTest`。
