@@ -15,5 +15,6 @@
         <module>course-manager-cli</module>
         <module>course-manager-web</module>
         <module>catalog-service</module>
+        <module>course-gateway</module>
     </modules>
 </project>

@@ -270,7 +270,8 @@ const projects = {
     { text: 'Lucene 索引排序与性能对比', link: '/zh-CN/projects/search-sort' },
     { text: '课程详情缓存击穿保护', link: '/zh-CN/projects/cache-singleflight' },
     { text: '拆出只读课程目录服务', link: '/zh-CN/projects/catalog-service' },
-    { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' }
+    { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' },
+    { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' }
   ]
 }
 

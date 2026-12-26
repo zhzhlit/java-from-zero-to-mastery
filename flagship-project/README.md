@@ -4,6 +4,10 @@
 
 完整路线见：[在线学习与知识社区主项目路线](../docs/zh-CN/projects/flagship-roadmap.md)。
 
+## v0.11.2 课程网关
+
+[课程网关](course-gateway/README.md)提供统一入口，按路径选择目录或 Web，工作台可通过 `COURSE_API_PORT=18080` 接入。
+
 ## v0.11.0 只读课程目录
 
 [目录服务](catalog-service/README.md)独立运行，Web 可按需通过 HTTP 读取公开详情，个人进度仍由 Web 管理。
