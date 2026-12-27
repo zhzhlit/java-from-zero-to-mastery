@@ -8,6 +8,8 @@
 
 [课程检索评估](../../docs/zh-CN/projects/lesson-evaluation.md)：在测试目录补齐 `LessonEvaluation.score`，启用 `LessonEvaluationTest`，分别核对答案要点和引用。
 
+[课程向量检索与拒答](../../docs/zh-CN/projects/lesson-vectors.md)：短语未命中时，用本地向量召回候选并验证词项覆盖。starter 完成 `LessonVectors` 并接入 `LessonAnswers` 后启用 `LessonVectorsTest`。
+
 根目录执行（Java 21）：
 
 ```bash

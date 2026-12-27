@@ -4,6 +4,8 @@
 
 ## 复现基线
 
+以下结果对应 [v0.13.2 源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3ba76f2)。使用后续版本运行相同题库时，参见[向量检索对照](./lesson-vectors.md)。
+
 在仓库根目录使用 JDK 21 执行：
 
 ```bash

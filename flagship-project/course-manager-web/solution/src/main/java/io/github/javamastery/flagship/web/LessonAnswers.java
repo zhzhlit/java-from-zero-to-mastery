@@ -30,6 +30,7 @@ class LessonAnswers implements AutoCloseable {
     private static final Answer UNKNOWN = new Answer(false, "入门课程中未找到对应原文，请换用更具体的关键词。", null);
     private static final Set<String> SKIP = Set.of("学习目标", "前置知识", "分级练习", "面试与复习题", "下一步");
     private final CJKAnalyzer analyzer = new CJKAnalyzer();
+    private final LessonVectors vectors = new LessonVectors(analyzer);
     private final ByteBuffersDirectory directory = new ByteBuffersDirectory();
     private final IndexSearcher searcher;
 
@@ -65,6 +66,7 @@ class LessonAnswers implements AutoCloseable {
                     && !line.startsWith("|") && !line.startsWith("#") && !line.endsWith("？")) {
                 var doc = new Document();
                 doc.add(new TextField("text", line, Field.Store.YES));
+                vectors.index(doc, line);
                 doc.add(new StoredField("lesson", lesson));
                 doc.add(new StoredField("section", section));
                 doc.add(new StoredField("file", resource.getFilename()));
@@ -85,8 +87,8 @@ class LessonAnswers implements AutoCloseable {
         var query = new QueryBuilder(analyzer).createPhraseQuery("text", phrase);
         if (query == null) return UNKNOWN;
         var hits = searcher.search(query, 1).scoreDocs;
-        if (hits.length == 0) return UNKNOWN;
-        var doc = searcher.storedFields().document(hits[0].doc);
+        var doc = hits.length == 0 ? vectors.find(searcher, phrase) : searcher.storedFields().document(hits[0].doc);
+        if (doc == null) return UNKNOWN;
         var source = new Source(doc.get("lesson"), doc.get("section"),
                 "docs/zh-CN/guide/01-getting-started/" + doc.get("file"),
                 doc.getField("line").numericValue().intValue());
