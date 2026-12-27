@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/projects/assistant-review
+      link: /zh-CN/guide/09-extensions/01-jar-inspector
 
 features:
   - title: 学习路线
@@ -45,9 +45,12 @@ features:
     details: 组合不可变快照、虚拟线程、共享资源许可与 JFR，验证一致预览和取消边界。
     link: /zh-CN/guide/07-java-advanced/01-concurrency-basics
   - title: 主项目
-    details: 从 Spring Boot 课程 API 到 Vue 工作台，再到异步统计和搜索压测。
+    details: 从 Spring Boot 课程 API 到 Vue 工作台，再到集群部署和学习助手。
     link: /zh-CN/projects/course-manager-web
   - title: 微服务与云原生
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
     link: /zh-CN/guide/08-microservices-cloud-native/01-service-health-probes
+  - title: 扩展方向
+    details: 用 Java 21 编写命令行工具，检查构建产物并验证退出码。
+    link: /zh-CN/guide/09-extensions/01-jar-inspector
 ---

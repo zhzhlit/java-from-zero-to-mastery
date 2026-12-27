@@ -34,7 +34,7 @@ verifiedAt: "2026-06-26"
 
 ## 当前可学习内容
 
-第 1 至 9 阶段按顺序学习。主项目从第 80 课开始，可在完成企业级开发后穿插练习。第 10 阶段为扩展方向，尚未开课。
+第 1 至 9 阶段按顺序学习。主项目从第 80 课开始，可在完成企业级开发后穿插练习。第 10 阶段从第 112 课开始，可按兴趣选学。
 
 ### 阶段 1：开发准备
 
@@ -162,7 +162,7 @@ verifiedAt: "2026-06-26"
 
 ### 主项目实战
 
-从课程 API 开始，逐步接入工作台，最后复现搜索压测。 [演进路线](../projects/flagship-roadmap.md) · 选择「源码」查看该课首次发布时的完整仓库。
+从课程 API 开始，逐步接入工作台，再到搜索压测、微服务拆分、集群验收和学习助手。 [演进路线](../projects/flagship-roadmap.md) · 选择「源码」查看该课首次发布时的完整仓库。
 
 80. [主项目实战：Spring Boot 课程管理](../projects/course-manager-web.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e2975b9e98dc8c51c76a7e3f3833bb53eb228a11)
 81. [主项目实战：Vue 课程工作台](../projects/course-manager-ui.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/9e6597cc864a802a1fd4a5baec5c2345e2140b64)
@@ -195,6 +195,12 @@ verifiedAt: "2026-06-26"
 108. [主项目实战：课程向量检索与拒答](../projects/lesson-vectors.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/1274f48680560a01c200783cd41755a43252be45)
 109. [主项目实战：基于讲义的本地模型讲解](../projects/lesson-rag.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e29dd3b1ef98374748f487e2ef5784ec5e4a5189)
 110. [主项目实战：工作台讲解与原文核对](../projects/assistant-explanations.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/7bd0e41cf624996435c9eca92c66a98247bca44e)
-111. [主项目实战：学习助手复核记录与统计](../projects/assistant-review.md)
+111. [主项目实战：学习助手复核记录与统计](../projects/assistant-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/303127a33dde4a5f3ffc9bd2559f3c7fff11a782)
+
+### 阶段 10：扩展方向
+
+工具开发：把前面构建的 JAR 作为输入，交付一个有参数、输出和退出码约定的独立工具。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/extensions)
+
+112. [命令行工具：检查 JAR 清单](../guide/09-extensions/01-jar-inspector.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

@@ -245,6 +245,12 @@ const advanced = [
       { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' },
       { text: '微服务与云原生综合复盘', link: '/zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review' }
     ]
+  },
+  {
+    text: '扩展方向',
+    items: [
+      { text: '命令行工具：检查 JAR 清单', link: '/zh-CN/guide/09-extensions/01-jar-inspector' }
+    ]
   }
 ]
 
@@ -355,6 +361,7 @@ export default defineConfig({
           { text: '中间件与分布式', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware' },
           { text: 'Java 高级', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced' },
           { text: '微服务与云原生', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud' },
+          { text: '扩展方向', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/extensions' },
           { text: 'CI 工程', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci' }
         ]
       },
