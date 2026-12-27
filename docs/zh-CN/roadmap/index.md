@@ -204,6 +204,10 @@ verifiedAt: "2026-06-26"
 112. [命令行工具：检查 JAR 清单](../guide/09-extensions/01-jar-inspector.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/559e12486dcda49d59a7fb7b8e522b95af960d69)
 113. [检查类文件版本与多版本 JAR](../guide/09-extensions/02-jar-release.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/742da33056334afe36e202d8c1f91bde47c5d056)
 114. [检查 Spring Boot 内嵌依赖](../guide/09-extensions/03-boot-libraries.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/5bebc7af533e8678561c768aeb00bb4594e11959)
-115. [命令行工具交付验收](../guide/09-extensions/04-jar-cli-review.md)
+115. [命令行工具交付验收](../guide/09-extensions/04-jar-cli-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/64afc7130167760a0acf1404def346153b78ae48)
+
+数据工程：从合成学习事件出发，建立输入契约并验证数据质量。
+
+116. [学习事件导入与坏行隔离](../guide/09-extensions/05-event-ingestion.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

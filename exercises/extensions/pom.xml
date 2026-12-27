@@ -10,5 +10,6 @@
     <packaging>pom</packaging>
     <modules>
         <module>jar</module>
+        <module>data</module>
     </modules>
 </project>

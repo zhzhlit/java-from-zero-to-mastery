@@ -12,7 +12,7 @@
 | Java 高级 | [advanced/](advanced/) | [concurrency](advanced/concurrency/README.md)、[jvm](advanced/jvm/README.md)、[modules](advanced/modules/README.md)、[review](advanced/review/README.md) |
 | 微服务与云原生 | [cloud/](cloud/) | [health](cloud/health/README.md)、[postgres](cloud/postgres/README.md)、[metrics](cloud/metrics/README.md)、[tracing](cloud/tracing/README.md)、[resilience](cloud/resilience/README.md)、[deploy](cloud/deploy/README.md)、[review](cloud/review/README.md)（后两项使用 Node 22） |
 | CI 工程练习 | [ci/](ci/) | [gates](ci/gates/README.md)、[deps](ci/deps/README.md)（Node 22，不是 Maven 模块） |
-| 扩展方向 | [extensions/](extensions/) | [jar](extensions/jar/README.md) |
+| 扩展方向 | [extensions/](extensions/) | [jar](extensions/jar/README.md)、[data](extensions/data/README.md) |
 
 每项练习仍保留 README、starter 和 solution；Java 的标准 src/main/java、src/test/java 和包名不变。RPC、模块化等练习原有的 contract 子模块也保留。
 
