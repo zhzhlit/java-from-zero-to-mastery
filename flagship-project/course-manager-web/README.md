@@ -10,6 +10,8 @@
 
 [课程向量检索与拒答](../../docs/zh-CN/projects/lesson-vectors.md)：短语未命中时，用本地向量召回候选并验证词项覆盖。starter 完成 `LessonVectors` 并接入 `LessonAnswers` 后启用 `LessonVectorsTest`。
 
+[基于讲义的本地模型讲解](../../docs/zh-CN/projects/lesson-rag.md)：双账号模式下 `POST /api/courses/catalog/explanations` 需要会话与 CSRF 令牌，模型默认关闭。starter 补齐 `LessonExplanation.generate` 后启用 `LessonExplanationTest`。
+
 根目录执行（Java 21）：
 
 ```bash

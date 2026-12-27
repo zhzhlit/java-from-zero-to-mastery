@@ -41,6 +41,21 @@ class LearnerSessionTest {
     }
 
     @Test
+    void explanationsRequireLoginAndCsrfAndDefaultToLocalEvidence() throws Exception {
+        String url = "/api/courses/catalog/explanations";
+        var guest = new MockHttpSession();
+        mvc.perform(post(url).session(guest).header("X-CSRF-TOKEN", token(guest))
+                .contentType("text/plain;charset=UTF-8").content("数组下标")).andExpect(status().isUnauthorized());
+        var alice = login("alice", "first-test");
+        mvc.perform(post(url).session(alice).contentType("text/plain;charset=UTF-8").content("数组下标"))
+                .andExpect(status().isForbidden());
+        mvc.perform(post(url).session(alice).header("X-CSRF-TOKEN", token(alice))
+                        .contentType("text/plain;charset=UTF-8").content("数组下标"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.status").value("DISABLED"))
+                .andExpect(jsonPath("$.evidence.source.lesson").value("数组"));
+    }
+
+    @Test
     void doesNotShareSessionWithAnotherOriginByDefault() throws Exception {
         mvc.perform(get("/api/session").header("Origin", "http://127.0.0.1:5173"))
                 .andExpect(header().doesNotExist("Access-Control-Allow-Origin"));

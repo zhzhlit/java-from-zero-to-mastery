@@ -280,7 +280,8 @@ const projects = {
     { text: '课程原文检索与引用', link: '/zh-CN/projects/lesson-retrieval' },
     { text: '工作台学习助手与引用跳转', link: '/zh-CN/projects/lesson-assistant' },
     { text: '课程检索评估', link: '/zh-CN/projects/lesson-evaluation' },
-    { text: '课程向量检索与拒答', link: '/zh-CN/projects/lesson-vectors' }
+    { text: '课程向量检索与拒答', link: '/zh-CN/projects/lesson-vectors' },
+    { text: '基于讲义的本地模型讲解', link: '/zh-CN/projects/lesson-rag' }
   ]
 }
 
