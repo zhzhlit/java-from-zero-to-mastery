@@ -17,3 +17,16 @@ mvn -B -pl exercises/extensions/jar/starter -am clean verify
 ```
 
 验收：合法输入退出码为 0；损坏或缺失的文件为 1；参数错误为 2。错误消息只写入标准错误流。
+
+## 类文件版本检查
+
+[第 113 课](../../../docs/zh-CN/guide/09-extensions/02-jar-release.md)在同一个工具上增加目标版本检查。沿用上面的 tool 变量：
+
+```bash
+java -jar "$tool" --release 21 "$tool"
+java -jar "$tool" --release 17 "$tool"
+```
+
+第二条预期退出码为 3，因为本工具由 Java 21 编译。工具本身仍在 JDK 21 上运行。
+
+完成 starter 的 `ReleaseCheck.check`，只读取目标版本视图中各类文件的前八个字节。解除 `ReleaseCheckTest` 的禁用，验证高版本、预览类、错误文件头和多版本覆盖。检查仅针对外层归档，不保证程序一定能运行。

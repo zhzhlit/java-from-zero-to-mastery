@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/01-jar-inspector
+      link: /zh-CN/guide/09-extensions/02-jar-release
 
 features:
   - title: 学习路线

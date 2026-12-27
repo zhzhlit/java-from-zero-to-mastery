@@ -17,11 +17,11 @@ java -jar "$tool" "$tool"
 ```text
 Main-Class: io.github.javamastery.exercises.jar.JarInspector
 Start-Class: -
-Class entries: 2
+Class entries: 4
 Nested JARs: 0
 ```
 
-为什么只有一个源文件却有两个类条目？用 `jar tf "$tool"` 查找 JarInspector 和嵌套记录 Report 各自的 class 文件。
+用 `jar tf "$tool"` 核对条目。第 112 课初版只有 JarInspector 和嵌套记录 Report 两个类文件。加入[类文件版本检查](./02-jar-release.md)后，ReleaseCheck 和它的嵌套记录 Result 各增加一个。
 
 ## 对照普通包和可执行包
 

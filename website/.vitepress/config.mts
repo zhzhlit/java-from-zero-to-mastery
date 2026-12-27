@@ -249,7 +249,8 @@ const advanced = [
   {
     text: '扩展方向',
     items: [
-      { text: '命令行工具：检查 JAR 清单', link: '/zh-CN/guide/09-extensions/01-jar-inspector' }
+      { text: '命令行工具：检查 JAR 清单', link: '/zh-CN/guide/09-extensions/01-jar-inspector' },
+      { text: '检查类文件版本与多版本 JAR', link: '/zh-CN/guide/09-extensions/02-jar-release' }
     ]
   }
 ]
