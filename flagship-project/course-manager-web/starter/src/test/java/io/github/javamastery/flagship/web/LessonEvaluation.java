@@ -1,0 +1,23 @@
+package io.github.javamastery.flagship.web;
+
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.util.List;
+import org.springframework.core.io.ClassPathResource;
+
+final class LessonEvaluation {
+    record Example(String question, String file, boolean exploratory, String... points) {}
+    record Score(boolean covered, boolean cited) {}
+
+    static final List<Example> QUESTIONS = List.of(
+            new Example("数组下标", "06-arrays.md", false, "从 `0` 开始", "length - 1"),
+            new Example("什么是值传递？", "05-methods.md", false, "按值传递", "复制的是引用值"),
+            new Example("局部变量", "02-development-environment-and-idea.md", false, "Variables", "Frames"),
+            new Example("数组索引从几开始", "06-arrays.md", true, "从 `0` 开始"),
+            new Example("星际航行", null, false),
+            new Example("如何烘焙面包", null, false));
+
+    static Score score(Example example, LessonAnswers.Answer answer) throws IOException {
+        throw new UnsupportedOperationException("Evaluate key points and verify the cited lesson line independently");
+    }
+}

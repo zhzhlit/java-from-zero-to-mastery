@@ -190,6 +190,7 @@ verifiedAt: "2026-06-26"
 103. [主项目实战：本地 Kubernetes 部署与配置](../projects/course-kubernetes.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/857f14fcedbae5ec0dca8fea0e0138b50b12e7fc)
 104. [主项目实战：集群部署验收与证据](../projects/kind-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/aad08f7e1c6a500565993a834e936acebca4dcb0)
 105. [主项目实战：课程原文检索与引用](../projects/lesson-retrieval.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/4b4f42d67c51f8ca87cb4c1843b357aecaf08acc)
-106. [主项目实战：工作台学习助手与引用跳转](../projects/lesson-assistant.md)
+106. [主项目实战：工作台学习助手与引用跳转](../projects/lesson-assistant.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3981cd71d763e41cd9b917607257f3f8df230a44)
+107. [主项目实战：课程检索评估](../projects/lesson-evaluation.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

@@ -6,6 +6,8 @@
 
 [课程原文检索与引用](../../docs/zh-CN/projects/lesson-retrieval.md)：`GET /api/courses/catalog/answers?q=数组下标` 查询随包发布的八篇入门讲义。starter 补齐 `LessonAnswers.answer` 后启用 `LessonAnswersTest`。
 
+[课程检索评估](../../docs/zh-CN/projects/lesson-evaluation.md)：在测试目录补齐 `LessonEvaluation.score`，启用 `LessonEvaluationTest`，分别核对答案要点和引用。
+
 根目录执行（Java 21）：
 
 ```bash
