@@ -1,6 +1,7 @@
 import type { CourseApi } from '../contracts';
 
 export const api: CourseApi = {
+  async explain() { throw new Error('尚未接入模型讲解'); },
   async answer() { throw new Error('尚未接入课程原文检索'); },
   async session() { throw new Error('尚未接入会话'); },
   async login() { throw new Error('尚未接入登录'); },

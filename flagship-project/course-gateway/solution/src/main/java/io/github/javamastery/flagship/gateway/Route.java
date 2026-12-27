@@ -20,7 +20,8 @@ record Route(boolean catalog, String path) {
                     || query == null && (path.equals("/api/session") || path.equals("/api/courses")
                     || path.equals("/api/courses/catalog/notices") || path.matches(COURSE + "(/progress|/stats)?"));
             case "POST" -> path.matches(COURSE + "/stats/retry")
-                    || query == null && (path.equals("/api/login") || path.equals("/api/logout"));
+                    || query == null && (path.equals("/api/login") || path.equals("/api/logout")
+                    || path.equals("/api/courses/catalog/explanations"));
             case "PUT" -> query == null && path.matches(COURSE + "/lessons/[A-Za-z0-9_-]{1,48}/progress");
             default -> false;
         };

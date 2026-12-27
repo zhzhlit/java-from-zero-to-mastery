@@ -200,7 +200,7 @@ onUnmounted(() => {
       <main class="main" id="main-content">
         <div class="course-tools">
           <div class="trail">我的课程 <ChevronRight :size="14" aria-hidden="true" /> <span>课程详情</span></div>
-          <LessonAssistant :api="api" @expired="emit('expired')" />
+          <LessonAssistant :api="api" :csrf="session.username ? session.csrf : undefined" @expired="emit('expired')" />
         </div>
 
         <div v-if="listError || courseError" class="notice" role="alert">

@@ -26,6 +26,8 @@ npm run dev
 
 [第 106 课：工作台学习助手](../../docs/zh-CN/projects/lesson-assistant.md)从课程详情打开，支持检索入门讲义、取消请求和跳转原文。starter 需实现 `answer` 并启用对应测试。
 
+[第 110 课：工作台讲解与原文核对](../../docs/zh-CN/projects/assistant-explanations.md)在登录后按需生成讲解。starter 需实现 `explain` 并启用对应契约测试。
+
 统计失败时，使用[工作台统计重试](../../docs/zh-CN/projects/retry-ui.md)重新排队。starter 需实现 `retryStats` 并启用对应契约测试。
 
 展开课程目录下的[结课通知](../../docs/zh-CN/projects/notices-ui.md)读取个人记录。starter 需实现 `notices` 并启用对应契约测试。

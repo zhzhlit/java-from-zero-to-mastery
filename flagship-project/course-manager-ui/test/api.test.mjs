@@ -147,3 +147,24 @@ async function checkAnswer(t, client) {
 
 test('lesson query encodes text and propagates cancellation', t => checkAnswer(t, api));
 test.skip('starter: implement lesson query', t => checkAnswer(t, starter));
+
+async function checkExplanation(t, client) {
+  const controller = new AbortController();
+  const result = { evidence: { found: false, text: '未找到', source: null }, status: 'NOT_FOUND', explanation: null };
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(result));
+  const send = () => client.explain('  数组 & +#  ', 'current', controller.signal);
+  assert.deepEqual(await send(), result);
+  const [url, init] = fetch.mock.calls[0].arguments;
+  assert.equal(url, '/api/courses/catalog/explanations');
+  assert.equal(init.method, 'POST');
+  assert.equal(init.headers['X-CSRF-TOKEN'], 'current');
+  assert.equal(init.headers['Content-Type'], 'text/plain;charset=UTF-8');
+  assert.equal(init.body, '数组 & +#');
+  controller.abort();
+  assert.equal(init.signal.aborted, true);
+  fetch.mock.mockImplementation(async () => new Response(null, { status: 403 }));
+  await assert.rejects(send(), /会话已失效/);
+}
+
+test('explanation sends plain text with CSRF and supports cancellation', t => checkExplanation(t, api));
+test.skip('starter: implement lesson explanation', t => checkExplanation(t, starter));

@@ -91,6 +91,19 @@ class GatewayTest {
     }
 
     @Test
+    void explanationOnlyAcceptsPostWithoutQuery() throws Exception {
+        String path = "/api/courses/catalog/explanations";
+        var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + gateway.port() + path))
+                .header("Cookie", "JSESSIONID=old").header("X-CSRF-TOKEN", "token")
+                .header("Content-Type", "text/plain")
+                .POST(HttpRequest.BodyPublishers.ofString("数组下标")).build();
+        assertEquals("web POST " + path + " JSESSIONID=old token text/plain 数组下标",
+                client.send(request, HttpResponse.BodyHandlers.ofString()).body());
+        assertEquals(404, send("GET", path, "").statusCode());
+        assertEquals(404, send("POST", path + "?q=test", "").statusCode());
+    }
+
+    @Test
     void webKeepsFormSessionAndRawQuery() throws Exception {
         var login = send("POST", "/api/login", "username=alice&password=a%2Bb");
         assertEquals("web POST /api/login JSESSIONID=old token application/x-www-form-urlencoded username=alice&password=a%2Bb",

@@ -57,7 +57,13 @@ export type LessonAnswer = { text: string } & (
   | { found: false; source: null }
 );
 
+export type LessonExplanation = { evidence: LessonAnswer } & (
+  | { status: 'GENERATED'; explanation: string }
+  | { status: 'NOT_FOUND' | 'BUSY' | 'UNAVAILABLE' | 'DISABLED'; explanation: null }
+);
+
 export interface CourseApi {
+  explain(question: string, csrf: string, signal: AbortSignal): Promise<LessonExplanation>;
   answer(question: string, signal: AbortSignal): Promise<LessonAnswer>;
   notices(signal: AbortSignal): Promise<CompletionNotice[]>;
   session(): Promise<Session>;

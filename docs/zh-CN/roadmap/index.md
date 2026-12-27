@@ -193,6 +193,7 @@ verifiedAt: "2026-06-26"
 106. [主项目实战：工作台学习助手与引用跳转](../projects/lesson-assistant.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3981cd71d763e41cd9b917607257f3f8df230a44)
 107. [主项目实战：课程检索评估](../projects/lesson-evaluation.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/3ba76f2f51f2f068f69cb6d69e9f5f60faa82b37)
 108. [主项目实战：课程向量检索与拒答](../projects/lesson-vectors.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/1274f48680560a01c200783cd41755a43252be45)
-109. [主项目实战：基于讲义的本地模型讲解](../projects/lesson-rag.md)
+109. [主项目实战：基于讲义的本地模型讲解](../projects/lesson-rag.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e29dd3b1ef98374748f487e2ef5784ec5e4a5189)
+110. [主项目实战：工作台讲解与原文核对](../projects/assistant-explanations.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

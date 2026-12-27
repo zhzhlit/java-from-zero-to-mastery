@@ -1,11 +1,11 @@
-import type { CompletionNotice, Course, CourseApi, CoursePage, Detail, LessonAnswer, Progress, ProgressStats, Session } from '../contracts';
+import type { CompletionNotice, Course, CourseApi, CoursePage, Detail, LessonAnswer, LessonExplanation, Progress, ProgressStats, Session } from '../contracts';
 
 const origin = import.meta.env?.COURSE_API_ORIGIN ?? '';
 const courses = '/api/courses';
 const course = (code: string) => `${courses}/${encodeURIComponent(code)}`;
 
 async function request(path: string, init: RequestInit = {}, allowConflict = false) {
-  const timeout = AbortSignal.timeout(5000);
+  const timeout = AbortSignal.timeout(path === explanationPath ? 32000 : 5000);
   const signal = init.signal ? AbortSignal.any([init.signal, timeout]) : timeout;
   const response = await fetch(origin + path, {
     ...init, signal, credentials: origin ? 'include' : 'same-origin',
@@ -28,7 +28,16 @@ async function read<T>(path: string, signal: AbortSignal): Promise<T> {
   return response.json();
 }
 
+const explanationPath = `${courses}/catalog/explanations`;
+
 export const api: CourseApi = {
+  async explain(question, csrf, signal) {
+    const response = await request(explanationPath, {
+      method: 'POST', signal, body: question.trim(),
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8', 'X-CSRF-TOKEN': csrf }
+    });
+    return response.json() as Promise<LessonExplanation>;
+  },
   answer(question, signal) {
     const params = new URLSearchParams({ q: question.trim() });
     return read<LessonAnswer>(`${courses}/catalog/answers?${params}`, signal);
