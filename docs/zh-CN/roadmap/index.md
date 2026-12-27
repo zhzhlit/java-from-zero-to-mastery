@@ -202,6 +202,7 @@ verifiedAt: "2026-06-26"
 工具开发：把前面构建的 JAR 作为输入，交付一个有参数、输出和退出码约定的独立工具。 [配套练习](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/extensions)
 
 112. [命令行工具：检查 JAR 清单](../guide/09-extensions/01-jar-inspector.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/559e12486dcda49d59a7fb7b8e522b95af960d69)
-113. [检查类文件版本与多版本 JAR](../guide/09-extensions/02-jar-release.md)
+113. [检查类文件版本与多版本 JAR](../guide/09-extensions/02-jar-release.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/742da33056334afe36e202d8c1f91bde47c5d056)
+114. [检查 Spring Boot 内嵌依赖](../guide/09-extensions/03-boot-libraries.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

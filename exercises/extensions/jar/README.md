@@ -30,3 +30,15 @@ java -jar "$tool" --release 17 "$tool"
 第二条预期退出码为 3，因为本工具由 Java 21 编译。工具本身仍在 JDK 21 上运行。
 
 完成 starter 的 `ReleaseCheck.check`，只读取目标版本视图中各类文件的前八个字节。解除 `ReleaseCheckTest` 的禁用，验证高版本、预览类、错误文件头和多版本覆盖。检查仅针对外层归档，不保证程序一定能运行。
+
+## Spring Boot 直接依赖
+
+[第 114 课](../../../docs/zh-CN/guide/09-extensions/03-boot-libraries.md)增加可选参数 `--boot-libs`。在仓库根目录构建 Web 后运行：
+
+```bash
+mvn -B -pl flagship-project/course-manager-web/solution -am verify
+app=flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
+java -jar "$tool" --release 21 --boot-libs "$app"
+```
+
+完成 starter 的 `ReleaseCheck.checkBoot` 和 `copy`，启用 `BootLibrariesTest`。只扫描 BOOT-INF/lib 下直属的 .jar 文件，单个复制上限 64 MiB，累计上限 256 MiB。每次只保留一个随机命名的临时文件，并在失败时同样清理。没有直接依赖或读取出错返回 1，版本不兼容返回 3。
