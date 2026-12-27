@@ -42,3 +42,14 @@ java -jar "$tool" --release 21 --boot-libs "$app"
 ```
 
 完成 starter 的 `ReleaseCheck.checkBoot` 和 `copy`，启用 `BootLibrariesTest`。只扫描 BOOT-INF/lib 下直属的 .jar 文件，单个复制上限 64 MiB，累计上限 256 MiB。每次只保留一个随机命名的临时文件，并在失败时同样清理。没有直接依赖或读取出错返回 1，版本不兼容返回 3。
+
+## 打包后验收
+
+[第 115 课](../../../docs/zh-CN/guide/09-extensions/04-jar-cli-review.md)使用 Failsafe 启动实际生成的工具。先完成前面三课，再实现 starter 测试目录下的 `JarInspectorIT.launch` 并解除类上的禁用标记。
+
+```bash
+mvn -B -pl exercises/extensions/jar/starter -am clean verify
+mvn -B -pl exercises/extensions/jar/solution -am clean verify
+```
+
+核对各模块 `target/failsafe-reports` 中的 JarInspectorIT 报告。应运行 3 项且无跳过。仅执行 test 不会验证生成的 JAR。
