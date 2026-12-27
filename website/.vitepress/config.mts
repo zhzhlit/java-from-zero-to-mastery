@@ -277,7 +277,8 @@ const projects = {
     { text: '三服务 Compose 编排', link: '/zh-CN/projects/course-compose' },
     { text: '本地 Kubernetes 部署与配置', link: '/zh-CN/projects/course-kubernetes' },
     { text: '集群部署验收与证据', link: '/zh-CN/projects/kind-review' },
-    { text: '课程原文检索与引用', link: '/zh-CN/projects/lesson-retrieval' }
+    { text: '课程原文检索与引用', link: '/zh-CN/projects/lesson-retrieval' },
+    { text: '工作台学习助手与引用跳转', link: '/zh-CN/projects/lesson-assistant' }
   ]
 }
 

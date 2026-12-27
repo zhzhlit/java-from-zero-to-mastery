@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/projects/lesson-retrieval
+      link: /zh-CN/projects/lesson-assistant
 
 features:
   - title: 学习路线

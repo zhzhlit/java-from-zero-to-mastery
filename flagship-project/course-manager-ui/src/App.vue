@@ -3,6 +3,7 @@ import { ArrowDownAZ, ArrowUpZA, Search, X, BookOpen, Check, ChevronRight, Circl
   from 'lucide-vue-next';
 import { computed, onMounted, onUnmounted, ref } from 'vue';
 import CompletionNotices from './CompletionNotices.vue';
+import LessonAssistant from './LessonAssistant.vue';
 import StatsLine from './StatsLine.vue';
 import type { Course, CourseApi, Detail, Progress, Session } from './contracts';
 
@@ -197,7 +198,10 @@ onUnmounted(() => {
       </nav>
 
       <main class="main" id="main-content">
-        <div class="trail">我的课程 <ChevronRight :size="14" aria-hidden="true" /> <span>课程详情</span></div>
+        <div class="course-tools">
+          <div class="trail">我的课程 <ChevronRight :size="14" aria-hidden="true" /> <span>课程详情</span></div>
+          <LessonAssistant :api="api" @expired="emit('expired')" />
+        </div>
 
         <div v-if="listError || courseError" class="notice" role="alert">
           <CircleAlert :size="21" aria-hidden="true" />

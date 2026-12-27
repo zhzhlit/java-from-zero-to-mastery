@@ -130,3 +130,20 @@ async function checkRetry(t, client) {
 
 test('retry posts one version with CSRF and lets the caller re-read on conflict', t => checkRetry(t, api));
 test.skip('starter: implement statistics retry', t => checkRetry(t, starter));
+
+async function checkAnswer(t, client) {
+  const result = { found: false, text: '未找到', source: null };
+  const fetch = t.mock.method(globalThis, 'fetch', async () => Response.json(result));
+  const controller = new AbortController();
+  assert.deepEqual(await client.answer('  数组 & +#  ', controller.signal), result);
+  const [url, options] = fetch.mock.calls[0].arguments;
+  const address = new URL(url, 'http://localhost');
+  assert.equal(address.pathname, '/api/courses/catalog/answers');
+  assert.deepEqual([...address.searchParams], [['q', '数组 & +#']]);
+  assert.equal(options.cache, 'no-store');
+  controller.abort();
+  assert.equal(options.signal.aborted, true);
+}
+
+test('lesson query encodes text and propagates cancellation', t => checkAnswer(t, api));
+test.skip('starter: implement lesson query', t => checkAnswer(t, starter));

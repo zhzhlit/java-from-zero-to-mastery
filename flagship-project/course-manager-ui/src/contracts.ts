@@ -45,7 +45,20 @@ export interface CompletionNotice {
   notifiedAt: string;
 }
 
+export interface LessonSource {
+  lesson: string;
+  section: string;
+  path: string;
+  line: number;
+}
+
+export type LessonAnswer = { text: string } & (
+  | { found: true; source: LessonSource }
+  | { found: false; source: null }
+);
+
 export interface CourseApi {
+  answer(question: string, signal: AbortSignal): Promise<LessonAnswer>;
   notices(signal: AbortSignal): Promise<CompletionNotice[]>;
   session(): Promise<Session>;
   login(username: string, password: string, csrf: string): Promise<void>;

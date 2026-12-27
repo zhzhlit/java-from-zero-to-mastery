@@ -1,4 +1,4 @@
-import type { CompletionNotice, Course, CourseApi, CoursePage, Detail, Progress, ProgressStats, Session } from '../contracts';
+import type { CompletionNotice, Course, CourseApi, CoursePage, Detail, LessonAnswer, Progress, ProgressStats, Session } from '../contracts';
 
 const origin = import.meta.env?.COURSE_API_ORIGIN ?? '';
 const courses = '/api/courses';
@@ -29,6 +29,10 @@ async function read<T>(path: string, signal: AbortSignal): Promise<T> {
 }
 
 export const api: CourseApi = {
+  answer(question, signal) {
+    const params = new URLSearchParams({ q: question.trim() });
+    return read<LessonAnswer>(`${courses}/catalog/answers?${params}`, signal);
+  },
   async session() {
     const response = await request('/api/session', { cache: 'no-store' });
     return response.json() as Promise<Session>;
