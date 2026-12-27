@@ -16,3 +16,13 @@ java -cp exercises/extensions/data/solution/target/classes io.github.javamastery
 ```bash
 mvn -B -pl exercises/extensions/data/starter -am clean verify
 ```
+
+## 学习日报
+
+[第 117 课](../../../docs/zh-CN/guide/09-extensions/06-daily-learning.md)沿用上面的构建结果和样例，按指定业务时区统计：
+
+```bash
+java -cp exercises/extensions/data/solution/target/classes io.github.javamastery.exercises.data.DailyLearning Asia/Shanghai < exercises/extensions/data/events.tsv
+```
+
+完成 starter 的 DailyLearning.summarize，解除 DailyLearningTest 禁用。先按事件编号去重，再按日期和课程排序。相同编号、不同内容必须报错，不得静默覆盖。
