@@ -35,4 +35,6 @@ mvn -B -pl flagship-project/course-manager-web/solution -Dtest=LessonEvaluationT
 
 ## 人工复核记录
 
+可用[学习助手复核工具](./assistant-review.md)导出同一题库的逐题记录。
+
 当前六题均待人工复核。逐题在工作台查看回答并打开原文，记录版本、问题、是否切题、引用能否支持结论、复核人和日期。尤其注意“局部变量”：如果读者想知道定义，仅给出调试步骤就不够，即使关键词全部命中。只使用公开样例，不录入真实学员信息。

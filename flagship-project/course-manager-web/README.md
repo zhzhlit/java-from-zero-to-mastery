@@ -12,6 +12,8 @@
 
 [基于讲义的本地模型讲解](../../docs/zh-CN/projects/lesson-rag.md)：双账号模式下 `POST /api/courses/catalog/explanations` 需要会话与 CSRF 令牌，模型默认关闭。starter 补齐 `LessonExplanation.generate` 后启用 `LessonExplanationTest`。
 
+[学习助手复核记录与统计](../../docs/zh-CN/projects/assistant-review.md)：复用六道标准题，在测试目录的 `AssistantReview.summarize` 分别统计原文和模型讲解。starter 完成后启用 `AssistantReviewTest`。
+
 根目录执行（Java 21）：
 
 ```bash
