@@ -84,6 +84,13 @@ class GatewayTest {
     }
 
     @Test
+    void lessonQuestionKeepsEncodedQueryAndUsesWeb() throws Exception {
+        String path = "/api/courses/catalog/answers?q=%E6%95%B0%E7%BB%84";
+        assertTrue(send("GET", path, "").body().startsWith("web GET " + path + " "));
+        assertEquals(404, send("POST", path, "").statusCode());
+    }
+
+    @Test
     void webKeepsFormSessionAndRawQuery() throws Exception {
         var login = send("POST", "/api/login", "username=alice&password=a%2Bb");
         assertEquals("web POST /api/login JSESSIONID=old token application/x-www-form-urlencoded username=alice&password=a%2Bb",

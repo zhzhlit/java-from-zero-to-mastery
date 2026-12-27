@@ -8,4 +8,18 @@
         <version>0.8.15-SNAPSHOT</version>
     </parent>
     <artifactId>course-manager-web-solution</artifactId>
+    <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.basedir}/../../../docs/zh-CN/guide/01-getting-started</directory>
+                <targetPath>lessons</targetPath>
+                <includes>
+                    <include>0?-*.md</include>
+                </includes>
+            </resource>
+        </resources>
+    </build>
 </project>

@@ -9,6 +9,7 @@
 | GET /api/catalog/courses/{code} | 目录 18081，去掉 /api 前缀，只读公开快照 |
 | GET /api/courses、/api/courses/{code} | Web 8080，保留原详情缓存或远程降级策略 |
 | GET /api/courses/catalog/pages、/api/courses/catalog/notices | Web，保留分页查询参数，通知仍按会话隔离 |
+| GET /api/courses/catalog/answers | Web，保留课程检索参数 q |
 | GET /api/session，POST /api/login、/api/logout | Web，保留表单、会话 Cookie 和 CSRF 令牌 |
 | GET /api/courses/{code}/progress、/api/courses/{code}/stats | Web，查询个人学习进度和统计 |
 | PUT /api/courses/{code}/lessons/{id}/progress | Web，原样传递 JSON |

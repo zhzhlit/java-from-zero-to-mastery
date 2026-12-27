@@ -4,6 +4,8 @@
 
 [课程搜索压测基线](../../docs/zh-CN/projects/catalog-baseline.md)使用独立内存库。脚本和响应校验练习见 [benchmark](./benchmark/README.md)。[索引排序与性能对比](../../docs/zh-CN/projects/search-sort.md)介绍升序分页优化，starter 实现 `CourseSearch` 后启用 `CourseSearchTest`。
 
+[课程原文检索与引用](../../docs/zh-CN/projects/lesson-retrieval.md)：`GET /api/courses/catalog/answers?q=数组下标` 查询随包发布的八篇入门讲义。starter 补齐 `LessonAnswers.answer` 后启用 `LessonAnswersTest`。
+
 根目录执行（Java 21）：
 
 ```bash

@@ -16,6 +16,7 @@ record Route(boolean catalog, String path) {
         }
         boolean allowed = switch (method) {
             case "GET" -> path.equals("/api/courses/catalog/pages")
+                    || path.equals("/api/courses/catalog/answers")
                     || query == null && (path.equals("/api/session") || path.equals("/api/courses")
                     || path.equals("/api/courses/catalog/notices") || path.matches(COURSE + "(/progress|/stats)?"));
             case "POST" -> path.matches(COURSE + "/stats/retry")
