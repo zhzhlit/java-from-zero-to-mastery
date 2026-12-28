@@ -36,11 +36,12 @@ public final class DailyLearning {
             this.zone = zone;
         }
 
-        void read(BufferedReader input, String prefix) throws IOException {
+        EventImport.Totals read(BufferedReader input, String prefix) throws IOException {
             var totals = EventImport.read(input, this::add, bad ->
                     System.err.println(prefix + "line=" + bad.line() + " reason=" + bad.reason()));
             accepted += totals.accepted();
             rejected += totals.rejected();
+            return totals;
         }
 
         private void add(EventImport.Event event) {

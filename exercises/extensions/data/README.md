@@ -48,3 +48,14 @@ java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.
 ```
 
 starter 将 DailyLearning.summarize 的去重和分组状态提取到批次对象，再实现 BatchReplay.run，启用 BatchReplayTest。要求每份输入独立校验表头，跨文件去重，全部读取成功后发布一次。
+
+## 批次清单
+
+[第 120 课](../../../docs/zh-CN/guide/09-extensions/09-batch-manifest.md)使用 [batch.tsv](batch.tsv) 指定文件、数据行数和每份文件允许的坏行上限。在仓库根目录运行：
+
+```bash
+module=exercises/extensions/data
+java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.BatchManifest Asia/Shanghai "$module/solution/target/daily.tsv" "$module/batch.tsv"
+```
+
+在 starter 中实现 BatchManifest.run，复用上一课批次状态，保留 EventImport.read 返回的单文件计数。全部规则通过后才发布。解除 BatchManifestTest 禁用，运行模块验证。

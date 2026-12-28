@@ -10,23 +10,25 @@ import java.util.List;
 public final class BatchReplay {
     static DailyLearning.Report run(ZoneId zone, Path destination, List<Path> sources) throws IOException {
         var batch = new DailyLearning.Batch(zone);
-        for (Path source : sources) {
-            try {
-                if (Files.exists(destination) && Files.isSameFile(source, destination)) {
-                    throw new IllegalArgumentException("Output matches input");
-                }
-                try (var input = Files.newBufferedReader(source)) {
-                    batch.read(input, "file=" + source + " ");
-                }
-            } catch (IOException failure) {
-                throw new IOException(source + ": " + failure.getMessage(), failure);
-            } catch (IllegalArgumentException conflict) {
-                throw new IllegalArgumentException(source + ": " + conflict.getMessage(), conflict);
-            }
-        }
+        for (Path source : sources) readSource(batch, source, destination);
         var report = batch.report();
         DailyLearning.publish(report, destination);
         return report;
+    }
+
+    static EventImport.Totals readSource(DailyLearning.Batch batch, Path source, Path destination) throws IOException {
+        try {
+            if (Files.exists(destination) && Files.isSameFile(source, destination)) {
+                throw new IllegalArgumentException("Output matches input");
+            }
+            try (var input = Files.newBufferedReader(source)) {
+                return batch.read(input, "file=" + source + " ");
+            }
+        } catch (IOException failure) {
+            throw new IOException(source + ": " + failure.getMessage(), failure);
+        } catch (IllegalArgumentException conflict) {
+            throw new IllegalArgumentException(source + ": " + conflict.getMessage(), conflict);
+        }
     }
 
     public static void main(String[] args) throws IOException {

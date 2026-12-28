@@ -211,6 +211,7 @@ verifiedAt: "2026-06-26"
 116. [学习事件导入与坏行隔离](../guide/09-extensions/05-event-ingestion.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/44c5fb8f23f6c3534eeca64c608d2d29163126c0)
 117. [事件去重与学习日报](../guide/09-extensions/06-daily-learning.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/1f8324e9474c2306c698b9bbdb6f2154d44eb0e8)
 118. [学习日报的原子发布](../guide/09-extensions/07-report-publication.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e54b21d380108151fc58e7f89ace661c2b1b9d60)
-119. [迟到事件与多文件重算](../guide/09-extensions/08-batch-replay.md)
+119. [迟到事件与多文件重算](../guide/09-extensions/08-batch-replay.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/df6d4fe8b09095634c737b64831cc949156b11ea)
+120. [批次清单与数据质量校验](../guide/09-extensions/09-batch-manifest.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

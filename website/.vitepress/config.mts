@@ -256,7 +256,8 @@ const advanced = [
       { text: '学习事件导入与坏行隔离', link: '/zh-CN/guide/09-extensions/05-event-ingestion' },
       { text: '事件去重与学习日报', link: '/zh-CN/guide/09-extensions/06-daily-learning' },
       { text: '学习日报的原子发布', link: '/zh-CN/guide/09-extensions/07-report-publication' },
-      { text: '迟到事件与多文件重算', link: '/zh-CN/guide/09-extensions/08-batch-replay' }
+      { text: '迟到事件与多文件重算', link: '/zh-CN/guide/09-extensions/08-batch-replay' },
+      { text: '批次清单与数据质量校验', link: '/zh-CN/guide/09-extensions/09-batch-manifest' }
     ]
   }
 ]
