@@ -59,3 +59,14 @@ java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.
 ```
 
 在 starter 中实现 BatchManifest.run，复用上一课批次状态，保留 EventImport.read 返回的单文件计数。全部规则通过后才发布。解除 BatchManifestTest 禁用，运行模块验证。
+
+## 发布前对账
+
+[第 121 课](../../../docs/zh-CN/guide/09-extensions/10-report-reconciliation.md)给 BatchManifest 增加可选的第四个参数 [control.tsv](control.tsv)。示例按上海日期独立列出两门课的预期事件数和分钟数。
+
+```bash
+module=exercises/extensions/data
+java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.BatchManifest Asia/Shanghai "$module/solution/target/daily.tsv" "$module/batch.tsv" "$module/control.tsv"
+```
+
+starter 在四参数 run 中完成上一课的清单检查，提供对账文件时在 publish 前调用 Reconciliation.verify。实现逐项匹配，解除 ReconciliationTest 禁用。

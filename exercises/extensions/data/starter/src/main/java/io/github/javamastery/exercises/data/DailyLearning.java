@@ -15,6 +15,7 @@ import java.util.List;
 import java.util.TreeMap;
 
 public final class DailyLearning {
+    static final String HEADER = "day\tcourse_code\tevents\tminutes";
     record Key(LocalDate day, String course) {}
     record Row(Key key, long events, long minutes) {}
     record Report(List<Row> rows, long duplicates, long rejected) {}
@@ -24,7 +25,7 @@ public final class DailyLearning {
     }
 
     private static void write(Report report, Appendable output) throws IOException {
-        output.append("day\tcourse_code\tevents\tminutes\n");
+        output.append(HEADER).append('\n');
         for (var row : report.rows()) {
             output.append(row.key().day() + "\t" + row.key().course() + "\t" + row.events() + "\t" + row.minutes() + "\n");
         }
