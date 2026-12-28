@@ -37,3 +37,14 @@ java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.
 ```
 
 在 starter 实现 DailyLearning.publish，解除 ReportPublicationTest 的禁用。要求非空日报写入同目录临时文件，关闭成功后原子替换，失败时清理临时文件并保留原异常。目标目录需已存在，输入和输出使用不同文件。
+
+## 多文件重算
+
+[第 119 课](../../../docs/zh-CN/guide/09-extensions/08-batch-replay.md)把 [late.tsv](late.tsv) 的迟到事件并入原批次。每次都提供完整输入集，不能只传增量：
+
+```bash
+module=exercises/extensions/data
+java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.BatchReplay Asia/Shanghai "$module/solution/target/daily.tsv" "$module/events.tsv" "$module/late.tsv"
+```
+
+starter 将 DailyLearning.summarize 的去重和分组状态提取到批次对象，再实现 BatchReplay.run，启用 BatchReplayTest。要求每份输入独立校验表头，跨文件去重，全部读取成功后发布一次。

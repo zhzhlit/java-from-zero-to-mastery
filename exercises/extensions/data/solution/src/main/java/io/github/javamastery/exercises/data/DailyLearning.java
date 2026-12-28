@@ -20,9 +20,30 @@ public final class DailyLearning {
     record Report(List<Row> rows, long duplicates, long rejected) {}
 
     static Report summarize(BufferedReader input, ZoneId zone) throws IOException {
-        var seen = new HashMap<String, EventImport.Event>();
-        var groups = new TreeMap<Key, Row>(Comparator.comparing(Key::day).thenComparing(Key::course));
-        var totals = EventImport.read(input, event -> {
+        var batch = new Batch(zone);
+        batch.read(input, "");
+        return batch.report();
+    }
+
+    static final class Batch {
+        private final ZoneId zone;
+        private final HashMap<String, EventImport.Event> seen = new HashMap<>();
+        private final TreeMap<Key, Row> groups = new TreeMap<>(Comparator.comparing(Key::day).thenComparing(Key::course));
+        private long accepted;
+        private long rejected;
+
+        Batch(ZoneId zone) {
+            this.zone = zone;
+        }
+
+        void read(BufferedReader input, String prefix) throws IOException {
+            var totals = EventImport.read(input, this::add, bad ->
+                    System.err.println(prefix + "line=" + bad.line() + " reason=" + bad.reason()));
+            accepted += totals.accepted();
+            rejected += totals.rejected();
+        }
+
+        private void add(EventImport.Event event) {
             var previous = seen.putIfAbsent(event.id(), event);
             if (previous != null) {
                 if (!previous.equals(event)) throw new IllegalArgumentException("Conflicting event ID: " + event.id());
@@ -31,8 +52,11 @@ public final class DailyLearning {
             var key = new Key(event.occurredAt().atZone(zone).toLocalDate(), event.course());
             groups.merge(key, new Row(key, 1, event.minutes()),
                     (a, b) -> new Row(key, a.events() + b.events(), a.minutes() + b.minutes()));
-        }, bad -> System.err.println("line=" + bad.line() + " reason=" + bad.reason()));
-        return new Report(List.copyOf(groups.values()), totals.accepted() - seen.size(), totals.rejected());
+        }
+
+        Report report() {
+            return new Report(List.copyOf(groups.values()), accepted - seen.size(), rejected);
+        }
     }
 
     private static void write(Report report, Appendable output) throws IOException {
