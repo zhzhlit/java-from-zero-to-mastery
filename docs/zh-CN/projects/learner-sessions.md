@@ -7,7 +7,7 @@
 在仓库根目录用 Bash 启动后端。按提示输入两个不同的非空练习密码，不要使用真实账号密码。
 
 ```bash
-mvn -B -pl flagship-project/course-manager-web -am verify
+mvn -B -pl flagship-project/course-manager-web/solution -am verify
 read -rs -p 'alice: ' COURSE_ALICE_PASSWORD
 echo
 read -rs -p 'bob: ' COURSE_BOB_PASSWORD

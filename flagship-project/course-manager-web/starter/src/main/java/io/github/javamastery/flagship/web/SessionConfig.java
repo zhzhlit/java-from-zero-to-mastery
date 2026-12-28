@@ -1,5 +1,6 @@
 package io.github.javamastery.flagship.web;
 
+import jakarta.servlet.DispatcherType;
 import java.security.Principal;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -45,7 +46,10 @@ class SessionConfig {
                     .build();
         }
         return http.authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/session", "/api/courses", "/api/courses/*", "/api/courses/catalog/pages").permitAll()
+                        // Preserve the original failure status without exposing direct requests to /error.
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                        .requestMatchers("/api/session", "/api/courses", "/api/courses/*",
+                                "/api/courses/catalog/pages", "/api/courses/catalog/answers").permitAll()
                         .anyRequest().authenticated())
                 .requestCache(cache -> cache.disable())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint((req, res, ex) -> res.setStatus(401)))

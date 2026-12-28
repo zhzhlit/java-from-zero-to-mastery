@@ -25,11 +25,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/courses")
 class CourseController {
     private final CourseService courses;
-    private final CourseDetailCache details;
+    private final CatalogClient details;
     private final CourseSearch search;
     private final ProgressStats stats;
 
-    CourseController(CourseService courses, CourseDetailCache details, CourseSearch search, ProgressStats stats) {
+    CourseController(CourseService courses, CatalogClient details, CourseSearch search, ProgressStats stats) {
         this.stats = stats;
         this.search = search;
         this.details = details;
@@ -56,8 +56,11 @@ class CourseController {
     }
 
     @GetMapping("/{code}")
-    CourseData.Detail detail(@PathVariable("code") String code) {
-        return details.find(code);
+    ResponseEntity<CourseData.Detail> detail(@PathVariable("code") String code) {
+        var result = details.find(code);
+        var response = ResponseEntity.ok();
+        if (result.degraded()) response.header("X-Catalog-Source", "local-fallback").header("Cache-Control", "no-store");
+        return response.body(result.detail());
     }
 
     @GetMapping("/{code}/progress")

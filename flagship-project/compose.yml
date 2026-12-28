@@ -1,0 +1,36 @@
+x-runtime: &runtime
+  read_only: true
+  tmpfs:
+    - /tmp:size=64m
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 512m
+  cpus: 1
+  pids_limit: 128
+
+services:
+  catalog:
+    <<: *runtime
+    build: ./catalog-service/solution
+    environment:
+      SERVER_PORT: "18081"
+  web:
+    <<: *runtime
+    build: ./course-manager-web/solution
+    environment:
+      COURSE_CATALOG_HOST: catalog
+      COURSE_CATALOG_PORT: "18081"
+    volumes:
+      - progress:/data
+    depends_on: [catalog]
+  gateway:
+    <<: *runtime
+    build: ./course-gateway/solution
+    environment:
+      JAVA_TOOL_OPTIONS: "-Dweb.host=web -Dcatalog.host=catalog"
+    ports:
+      - "127.0.0.1:${COURSE_GATEWAY_PORT:-18080}:18080"
+    depends_on: [web, catalog]
+
+volumes:
+  progress:

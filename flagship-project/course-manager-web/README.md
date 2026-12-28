@@ -4,14 +4,28 @@
 
 [课程搜索压测基线](../../docs/zh-CN/projects/catalog-baseline.md)使用独立内存库。脚本和响应校验练习见 [benchmark](./benchmark/README.md)。[索引排序与性能对比](../../docs/zh-CN/projects/search-sort.md)介绍升序分页优化，starter 实现 `CourseSearch` 后启用 `CourseSearchTest`。
 
+[课程原文检索与引用](../../docs/zh-CN/projects/lesson-retrieval.md)：`GET /api/courses/catalog/answers?q=数组下标` 查询随包发布的八篇入门讲义。starter 补齐 `LessonAnswers.answer` 后启用 `LessonAnswersTest`。
+
+[课程检索评估](../../docs/zh-CN/projects/lesson-evaluation.md)：在测试目录补齐 `LessonEvaluation.score`，启用 `LessonEvaluationTest`，分别核对答案要点和引用。
+
+[课程向量检索与拒答](../../docs/zh-CN/projects/lesson-vectors.md)：短语未命中时，用本地向量召回候选并验证词项覆盖。starter 完成 `LessonVectors` 并接入 `LessonAnswers` 后启用 `LessonVectorsTest`。
+
+[基于讲义的本地模型讲解](../../docs/zh-CN/projects/lesson-rag.md)：双账号模式下 `POST /api/courses/catalog/explanations` 需要会话与 CSRF 令牌，模型默认关闭。starter 补齐 `LessonExplanation.generate` 后启用 `LessonExplanationTest`。
+
+[学习助手复核记录与统计](../../docs/zh-CN/projects/assistant-review.md)：复用六道标准题，在测试目录的 `AssistantReview.summarize` 分别统计原文和模型讲解。starter 完成后启用 `AssistantReviewTest`。
+
 根目录执行（Java 21）：
 
 ```bash
-mvn -B -pl flagship-project/course-manager-web -am verify
+mvn -B -pl flagship-project/course-manager-web/solution -am verify
 java -jar flagship-project/course-manager-web/solution/target/course-manager-web-solution-0.8.15-SNAPSHOT-exec.jar
 ```
 
 服务默认监听 `127.0.0.1:8080`。8080 被占用时，可追加 `--server.port=18080` 并替换下列端口。H2 数据保存在启动目录的 `.course-manager/solution.mv.db`，同一目录重启会保留记录；starter 使用独立文件。停止服务用 Ctrl+C，勿同时打开同一 H2 文件。
+
+可选[只读目录服务](../catalog-service/README.md)：追加 `--course.catalog.port=18081` 时公开详情改用远程快照，绕过本地详情缓存。默认端口 0 保留单体路径。
+
+[目录调用超时、重试与降级](../../docs/zh-CN/projects/catalog-resilience.md)：远程等待预算 `--course.catalog.budget-ms=2000`，503 最多重试一次。`--course.catalog.fallback=true` 允许暂时不可用时返回本地详情，响应标记 `X-Catalog-Source: local-fallback`，默认关闭。
 
 下列命令默认使用单人模式。双账号模式需设置两个密码并启用 `--course.login.enabled=true`，详见[登录与个人进度](../../docs/zh-CN/projects/learner-sessions.md)。该模式下读取进度需要登录，写入还需要 CSRF 令牌。
 
@@ -20,6 +34,8 @@ java -jar flagship-project/course-manager-web/solution/target/course-manager-web
 可选[Redis Streams 统计消费](../../docs/zh-CN/projects/stats-stream.md)使用独立的本机实例，启动参数 `--course.stats.stream-port=16390`。默认端口配置为 0，仍直接处理 H2 任务。starter 补齐 `StatsStream.run` 和 `ProgressStats.consume`。
 
 可选[Redis 课程详情缓存](../../docs/zh-CN/projects/course-detail-cache.md)默认关闭。使用专用本机实例时添加 `--course.cache.enabled=true --course.cache.port=16389`，详情缓存 60 秒；个人进度不缓存。starter 需补齐 `CourseDetailCache.find` 并启用对应练习测试。
+
+[缓存击穿保护](../../docs/zh-CN/projects/cache-singleflight.md)：启用缓存后，同一实例内同一课程的并发查询共享正在进行的加载。使用 `CourseDetailCacheTest` 验证失败传播与重试。
 
 | 方法与路径 | 结果 |
 | --- | --- |

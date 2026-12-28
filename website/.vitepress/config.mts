@@ -245,6 +245,23 @@ const advanced = [
       { text: '数据库扩展、收缩与应用回滚', link: '/zh-CN/guide/08-microservices-cloud-native/19-schema-rollout' },
       { text: '微服务与云原生综合复盘', link: '/zh-CN/guide/08-microservices-cloud-native/20-cloud-native-review' }
     ]
+  },
+  {
+    text: '扩展方向',
+    items: [
+      { text: '命令行工具：检查 JAR 清单', link: '/zh-CN/guide/09-extensions/01-jar-inspector' },
+      { text: '检查类文件版本与多版本 JAR', link: '/zh-CN/guide/09-extensions/02-jar-release' },
+      { text: '检查 Spring Boot 内嵌依赖', link: '/zh-CN/guide/09-extensions/03-boot-libraries' },
+      { text: '命令行工具交付验收', link: '/zh-CN/guide/09-extensions/04-jar-cli-review' },
+      { text: '学习事件导入与坏行隔离', link: '/zh-CN/guide/09-extensions/05-event-ingestion' },
+      { text: '事件去重与学习日报', link: '/zh-CN/guide/09-extensions/06-daily-learning' },
+      { text: '学习日报的原子发布', link: '/zh-CN/guide/09-extensions/07-report-publication' },
+      { text: '迟到事件与多文件重算', link: '/zh-CN/guide/09-extensions/08-batch-replay' },
+      { text: '批次清单与数据质量校验', link: '/zh-CN/guide/09-extensions/09-batch-manifest' },
+      { text: '学习日报逐项对账', link: '/zh-CN/guide/09-extensions/10-report-reconciliation' },
+      { text: '数据工程综合验收', link: '/zh-CN/guide/09-extensions/11-data-review' },
+      { text: '课程报名的端口与适配器', link: '/zh-CN/guide/09-extensions/12-enrollment-ports' }
+    ]
   }
 ]
 
@@ -267,7 +284,23 @@ const projects = {
     { text: '工作台统计重试', link: '/zh-CN/projects/retry-ui' },
     { text: 'Redis Streams 统计消费', link: '/zh-CN/projects/stats-stream' },
     { text: '课程搜索压测基线', link: '/zh-CN/projects/catalog-baseline' },
-    { text: 'Lucene 索引排序与性能对比', link: '/zh-CN/projects/search-sort' }
+    { text: 'Lucene 索引排序与性能对比', link: '/zh-CN/projects/search-sort' },
+    { text: '课程详情缓存击穿保护', link: '/zh-CN/projects/cache-singleflight' },
+    { text: '拆出只读课程目录服务', link: '/zh-CN/projects/catalog-service' },
+    { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' },
+    { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' },
+    { text: '微服务拆分复盘', link: '/zh-CN/projects/service-review' },
+    { text: '目录服务容器化与健康探针', link: '/zh-CN/projects/catalog-image' },
+    { text: '三服务 Compose 编排', link: '/zh-CN/projects/course-compose' },
+    { text: '本地 Kubernetes 部署与配置', link: '/zh-CN/projects/course-kubernetes' },
+    { text: '集群部署验收与证据', link: '/zh-CN/projects/kind-review' },
+    { text: '课程原文检索与引用', link: '/zh-CN/projects/lesson-retrieval' },
+    { text: '工作台学习助手与引用跳转', link: '/zh-CN/projects/lesson-assistant' },
+    { text: '课程检索评估', link: '/zh-CN/projects/lesson-evaluation' },
+    { text: '课程向量检索与拒答', link: '/zh-CN/projects/lesson-vectors' },
+    { text: '基于讲义的本地模型讲解', link: '/zh-CN/projects/lesson-rag' },
+    { text: '工作台讲解与原文核对', link: '/zh-CN/projects/assistant-explanations' },
+    { text: '学习助手复核记录与统计', link: '/zh-CN/projects/assistant-review' }
   ]
 }
 
@@ -339,6 +372,7 @@ export default defineConfig({
           { text: '中间件与分布式', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/middleware' },
           { text: 'Java 高级', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/advanced' },
           { text: '微服务与云原生', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/cloud' },
+          { text: '扩展方向', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/extensions' },
           { text: 'CI 工程', link: 'https://github.com/zhzhlit/java-from-zero-to-mastery/tree/main/exercises/ci' }
         ]
       },

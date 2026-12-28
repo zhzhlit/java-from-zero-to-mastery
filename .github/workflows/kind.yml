@@ -1,0 +1,54 @@
+name: Verify course cluster
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'flagship-project/**'
+      - '.github/workflows/kind.yml'
+      - 'pom.xml'
+
+permissions:
+  contents: read
+
+jobs:
+  kind:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test review rules
+        run: node --test flagship-project/k8s/*/review.test.mjs
+      - name: Build services
+        run: mvn -B -pl flagship-project/catalog-service/solution,flagship-project/course-manager-web/solution,flagship-project/course-gateway/solution -am clean verify
+      - name: Create isolated cluster
+        run: |
+          kubectl version --client
+          go install sigs.k8s.io/kind@v0.27.0
+          export PATH="$(go env GOPATH)/bin:$PATH"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          kind create cluster --name course-lab --wait 120s
+      - name: Load images and deploy
+        run: bash flagship-project/k8s/deploy-kind.sh solution
+      - name: Verify live routes and capture evidence
+        run: bash flagship-project/k8s/verify-kind.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: course-cluster-${{ github.sha }}-${{ github.run_attempt }}
+          path: flagship-project/k8s/target/review.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Inspect failed rollout
+        if: failure()
+        run: kubectl --context kind-course-lab -n course-lab get pods,services,pvc
+      - name: Remove runner cluster
+        if: always()
+        run: kind delete cluster --name course-lab
