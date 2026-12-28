@@ -70,3 +70,15 @@ java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.
 ```
 
 starter 在四参数 run 中完成上一课的清单检查，提供对账文件时在 publish 前调用 Reconciliation.verify。实现逐项匹配，解除 ReconciliationTest 禁用。
+
+## 综合验收
+
+[第 122 课](../../../docs/zh-CN/guide/09-extensions/11-data-review.md)将 BatchManifest 打包为可执行 JAR，验证文件截断、对账失败和恢复重跑。
+
+```bash
+module=exercises/extensions/data
+mvn -B -pl "$module/solution" -am clean verify
+java -jar "$module/solution/target/learning-events-solution-0.8.15-SNAPSHOT.jar" Asia/Shanghai "$module/solution/target/daily.tsv" "$module/batch.tsv" "$module/control.tsv"
+```
+
+完成前面各课后，在 starter 的 BatchPipelineIT.assertPublished 中启动子进程，核对退出码、重复与拒绝计数、完整日报行。解除禁用并执行 starter 的 clean verify，在 target/failsafe-reports 核对两项集成测试结果。
