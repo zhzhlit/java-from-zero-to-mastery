@@ -4,6 +4,9 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Comparator;
@@ -20,15 +23,29 @@ public final class DailyLearning {
         throw new UnsupportedOperationException("Deduplicate events and group by business date and course");
     }
 
+    private static void write(Report report, Appendable output) throws IOException {
+        output.append("day\tcourse_code\tevents\tminutes\n");
+        for (var row : report.rows()) {
+            output.append(row.key().day() + "\t" + row.key().course() + "\t" + row.events() + "\t" + row.minutes() + "\n");
+        }
+    }
+
+    static void publish(Report report, Path destination) throws IOException {
+        throw new UnsupportedOperationException("Publish a nonempty report atomically and clean up on failure");
+    }
+
     public static void main(String[] args) throws IOException {
-        if (args.length != 1) throw new IllegalArgumentException("Expected one business time zone");
+        if (args.length < 1 || args.length > 2 || (args.length == 2 && args[1].isBlank())) {
+            throw new IllegalArgumentException("Expected a business time zone and optional output file");
+        }
         var input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8.newDecoder()));
         var report = summarize(input, ZoneId.of(args[0]));
-        System.out.println("day\tcourse_code\tevents\tminutes");
-        for (var row : report.rows()) {
-            System.out.println(row.key().day() + "\t" + row.key().course() + "\t" + row.events() + "\t" + row.minutes());
+        if (args.length == 2) {
+            publish(report, Path.of(args[1]));
+        } else {
+            write(report, System.out);
+            if (System.out.checkError()) throw new IOException("Cannot write daily report");
         }
-        if (System.out.checkError()) throw new IOException("Cannot write daily report");
         System.err.println("duplicates=" + report.duplicates() + " rejected=" + report.rejected());
     }
 }

@@ -26,3 +26,14 @@ java -cp exercises/extensions/data/solution/target/classes io.github.javamastery
 ```
 
 完成 starter 的 DailyLearning.summarize，解除 DailyLearningTest 禁用。先按事件编号去重，再按日期和课程排序。相同编号、不同内容必须报错，不得静默覆盖。
+
+## 日报文件发布
+
+[第 118 课](../../../docs/zh-CN/guide/09-extensions/07-report-publication.md)在时区后增加可选的目标文件参数。沿用前面的构建结果：
+
+```bash
+module=exercises/extensions/data
+java -cp "$module/solution/target/classes" io.github.javamastery.exercises.data.DailyLearning Asia/Shanghai "$module/solution/target/daily.tsv" < "$module/events.tsv"
+```
+
+在 starter 实现 DailyLearning.publish，解除 ReportPublicationTest 的禁用。要求非空日报写入同目录临时文件，关闭成功后原子替换，失败时清理临时文件并保留原异常。目标目录需已存在，输入和输出使用不同文件。

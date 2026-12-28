@@ -209,6 +209,7 @@ verifiedAt: "2026-06-26"
 数据工程：从合成学习事件出发，建立输入契约并验证数据质量。
 
 116. [学习事件导入与坏行隔离](../guide/09-extensions/05-event-ingestion.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/44c5fb8f23f6c3534eeca64c608d2d29163126c0)
-117. [事件去重与学习日报](../guide/09-extensions/06-daily-learning.md)
+117. [事件去重与学习日报](../guide/09-extensions/06-daily-learning.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/1f8324e9474c2306c698b9bbdb6f2154d44eb0e8)
+118. [学习日报的原子发布](../guide/09-extensions/07-report-publication.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
