@@ -11,5 +11,6 @@
     <modules>
         <module>jar</module>
         <module>data</module>
+        <module>architecture</module>
     </modules>
 </project>

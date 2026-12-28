@@ -214,6 +214,10 @@ verifiedAt: "2026-06-26"
 119. [迟到事件与多文件重算](../guide/09-extensions/08-batch-replay.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/df6d4fe8b09095634c737b64831cc949156b11ea)
 120. [批次清单与数据质量校验](../guide/09-extensions/09-batch-manifest.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/91091235b16e72d917f0393953750d968a8d391b)
 121. [学习日报逐项对账](../guide/09-extensions/10-report-reconciliation.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/51ee18d66dbbd20ed6a0201b0d1343638a8d2a7c)
-122. [数据工程综合验收](../guide/09-extensions/11-data-review.md)
+122. [数据工程综合验收](../guide/09-extensions/11-data-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/9720d7dcd38a23d277141a20668f348452ab7a92)
+
+架构设计：用同一个报名用例验证不同存储实现的行为。
+
+123. [课程报名的端口与适配器](../guide/09-extensions/12-enrollment-ports.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

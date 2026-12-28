@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/11-data-review
+      link: /zh-CN/guide/09-extensions/12-enrollment-ports
 
 features:
   - title: 学习路线
@@ -51,6 +51,6 @@ features:
     details: 串联 CI 门禁、蓝绿发布和回滚验证，用可复现的结果区分失败、回滚与恢复。
     link: /zh-CN/guide/08-microservices-cloud-native/01-service-health-probes
   - title: 扩展方向
-    details: 用 Java 21 检查构建产物，或从学习事件导入开始练习数据工程。
+    details: 检查 JAR 构建产物、处理学习事件，或设计可替换存储的报名服务。
     link: /zh-CN/guide/09-extensions/01-jar-inspector
 ---
