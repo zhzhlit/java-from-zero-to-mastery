@@ -69,6 +69,51 @@ class ReactorLookupTest {
         assertThrows(IOException.class, () -> ReactorLookup.find(repository, "root"));
     }
 
+    @Test
+    void pairsBothSidesFromOneMatchAndUsesPathsForRepeatedArtifactIds() throws IOException {
+        pom(work, "<artifactId>root</artifactId><modules><module>topic</module><module>other</module></modules>");
+        exercise("topic", "shared-name", "topic-solution");
+        pom(work.resolve("other"), "<groupId>another.group</groupId><artifactId>shared-name</artifactId>");
+
+        var result = run("--pair", work.toString(), "topic-solution");
+
+        assertEquals(0, result.code(), result.stderr());
+        String starter = Path.of("topic", "starter").toString();
+        String solution = Path.of("topic", "solution").toString();
+        assertEquals(List.of("starter\t" + starter + "\t" + starter,
+                "solution\t:topic-solution\t" + solution), result.stdout().lines().toList());
+        assertEquals("", result.stderr());
+    }
+
+    @Test
+    void rejectsAmbiguousTopicsAndDoesNotPairAnUndeclaredSibling() throws IOException {
+        pom(work, """
+                <artifactId>root</artifactId>
+                <modules><module>network-basics</module><module>network-review</module><module>partial</module></modules>
+                """);
+        exercise("network-basics", "network-basic-starter", "network-basic-solution");
+        exercise("network-review", "network-review-starter", "network-review-solution");
+        var partial = work.resolve("partial");
+        pom(partial, "<artifactId>partial</artifactId><modules><module>starter</module></modules>");
+        pom(partial.resolve("starter"), "<artifactId>partial-starter</artifactId>");
+        pom(partial.resolve("solution"), "<artifactId>partial-solution</artifactId>");
+
+        var ambiguous = run("--pair", work.toString(), "network");
+        assertEquals(5, ambiguous.code());
+        assertEquals("", ambiguous.stdout());
+        assertEquals(List.of("Multiple matching starter/solution pairs:", "network-basics", "network-review"),
+                ambiguous.stderr().lines().toList());
+        assertEquals(3, run("--pair", work.toString(), "partial").code());
+    }
+
+    private void exercise(String topic, String starter, String solution) throws IOException {
+        Path directory = work.resolve(topic);
+        pom(directory, "<artifactId>" + topic + "-exercise</artifactId>"
+                + "<modules><module>starter</module><module>solution</module></modules>");
+        pom(directory.resolve("starter"), "<groupId>exercise.group</groupId><artifactId>" + starter + "</artifactId>");
+        pom(directory.resolve("solution"), "<groupId>exercise.group</groupId><artifactId>" + solution + "</artifactId>");
+    }
+
     private static void pom(Path directory, String tags) throws IOException {
         Files.createDirectories(directory);
         Files.writeString(directory.resolve("pom.xml"),

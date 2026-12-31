@@ -15,7 +15,7 @@ public final class ReactorLookup {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
-        throw new UnsupportedOperationException("Report matching modules and distinguish usage, no match and read failures");
+        throw new UnsupportedOperationException("Report matching modules or one unambiguous starter/solution pair");
     }
 
     static List<Module> find(Path root, String keyword) throws IOException {

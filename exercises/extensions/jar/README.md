@@ -57,3 +57,5 @@ mvn -B -pl exercises/extensions/jar/solution -am clean verify
 ## 查找 Maven 练习模块
 
 [第 160 课](../../../docs/zh-CN/guide/09-extensions/38-reactor-lookup.md)读取当前仓库的 Maven 聚合关系。在 starter 中完成 ReactorLookup 并启用 ReactorLookupTest；solution 可以用 JDK 21 直接运行源文件。
+
+[第 161 课](../../../docs/zh-CN/guide/09-extensions/39-reactor-pairs.md)增加 `--pair`，成对报告同一主题的模块选择器并拒绝模糊结果。

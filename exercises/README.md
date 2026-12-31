@@ -20,6 +20,8 @@
 
 只记得主题时，先用[模块查找工具](../docs/zh-CN/guide/09-extensions/38-reactor-lookup.md)按关键词查询当前 Maven 路径和 `artifactId`，再选择对应的 starter 或 solution。
 
+想同时定位骨架和参考实现时，使用 [`--pair` 配对查找](../docs/zh-CN/guide/09-extensions/39-reactor-pairs.md)，结果的第二列可直接用作 Maven 的 `-pl` 参数。
+
 在仓库根目录验证全部 Java 模块：
 
 ```bash

@@ -46,3 +46,7 @@ mvn -B -pl :spring-boot-jdbc-transactions-solution -am verify
 ## 本章总结
 
 目录用于组织学习，反应堆决定构建范围。先按主题定位，再按明确的构建坐标运行练习。
+
+## 下一步
+
+[成对查找练习骨架和参考实现](./39-reactor-pairs.md)，遇到重名标识时改用明确的相对路径。
