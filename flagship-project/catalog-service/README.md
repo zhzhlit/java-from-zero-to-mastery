@@ -6,6 +6,8 @@
 
 [第 149 课：课程详情的条件 GET](../../docs/zh-CN/projects/catalog-conditional-get.md)在公开目录路由加入 ETag，通过实际 HTTP 请求验证 `200`、`304` 和 `404`。
 
+[第 150 课：目录客户端重新验证](../../docs/zh-CN/projects/catalog-revalidation.md)在 Web 服务复用目录正文，保留故障时的既有行为。
+
 从仓库根目录构建并运行：
 
 ```bash

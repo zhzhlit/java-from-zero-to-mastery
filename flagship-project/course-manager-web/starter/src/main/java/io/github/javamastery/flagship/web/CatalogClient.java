@@ -19,6 +19,7 @@ import org.springframework.web.server.ResponseStatusException;
 @Component
 class CatalogClient implements AutoCloseable {
     record Result(CourseData.Detail detail, boolean degraded) {}
+    private record Snapshot(String etag, CourseData.Detail detail) {}
 
     private final CourseDetailCache local;
     private final ObjectMapper mapper;
@@ -53,6 +54,6 @@ class CatalogClient implements AutoCloseable {
         if (remote == null) return new Result(local.find(input), false);
         String code = input.strip().toUpperCase(Locale.ROOT);
         if (!code.matches("[A-Z0-9_-]{1,32}")) throw new CourseNotFoundException("Course not found");
-        throw new UnsupportedOperationException("Bound the catalog GET, retry 503 once and flag opt-in fallback");
+        throw new UnsupportedOperationException("Revalidate a matching snapshot without changing retry or fallback");
     }
 }

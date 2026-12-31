@@ -60,3 +60,7 @@ test -n "$etag" && curl -i -H "If-None-Match: $etag" "$url"
 ## 本章总结
 
 ETag 表示客户端已有的响应版本。条件 GET 适合重复读取稳定的公开数据，但不会替代服务端缓存。
+
+## 下一步
+
+让 [Web 的目录客户端](./catalog-revalidation.md)保存标签和正文，并在收到 `304` 时配对复用。

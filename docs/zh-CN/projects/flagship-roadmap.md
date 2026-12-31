@@ -217,6 +217,7 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 - v0.11.2：[网关路由与统一入口](./course-gateway.md)，分离公开目录与 Web 会话路由。
 - v0.11.3：[微服务拆分复盘](./service-review.md)，对比单体与拆分后的接口，验证目录停服、进度写入及恢复，分析拆分代价。
 - v0.21.0：[课程详情的条件 GET](./catalog-conditional-get.md)，直接调用只读目录服务时，用 ETag 避免重复传输未变化的响应体。
+- v0.21.1：[目录客户端重新验证](./catalog-revalidation.md)，Web 只在远端确认未变化后复用正文，保留原有超时和降级规则。
 
 **非目标**
 

@@ -7,6 +7,9 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.Arrays;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -19,6 +22,8 @@ import org.springframework.web.server.ResponseStatusException;
 @Component
 class CatalogClient implements AutoCloseable {
     record Result(CourseData.Detail detail, boolean degraded) {}
+    private record Snapshot(String etag, CourseData.Detail detail) {}
+    private static final int SNAPSHOT_LIMIT = 128;
 
     private final CourseDetailCache local;
     private final ObjectMapper mapper;
@@ -26,6 +31,7 @@ class CatalogClient implements AutoCloseable {
     private final URI base;
     private final long budget;
     private final boolean fallback;
+    private final LinkedHashMap<String, Snapshot> snapshots = new LinkedHashMap<>(16, 0.75f, true);
 
     CatalogClient(CourseDetailCache local, ObjectMapper mapper,
                   @Value("${course.catalog.host:127.0.0.1}") String host,
@@ -54,8 +60,13 @@ class CatalogClient implements AutoCloseable {
         String code = input.strip().toUpperCase(Locale.ROOT);
         if (!code.matches("[A-Z0-9_-]{1,32}")) throw new CourseNotFoundException("Course not found");
         long deadline = System.nanoTime() + budget;
-        var request = HttpRequest.newBuilder(base.resolve(code))
-                .header("Accept", "application/json").GET().build();
+        Snapshot observed;
+        synchronized (snapshots) {
+            observed = snapshots.get(code);
+        }
+        var builder = HttpRequest.newBuilder(base.resolve(code)).header("Accept", "application/json");
+        if (observed != null) builder.header("If-None-Match", observed.etag());
+        var request = builder.GET().build();
         try {
             var response = fetch(request, deadline);
             long backoff = TimeUnit.MILLISECONDS.toNanos(50);
@@ -65,8 +76,19 @@ class CatalogClient implements AutoCloseable {
                 response = fetch(request, deadline);
             }
             return switch (response.statusCode()) {
-                case 200 -> new Result(decode(code, response.body()), false);
-                case 404 -> throw new CourseNotFoundException("Course not found");
+                case 200 -> remember(code, response);
+                case 304 -> {
+                    // Use the body paired with the tag sent by this request, even during another refresh.
+                    if (observed == null) {
+                        throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "No catalog snapshot to revalidate");
+                    }
+                    if (noStore(response)) forget(code, observed);
+                    yield new Result(observed.detail(), false);
+                }
+                case 404 -> {
+                    forget(code, observed);
+                    throw new CourseNotFoundException("Course not found");
+                }
                 case 502, 503, 504 -> unavailable(code, new IOException("Catalog HTTP " + response.statusCode()));
                 default -> throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Unexpected catalog status");
             };
@@ -75,6 +97,33 @@ class CatalogClient implements AutoCloseable {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Catalog interrupted", interrupted);
         } catch (TimeoutException | ExecutionException failure) {
             return unavailable(code, failure);
+        }
+    }
+
+    private Result remember(String code, HttpResponse<byte[]> response) {
+        var detail = decode(code, response.body());
+        var etag = response.headers().firstValue("ETag").filter(tag -> tag.matches("(?:W/)?\"[!#-~]*\""));
+        boolean keep = etag.isPresent() && !noStore(response);
+        synchronized (snapshots) {
+            if (!keep) {
+                snapshots.remove(code);
+            } else {
+                snapshots.put(code, new Snapshot(etag.get(), detail));
+                if (snapshots.size() > SNAPSHOT_LIMIT) snapshots.pollFirstEntry();
+            }
+        }
+        return new Result(detail, false);
+    }
+
+    private boolean noStore(HttpResponse<?> response) {
+        return response.headers().allValues("Cache-Control").stream()
+                .flatMap(value -> Arrays.stream(value.split(",")))
+                .anyMatch(directive -> directive.strip().equalsIgnoreCase("no-store"));
+    }
+
+    private void forget(String code, Snapshot observed) {
+        synchronized (snapshots) {
+            snapshots.remove(code, observed);
         }
     }
 
@@ -98,10 +147,11 @@ class CatalogClient implements AutoCloseable {
         try {
             var detail = mapper.readValue(body, CourseData.Detail.class);
             if (detail == null || !code.equals(detail.code()) || detail.title() == null
-                    || detail.level() == null || detail.lessons() == null) {
+                    || detail.level() == null || detail.lessons() == null
+                    || detail.lessons().stream().anyMatch(lesson -> lesson == null)) {
                 throw new IOException("Incomplete or mismatched catalog detail");
             }
-            return detail;
+            return new CourseData.Detail(detail.code(), detail.title(), detail.level(), List.copyOf(detail.lessons()));
         } catch (IOException invalid) {
             throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Invalid catalog response", invalid);
         }
