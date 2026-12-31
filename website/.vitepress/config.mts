@@ -279,7 +279,8 @@ const advanced = [
       { text: '结业项目：原子发布课程目录', link: '/zh-CN/guide/09-extensions/28-capstone-publish' },
       { text: '结业项目：可执行目录发布命令', link: '/zh-CN/guide/09-extensions/29-capstone-cli' },
       { text: '结业项目：可执行 JAR 端到端验收', link: '/zh-CN/guide/09-extensions/30-capstone-acceptance' },
-      { text: '结业项目：只读目录预检命令', link: '/zh-CN/guide/09-extensions/31-capstone-check' }
+      { text: '结业项目：只读目录预检命令', link: '/zh-CN/guide/09-extensions/31-capstone-check' },
+      { text: '结业项目：目录发布回退演练', link: '/zh-CN/guide/09-extensions/32-capstone-recovery' }
     ]
   }
 ]

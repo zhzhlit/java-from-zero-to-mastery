@@ -81,6 +81,56 @@ class CatalogJarIT {
         assertTrue(Files.notExists(work.resolve("live.tsv")));
     }
 
+    @Test
+    void restoresTheBytesOfAKnownGoodPublication() throws Exception {
+        Path live = work.resolve("live.tsv");
+        Path snapshot = work.resolve("approved version.tsv");
+        Files.writeString(work.resolve("first.tsv"), " a \t Java \t30\r\nb\tSpring\t45\r\n");
+        Files.writeString(work.resolve("next.tsv"), "a\tJava\t60\n");
+
+        assertPublished("first.tsv", live, 2);
+        byte[] approved = Files.readAllBytes(live);
+        Files.copy(live, snapshot);
+
+        assertPublished("next.tsv", live, 1);
+        assertEquals("a\tJava\t60\n", Files.readString(live));
+
+        var check = launch("--check", snapshot.getFileName().toString());
+        assertEquals(0, check.exit(), check.stderr());
+        assertEquals("Validated courses: 2" + System.lineSeparator(), check.stdout());
+        assertEquals("a\tJava\t60\n", Files.readString(live));
+
+        assertPublished(snapshot.getFileName().toString(), live, 2);
+        assertArrayEquals(approved, Files.readAllBytes(live));
+        assertArrayEquals(approved, Files.readAllBytes(snapshot));
+    }
+
+    @Test
+    void rejectsADamagedSnapshotEvenIfTheCallerSkipsPreflight() throws Exception {
+        Path live = work.resolve("live.tsv");
+        Files.writeString(work.resolve("next.tsv"), "a\tJava\t60\n");
+        Files.writeString(work.resolve("damaged.tsv"), "a\tJava\t30\nbroken row\n");
+        assertPublished("next.tsv", live, 1);
+        byte[] before = Files.readAllBytes(live);
+
+        var check = launch("--check", "damaged.tsv");
+        assertEquals(3, check.exit(), check.stderr());
+        assertTrue(check.stderr().startsWith("Line 2: "), check.stderr());
+
+        var rollback = launch("damaged.tsv", live.getFileName().toString());
+        assertEquals(3, rollback.exit(), rollback.stderr());
+        assertEquals("", rollback.stdout());
+        assertTrue(rollback.stderr().startsWith("Line 2: "), rollback.stderr());
+        assertArrayEquals(before, Files.readAllBytes(live));
+    }
+
+    private void assertPublished(String source, Path live, int count) throws Exception {
+        var result = launch(source, live.getFileName().toString());
+        assertEquals(0, result.exit(), result.stderr());
+        assertEquals("Published courses: " + count + System.lineSeparator(), result.stdout());
+        assertEquals("", result.stderr());
+    }
+
     private Run launch(String... args) throws IOException, InterruptedException {
         String java = System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")
                 ? "java.exe" : "java";

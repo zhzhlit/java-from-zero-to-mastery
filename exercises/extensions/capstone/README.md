@@ -22,3 +22,5 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 [第 141 课：可执行 JAR 端到端验收](../../../docs/zh-CN/guide/09-extensions/30-capstone-acceptance.md)实现 CatalogJarIT 中的子进程启动逻辑。使用 `mvn -B -pl exercises/extensions/capstone/solution -am verify` 打包并运行 4 项 JAR 验收，结果见 solution 的 `target/failsafe-reports`。
 
 [第 142 课：只读目录预检命令](../../../docs/zh-CN/guide/09-extensions/31-capstone-check.md)实现 CatalogCli.check，沿用 `verify` 运行 15 项单元测试和 5 项 JAR 验收。
+
+[第 143 课：目录发布回退演练](../../../docs/zh-CN/guide/09-extensions/32-capstone-recovery.md)完成 CatalogJarIT 的发布断言，记录已验收目录的快照，验证恢复后字节一致、坏快照被拒绝。solution 共运行 7 项 JAR 验收。
