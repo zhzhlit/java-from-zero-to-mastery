@@ -14,3 +14,7 @@ mvn -B -pl exercises/extensions/contribution/solution -am test
 ## 兼容性检查
 
 [第 134 课](../../../docs/zh-CN/guide/09-extensions/23-contribution-compatibility.md)在保留 int 入口的前提下增加 long 重载。先完成上一课，再实现重载、复用计算并启用 PageCountsCompatibilityTest；两课合计 7 项测试。
+
+## 旧客户端自动验收
+
+[第 135 课](../../../docs/zh-CN/guide/09-extensions/24-contribution-binary-check.md)用 LegacyClientTest 固定旧签名，编译客户端后只使用新版库运行。实现 starter 的编译和加载步骤，解除该测试禁用；三课合计 8 项测试。

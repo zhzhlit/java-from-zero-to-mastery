@@ -235,6 +235,7 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 开源协作：从可复现的问题出发，提交范围明确、可独立验证的修改。
 
 133. [开源协作：最小复现与回归验证](../guide/09-extensions/22-contribution-repro.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/800236e3d6c5ebd04729c3b1b0c1dec0c8cbda39)
-134. [开源协作：公共 API 兼容性](../guide/09-extensions/23-contribution-compatibility.md)
+134. [开源协作：公共 API 兼容性](../guide/09-extensions/23-contribution-compatibility.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/202f0b43e0e3e96a41f825b3bde4586a383499e3)
+135. [开源协作：自动验证二进制兼容性](../guide/09-extensions/24-contribution-binary-check.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
