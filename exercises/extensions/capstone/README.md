@@ -14,3 +14,7 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 ## 发布课程目录
 
 [第 139 课：原子发布课程目录](../../../docs/zh-CN/guide/09-extensions/28-capstone-publish.md)实现 CatalogPublication.publish，完成上一课后启用 CatalogPublicationTest。沿用上面的命令，两课合计 8 项测试。
+
+## 命令行交付
+
+[第 140 课：可执行目录发布命令](../../../docs/zh-CN/guide/09-extensions/29-capstone-cli.md)实现 CatalogCli.run 并启用 CatalogCliTest。三课合计 12 项测试；使用 `mvn -B -pl exercises/extensions/capstone/solution -am package` 打包后可通过 `java -jar` 调用。

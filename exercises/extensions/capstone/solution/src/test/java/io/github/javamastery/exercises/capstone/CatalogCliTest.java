@@ -1,0 +1,67 @@
+package io.github.javamastery.exercises.capstone;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+
+import static java.nio.charset.StandardCharsets.UTF_8;
+import static org.junit.jupiter.api.Assertions.*;
+
+class CatalogCliTest {
+    @TempDir
+    Path directory;
+
+    private final ByteArrayOutputStream out = new ByteArrayOutputStream();
+    private final ByteArrayOutputStream err = new ByteArrayOutputStream();
+
+    @Test
+    void reportsSuccessOnStdout() throws IOException {
+        var input = Files.writeString(directory.resolve("course input.tsv"), "a\tJava\t20\n");
+        var target = directory.resolve("live.tsv");
+        assertEquals(0, run(input.toString(), target.toString()));
+        assertEquals("Published courses: 1", out.toString(UTF_8).strip());
+        assertEquals("", err.toString(UTF_8));
+        assertEquals("a\tJava\t20\n", Files.readString(target));
+    }
+
+    @Test
+    void rejectsBadArgumentsBeforeDoingAnyIo() {
+        assertEquals(2, run("missing.tsv"));
+        assertEquals(2, run(" ", "output.tsv"));
+        assertEquals(2, run("invalid\0path", "output.tsv"));
+        assertTrue(err.toString(UTF_8).startsWith("Usage:"));
+        assertTrue(err.toString(UTF_8).contains("Invalid input or output path"));
+        assertEquals("", out.toString(UTF_8));
+    }
+
+    @Test
+    void reportsInvalidRowsAndEmptyCatalogsWithoutTouchingTheOutput() throws IOException {
+        var input = Files.writeString(directory.resolve("input.tsv"), "a\tJava\t20\ninvalid\n");
+        var target = Files.writeString(directory.resolve("live.tsv"), "old\tOld\t1\n");
+        assertEquals(3, run(input.toString(), target.toString()));
+        Files.writeString(input, "");
+        assertEquals(3, run(input.toString(), target.toString()));
+
+        assertTrue(err.toString(UTF_8).contains("Line 2:"));
+        assertTrue(err.toString(UTF_8).contains("Catalog is empty"));
+        assertEquals("", out.toString(UTF_8));
+        assertEquals("old\tOld\t1\n", Files.readString(target));
+    }
+
+    @Test
+    void distinguishesFileErrorsFromDataRejection() {
+        var target = directory.resolve("live.tsv");
+        assertEquals(4, run(directory.resolve("missing.tsv").toString(), target.toString()));
+        assertTrue(err.toString(UTF_8).startsWith("Catalog I/O failed:"));
+        assertEquals("", out.toString(UTF_8));
+        assertFalse(Files.exists(target));
+    }
+
+    private int run(String... args) {
+        return CatalogCli.run(args, new PrintStream(out, false, UTF_8), new PrintStream(err, false, UTF_8));
+    }
+}

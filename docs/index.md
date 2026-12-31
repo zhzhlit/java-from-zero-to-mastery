@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/28-capstone-publish
+      link: /zh-CN/guide/09-extensions/29-capstone-cli
 
 features:
   - title: 学习路线
