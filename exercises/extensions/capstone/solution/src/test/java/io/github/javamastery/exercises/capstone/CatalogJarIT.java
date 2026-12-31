@@ -150,6 +150,34 @@ class CatalogJarIT {
         assertEquals(proposed, Files.readString(candidate));
     }
 
+    @Test
+    void comparesAndPublishesUtf8WithBomWithoutChangingCatalogIdentity() throws Exception {
+        Path baseline = Files.writeString(work.resolve("baseline.tsv"), "a\tJava\t30\n");
+        Path input = Files.writeString(work.resolve("input.tsv"), "\uFEFFa\tJava\t30\r\n");
+        Path live = work.resolve("live.tsv");
+
+        var diff = launch("--diff", baseline.getFileName().toString(), input.getFileName().toString());
+        assertEquals(0, diff.exit(), diff.stderr());
+        assertEquals("Catalog diff: added=0 removed=0 updated=0", diff.stdout().strip());
+
+        assertPublished(input.getFileName().toString(), live, 1);
+        assertArrayEquals(Files.readAllBytes(baseline), Files.readAllBytes(live));
+        assertEquals("\uFEFFa\tJava\t30\r\n", Files.readString(input));
+    }
+
+    @Test
+    void rejectsMalformedUtf8BeforePublishing() throws Exception {
+        Path live = Files.writeString(work.resolve("live.tsv"), "a\tJava\t30\n");
+        Files.write(work.resolve("malformed.tsv"), new byte[] {(byte) 0xC3, 0x28});
+
+        var result = launch("malformed.tsv", live.getFileName().toString());
+
+        assertEquals(4, result.exit(), result.stderr());
+        assertEquals("", result.stdout());
+        assertTrue(result.stderr().startsWith("Catalog I/O failed:"), result.stderr());
+        assertEquals("a\tJava\t30\n", Files.readString(live));
+    }
+
     private Run launch(String... args) throws IOException, InterruptedException {
         String java = System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")
                 ? "java.exe" : "java";

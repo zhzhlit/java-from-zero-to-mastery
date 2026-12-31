@@ -30,3 +30,5 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 [第 145 课：发布中的并发读验收](../../../docs/zh-CN/guide/09-extensions/34-capstone-visibility.md)完成 CatalogVisibilityTest 的快照比较，验证重开正式路径的读取者只能看到完整的旧版或新版。
 
 [第 146 课：比较两版课程目录](../../../docs/zh-CN/guide/09-extensions/35-capstone-diff.md)实现 CatalogDiff 和 `--diff` 命令，检查两份合法目录的新增、删除和修改，不发布任何文件。
+
+[第 147 课：UTF-8 输入兼容](../../../docs/zh-CN/guide/09-extensions/36-capstone-encoding.md)在 CatalogImport 中处理 UTF-8 文件开头的 BOM，验证比较不误报、发布始终输出无 BOM 的 UTF-8。

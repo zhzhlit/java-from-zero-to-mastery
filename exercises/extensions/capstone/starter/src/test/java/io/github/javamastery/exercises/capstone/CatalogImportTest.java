@@ -34,6 +34,25 @@ class CatalogImportTest {
     }
 
     @Test
+    void acceptsOneLeadingBomBeforeNormalizingTheFirstId() throws IOException {
+        var preview = inspect(new StringReader("\uFEFF a \tJava\t30\r\nb\tSQL\t45"));
+        assertEquals(List.of(new Course("a", "Java", 30), new Course("b", "SQL", 45)), preview.courses());
+        assertTrue(preview.issues().isEmpty());
+
+        var duplicate = inspect(new StringReader("\uFEFFa\tJava\t30\na\tSQL\t45"));
+        assertTrue(duplicate.courses().isEmpty());
+        assertEquals(List.of(new Issue(2, "Duplicate course id")), duplicate.issues());
+    }
+
+    @Test
+    void rejectsASecondBomOrOneInsideTheCatalogAndKeepsPhysicalLines() throws IOException {
+        var preview = inspect(new StringReader("\uFEFF\uFEFFa\tJava\t30\n\nb\tS\uFEFFQL\t45\n\uFEFFc\tGit\t20"));
+        assertTrue(preview.courses().isEmpty());
+        assertEquals(List.of(1L, 3L, 4L), preview.issues().stream().map(Issue::line).toList());
+        assertTrue(preview.issues().stream().allMatch(issue -> issue.reason().contains("BOM")));
+    }
+
+    @Test
     void propagatesReadFailuresWithoutClosingTheCallerReader() {
         var failure = new IOException("read interrupted");
         var reader = new Reader() {

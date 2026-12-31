@@ -250,6 +250,7 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 143. [结业项目：目录发布回退演练](../guide/09-extensions/32-capstone-recovery.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/bac0c684e02339ce31d7e55ed7a0cbe8c1ce84dd)
 144. [结业项目：独立验收交付 JAR](../guide/09-extensions/33-capstone-delivery.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/f9b4d6250adf3a2468cfe7b5648ca7c5b0972a83)
 145. [结业项目：发布中的并发读验收](../guide/09-extensions/34-capstone-visibility.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/322561365066f594157823dc8c9ca0578bb162ce)
-146. [结业项目：比较两版课程目录](../guide/09-extensions/35-capstone-diff.md)
+146. [结业项目：比较两版课程目录](../guide/09-extensions/35-capstone-diff.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/2b2c78006092b2a231e3629b9d31c00a1ebf600d)
+147. [结业项目：UTF-8 输入兼容](../guide/09-extensions/36-capstone-encoding.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

@@ -10,6 +10,8 @@ import java.util.HashSet;
 import java.util.List;
 
 public final class CatalogImport {
+    private static final char BOM = '\uFEFF';
+
     public record Course(String id, String title, int minutes) {}
     public record Issue(long line, String reason) {}
     public record Preview(List<Course> courses, List<Issue> issues) {
@@ -37,6 +39,14 @@ public final class CatalogImport {
         long line = 0;
         for (String row; (row = reader.readLine()) != null; ) {
             line++;
+            // A UTF-8 BOM is a file prefix, not part of a course field.
+            if (line == 1 && !row.isEmpty() && row.charAt(0) == BOM) {
+                row = row.substring(1);
+            }
+            if (row.indexOf(BOM) >= 0) {
+                issues.add(new Issue(line, "BOM is only allowed at the start of the file"));
+                continue;
+            }
             if (row.isBlank() && row.indexOf('\t') < 0) continue;
             // Keep trailing empty fields, which are invalid rather than absent.
             String[] fields = row.split("\t", -1);
