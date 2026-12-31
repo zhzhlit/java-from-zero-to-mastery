@@ -55,3 +55,7 @@ curl -i http://127.0.0.1:18081/catalog/courses/JAVA-CORE
 ## 本章总结
 
 把数据交付放在独立文件，仍在发布入口严格校验。只对完整且明确选定的目录生成快照。
+
+## 下一步
+
+做一次[目录换版与回退联调](./catalog-snapshot-rollover.md)，让旧的 Web 快照经历真正的目录更新和回滚。

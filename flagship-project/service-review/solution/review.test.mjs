@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { withServices } from '../scenario.mjs';
 import { measureCatalogTransfer } from './measure-catalog-transfer.mjs';
+import { reviewCatalogRollover } from './review-catalog-rollover.mjs';
 import { reviewCatalogValidators, reviewSplit } from './review.mjs';
 
 test('gateway scopes validators and catalog outage does not block progress writes', async () => {
@@ -14,4 +15,8 @@ test('gateway scopes validators and catalog outage does not block progress write
     assert.equal(report.savedBodyBytes, report.unconditionalBytes);
     await reviewSplit(services);
   });
+});
+
+test('catalog replacement and rollback change validators without losing progress', async () => {
+  await withServices(reviewCatalogRollover);
 });

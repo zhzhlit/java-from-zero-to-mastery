@@ -223,6 +223,7 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 - v0.21.4：[目录响应正文的传输基线](./catalog-transfer-baseline.md)，用同一网关、同一课程和等量请求对照响应正文字节。
 - v0.21.5：[预生成目录响应快照](./catalog-response-snapshots.md)，启动时准备 JSON 和 ETag，请求阶段不再重复序列化静态目录。
 - v0.21.6：[启动时加载外部目录快照](./catalog-external-snapshot.md)，通过本地 JSON 交付只读目录，启动校验失败时不使用内置数据掩盖错误。
+- v0.21.7：[目录换版与回退联调](./catalog-snapshot-rollover.md)，只重启目录服务，核对网关标签、Web 详情和个人进度跨版本行为。
 
 **非目标**
 

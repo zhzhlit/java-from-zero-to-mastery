@@ -70,18 +70,22 @@ export async function withServices(review) {
     const original = await request(baseline.port, '/api/courses/JAVA-CORE');
     await baseline.stop();
 
-    const catalog = await spring(catalogJar, 0);
-    const app = await web(catalog.port);
+    let catalog = await spring(catalogJar, 0);
+    const catalogPort = catalog.port;
+    const app = await web(catalogPort);
     const entry = await launch([
-      '-Dgateway.port=0', `-Dweb.port=${app.port}`, `-Dcatalog.port=${catalog.port}`,
+      '-Dgateway.port=0', `-Dweb.port=${app.port}`, `-Dcatalog.port=${catalogPort}`,
       '-cp', gateway, 'io.github.javamastery.flagship.gateway.CourseGateway'
     ], /Course gateway: http:\/\/127\.0\.0\.1:(\d+)/, cleanup);
     return await review({
       original,
       send: (path, options) => request(entry.port, path, options),
       sendRaw: (path, options) => rawRequest(entry.port, path, options),
-      stopCatalog: catalog.stop,
-      restartCatalog: () => spring(catalogJar, catalog.port)
+      stopCatalog: () => catalog.stop(),
+      restartCatalog: async ({ snapshotFile } = {}) => {
+        const args = snapshotFile ? [`--course.catalog.snapshot-file=${snapshotFile}`] : [];
+        catalog = await spring(catalogJar, catalogPort, ...args);
+      }
     });
   } finally {
     for (const stop of cleanup.reverse()) await stop();
