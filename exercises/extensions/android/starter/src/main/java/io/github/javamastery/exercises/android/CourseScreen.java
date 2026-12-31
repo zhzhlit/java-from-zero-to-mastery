@@ -1,0 +1,37 @@
+package io.github.javamastery.exercises.android;
+
+import java.util.List;
+
+// The UI thread owns this model and delivers callbacks serially.
+public final class CourseScreen {
+    public enum Phase { IDLE, LOADING, CONTENT, EMPTY, ERROR }
+
+    public record State(Phase phase, List<String> titles) {
+        public State {
+            titles = List.copyOf(titles);
+        }
+    }
+
+    public static final class Request {
+        private Request() {}
+    }
+
+    private State state = new State(Phase.IDLE, List.of());
+    private Request active;
+
+    public State state() {
+        return state;
+    }
+
+    public Request refresh() {
+        throw new UnsupportedOperationException("Start a request and retain the visible titles");
+    }
+
+    public void succeed(Request request, List<String> titles) {
+        throw new UnsupportedOperationException("Accept only the current request and snapshot its titles");
+    }
+
+    public void fail(Request request) {
+        throw new UnsupportedOperationException("Ignore stale failures and retain the last successful list");
+    }
+}

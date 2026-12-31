@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/16-enrollment-review
+      link: /zh-CN/guide/09-extensions/17-android-state
 
 features:
   - title: 学习路线

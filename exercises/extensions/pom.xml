@@ -12,5 +12,6 @@
         <module>jar</module>
         <module>data</module>
         <module>architecture</module>
+        <module>android</module>
     </modules>
 </project>
