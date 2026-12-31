@@ -51,7 +51,7 @@ test -n "$etag" && curl -i -H "If-None-Match: $etag" "$url"
 
 ## 动手练习
 
-完成 starter 的 CatalogHttpCache 过滤器注册，再启用 CatalogConditionalGetTest。测试使用临时端口和实际 HTTP 请求；除验证相同标签外，还要用另一门课的标签验证当前正文仍以 `200` 返回。
+在[本课原始版本](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/6dbdacd9973b13615ac75410ceb9891c3f69ef45)完成 starter 的 CatalogHttpCache 过滤器注册，再启用 CatalogConditionalGetTest。测试使用临时端口和实际 HTTP 请求；除验证相同标签外，还要用另一门课的标签验证当前正文仍以 `200` 返回。当前源码已切换到[预生成目录响应快照](./catalog-response-snapshots.md)，仍可运行上述请求验证对外行为。
 
 ## 常见错误与排查
 

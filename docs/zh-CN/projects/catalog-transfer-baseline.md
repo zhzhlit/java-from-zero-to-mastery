@@ -51,3 +51,7 @@ node flagship-project/service-review/solution/measure-catalog-transfer.mjs
 ## 本章总结
 
 先固定样本和成功条件，再把数字限制在实际测过的范围内。
+
+## 下一步
+
+在[预生成目录响应快照](./catalog-response-snapshots.md)中减少每个请求的序列化工作，再用本课脚本核对传输契约不变。

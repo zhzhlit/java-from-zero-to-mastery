@@ -10,6 +10,8 @@
 
 [第 151 课：目录条件请求的响应契约](../../docs/zh-CN/projects/catalog-validator-contract.md)验证 `304` 标签异常和并发返回时的正文匹配。
 
+[第 154 课：预生成目录响应快照](../../docs/zh-CN/projects/catalog-response-snapshots.md)在启动时一次性生成静态目录 JSON 和标签，保留条件请求的对外行为。
+
 从仓库根目录构建并运行：
 
 ```bash

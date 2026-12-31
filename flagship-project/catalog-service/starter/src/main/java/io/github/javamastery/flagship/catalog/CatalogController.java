@@ -1,5 +1,6 @@
 package io.github.javamastery.flagship.catalog;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -22,8 +23,12 @@ class CatalogController {
                     new Lesson("core-collections", "集合、泛型与 Stream", 75),
                     new Lesson("core-io-time", "异常、文件与时间 API", 60))));
 
+    CatalogController(ObjectMapper mapper) {
+        // Use the mapper here to prepare the response snapshots once at startup.
+    }
+
     @GetMapping("/catalog/courses/{code}")
-    ResponseEntity<Detail> detail(@PathVariable("code") String code) {
-        throw new UnsupportedOperationException("Normalize the code and return the public detail or 404");
+    ResponseEntity<byte[]> detail(@PathVariable("code") String code) {
+        throw new UnsupportedOperationException("Return the cached JSON and ETag for a normalized code, or 404");
     }
 }

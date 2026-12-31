@@ -221,6 +221,7 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 - v0.21.2：[目录条件请求的响应契约](./catalog-validator-contract.md)，校验 `304` 的标签，验收并发刷新时请求与快照仍正确配对。
 - v0.21.3：[网关转发公开目录条件请求](./gateway-conditional-get.md)，只在公开目录路由转发验证头，保持 Web 和个人进度的响应。
 - v0.21.4：[目录响应正文的传输基线](./catalog-transfer-baseline.md)，用同一网关、同一课程和等量请求对照响应正文字节。
+- v0.21.5：[预生成目录响应快照](./catalog-response-snapshots.md)，启动时准备 JSON 和 ETag，请求阶段不再重复序列化静态目录。
 
 **非目标**
 
