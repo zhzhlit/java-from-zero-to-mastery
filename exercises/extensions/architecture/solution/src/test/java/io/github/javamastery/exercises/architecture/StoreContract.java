@@ -8,6 +8,7 @@ import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.Test;
 
 import static io.github.javamastery.exercises.architecture.Enrollment.*;
@@ -42,13 +43,47 @@ interface StoreContract {
         }
     }
 
+    @Test
+    default void retryReportsFullForTheOtherLearner() throws Exception {
+        var results = raceWithRetry("alice", "bob");
+        assertTrue(results.containsAll(List.of(Result.ENROLLED, Result.FULL)), results::toString);
+        String winner = results.getFirst() == Result.ENROLLED ? "alice" : "bob";
+        assertEquals(new Roster("A", 1, Set.of(winner), 1), store().find("A").orElseThrow());
+    }
+
+    @Test
+    default void retryRecognizesTheSameLearner() throws Exception {
+        var results = raceWithRetry("alice", "alice");
+        assertTrue(results.containsAll(List.of(Result.ENROLLED, Result.ALREADY_ENROLLED)), results::toString);
+        assertEquals(new Roster("A", 1, Set.of("alice"), 1), store().find("A").orElseThrow());
+    }
+
+    @Test
+    default void retryPreservesBothLearnersWithTwoSeats() throws Exception {
+        assertTrue(store().replace(new Roster("A", 2, Set.of(), 1)));
+        assertEquals(List.of(Result.ENROLLED, Result.ENROLLED), raceWithRetry("alice", "bob"));
+        assertEquals(new Roster("A", 2, Set.of("alice", "bob"), 3), store().find("A").orElseThrow());
+    }
+
+    private List<Result> raceWithRetry(String first, String second) throws Exception {
+        var race = new Enrollment(afterBothReads(store()));
+        try (var pool = Executors.newFixedThreadPool(2)) {
+            var left = pool.submit(() -> race.enrollWithRetry("A", first, 2));
+            var right = pool.submit(() -> race.enrollWithRetry("A", second, 2));
+            return List.of(left.get(10, TimeUnit.SECONDS), right.get(10, TimeUnit.SECONDS));
+        }
+    }
+
     private static Store afterBothReads(Store delegate) {
-        var barrier = new CyclicBarrier(2);
+        // Only the initial pair rendezvous. A lone retry must never wait for another reader.
+        var released = new AtomicBoolean();
+        var barrier = new CyclicBarrier(2, () -> released.set(true));
         return new Store() {
             @Override
             public Optional<Roster> find(String course) {
                 // Wait outside the adapter so neither reader holds its lock or connection.
                 var snapshot = delegate.find(course);
+                if (released.get()) return snapshot;
                 try {
                     barrier.await(5, TimeUnit.SECONDS);
                 } catch (InterruptedException interrupted) {

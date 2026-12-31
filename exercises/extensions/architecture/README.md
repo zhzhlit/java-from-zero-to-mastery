@@ -22,3 +22,7 @@ mvn -B -pl exercises/extensions/architecture/solution -am test
 ## 有限重试
 
 [第 126 课](../../../docs/zh-CN/guide/09-extensions/15-enrollment-retry.md)在原有单次报名逻辑上实现 Enrollment.enrollWithRetry。完成 starter 后解除 EnrollmentRetryTest 禁用。总尝试次数含首次调用，仅在 CONFLICT 时重读名单。
+
+## 综合验收
+
+[第 127 课](../../../docs/zh-CN/guide/09-extensions/16-enrollment-review.md)把有限重试接入两种存储的并发契约。修改 starter 的 StoreContract，让 afterBothReads 只同步第一对快照，实现 raceWithRetry 并解除三个 retry 测试的禁用。完成全部五课后，EnrollmentTest、JdbcStoreTest、EnrollmentRetryTest 应分别通过 8、8、4 项测试。

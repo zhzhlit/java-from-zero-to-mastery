@@ -29,4 +29,4 @@ mvn -B -pl exercises/extensions/architecture/starter -am test
 mvn -B -pl exercises/extensions/architecture/solution -am test
 ```
 
-两组各有 5 项测试，其中 2 项来自共同契约。这里验证的是特定读写顺序下的内存实现和 H2，不涵盖所有数据库隔离级别。
+本课在两组中各验证 5 项，其中 2 项来自共同契约。后续综合验收新增的三个 retry 测试此时可保持禁用。这里验证的是特定读写顺序下的内存实现和 H2，不涵盖所有数据库隔离级别。

@@ -263,7 +263,8 @@ const advanced = [
       { text: '课程报名的端口与适配器', link: '/zh-CN/guide/09-extensions/12-enrollment-ports' },
       { text: 'JDBC 名单适配器与事务回滚', link: '/zh-CN/guide/09-extensions/13-jdbc-roster' },
       { text: '报名存储契约与并发验证', link: '/zh-CN/guide/09-extensions/14-store-contract' },
-      { text: '报名冲突与有限重试', link: '/zh-CN/guide/09-extensions/15-enrollment-retry' }
+      { text: '报名冲突与有限重试', link: '/zh-CN/guide/09-extensions/15-enrollment-retry' },
+      { text: '报名架构综合验收', link: '/zh-CN/guide/09-extensions/16-enrollment-review' }
     ]
   }
 ]

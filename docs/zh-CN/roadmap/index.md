@@ -221,6 +221,7 @@ verifiedAt: "2026-06-26"
 123. [课程报名的端口与适配器](../guide/09-extensions/12-enrollment-ports.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/a1c8499273fff542240864141c4720bb17f985be)
 124. [JDBC 名单适配器与事务回滚](../guide/09-extensions/13-jdbc-roster.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/c0c7b9e6486209ab3f8a8b2229f678ba149b6ff0)
 125. [报名存储契约与并发验证](../guide/09-extensions/14-store-contract.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/c2bbd4e819ed8318134ce2de70ba817a2572f5dd)
-126. [报名冲突与有限重试](../guide/09-extensions/15-enrollment-retry.md)
+126. [报名冲突与有限重试](../guide/09-extensions/15-enrollment-retry.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/a55a6676b597a66eb381233297cf16e6495ac1e6)
+127. [报名架构综合验收](../guide/09-extensions/16-enrollment-review.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
