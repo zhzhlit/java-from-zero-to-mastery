@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.file.InvalidPathException;
 import java.nio.file.Path;
+import java.util.Arrays;
 import java.util.jar.Attributes;
 import java.util.jar.JarFile;
 
@@ -29,12 +30,17 @@ public final class JarInspector {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && "--reactor".equals(args[0])) {
+            return ReactorLookup.run(Arrays.copyOfRange(args, 1, args.length), out, err,
+                    "java -jar jar-inspector.jar --reactor");
+        }
         String file = args.length == 0 ? "" : args[args.length - 1];
         boolean boot = args.length == 4 && args[2].equals("--boot-libs");
         boolean check = (args.length == 3 || boot) && args[0].equals("--release")
                 && args[1].matches("[89]|1[0-9]|2[01]");
         if (file.isBlank() || file.equals("--boot-libs") || file.equals("--release") || (args.length != 1 && !check)) {
             err.println("Usage: java -jar jar-inspector.jar [--release 8..21 [--boot-libs]] <archive>");
+            err.println("   or: java -jar jar-inspector.jar --reactor [--pair] <repo-root> <keyword>");
             return 2;
         }
         try {

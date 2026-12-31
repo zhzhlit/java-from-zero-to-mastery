@@ -33,10 +33,14 @@ public final class ReactorLookup {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        return run(args, out, err, "ReactorLookup");
+    }
+
+    static int run(String[] args, PrintStream out, PrintStream err, String command) {
         boolean paired = args.length > 0 && "--pair".equals(args[0]);
         int offset = paired ? 1 : 0;
         if (args.length != offset + 2 || args[offset].isBlank() || args[offset + 1].isBlank()) {
-            err.println("Usage: ReactorLookup [--pair] <repo-root> <keyword>");
+            err.println("Usage: " + command + " [--pair] <repo-root> <keyword>");
             return 2;
         }
         try {

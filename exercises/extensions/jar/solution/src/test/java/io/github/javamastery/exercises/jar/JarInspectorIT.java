@@ -68,6 +68,39 @@ class JarInspectorIT {
     }
 
     @Test
+    void packagedReactorModeFindsPairsAndPreservesLookupExitCodes() throws Exception {
+        Path repo = work.resolve("external checkout");
+        Path starter = repo.resolve("starter");
+        Path solution = repo.resolve("solution");
+        Files.createDirectories(starter);
+        Files.createDirectories(solution);
+        writePom(repo, "<artifactId>example</artifactId><modules><module>starter</module><module>solution</module></modules>");
+        writePom(starter, "<artifactId>example-starter</artifactId>");
+        writePom(solution, "<artifactId>example-solution</artifactId>");
+
+        var pair = launch("--reactor", "--pair", repo.getFileName().toString(), "example");
+        assertEquals(0, pair.exit(), pair.err());
+        assertEquals(List.of("starter\t:example-starter\tstarter", "solution\t:example-solution\tsolution"),
+                pair.out().lines().toList());
+        assertEquals("", pair.err());
+
+        var missing = launch("--reactor", repo.getFileName().toString(), "absent");
+        assertEquals(3, missing.exit(), missing.err());
+        assertEquals("", missing.out());
+        assertTrue(missing.err().contains("No matching Maven modules"));
+
+        var usage = launch("--reactor");
+        assertEquals(2, usage.exit(), usage.err());
+        assertTrue(usage.err().contains("java -jar jar-inspector.jar --reactor"));
+    }
+
+    private static void writePom(Path directory, String content) throws IOException {
+        Files.writeString(directory.resolve("pom.xml"), """
+                <project xmlns="http://maven.apache.org/POM/4.0.0">%s</project>
+                """.formatted(content));
+    }
+
+    @Test
     void checksThePackagedToolAsANestedDependency() throws Exception {
         var app = work.resolve("course app.jar");
         try (var jar = new JarOutputStream(Files.newOutputStream(app))) {

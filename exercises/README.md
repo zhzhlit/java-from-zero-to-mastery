@@ -22,6 +22,8 @@
 
 想同时定位骨架和参考实现时，使用 [`--pair` 配对查找](../docs/zh-CN/guide/09-extensions/39-reactor-pairs.md)，结果的第二列可直接用作 Maven 的 `-pl` 参数。
 
+已有工具 JAR 时，可用 [`--reactor` 入口](../docs/zh-CN/guide/09-extensions/40-reactor-delivery.md)查询指定仓库，不需要工具源码。
+
 在仓库根目录验证全部 Java 模块：
 
 ```bash

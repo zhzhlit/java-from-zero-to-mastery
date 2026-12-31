@@ -15,6 +15,10 @@ public final class ReactorLookup {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        return run(args, out, err, "ReactorLookup");
+    }
+
+    static int run(String[] args, PrintStream out, PrintStream err, String command) {
         throw new UnsupportedOperationException("Report matching modules or one unambiguous starter/solution pair");
     }
 

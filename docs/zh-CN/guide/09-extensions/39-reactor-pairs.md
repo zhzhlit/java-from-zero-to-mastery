@@ -45,3 +45,7 @@ mvn -B -pl :spring-boot-jdbc-transactions-solution -am verify
 ## 本章总结
 
 练习配对由当前构建与目录关系决定。定位不唯一时明确让调用方选择，不用猜测替代构建边界。
+
+## 下一步
+
+将查找入口[随可执行 JAR 交付](./40-reactor-delivery.md)，用打包产物从其他目录查询。
