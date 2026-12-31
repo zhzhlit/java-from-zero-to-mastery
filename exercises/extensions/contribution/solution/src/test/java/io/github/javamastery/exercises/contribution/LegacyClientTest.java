@@ -56,7 +56,7 @@ class LegacyClientTest {
         }
     }
 
-    private static void compile(Path source, Path output, Path classpath) throws IOException {
+    static void compile(Path source, Path output, Path classpath) throws IOException {
         var compiler = ToolProvider.getSystemJavaCompiler();
         assertNotNull(compiler, "The compatibility check requires a JDK");
         var diagnostics = new DiagnosticCollector<JavaFileObject>();

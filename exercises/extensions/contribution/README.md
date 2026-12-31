@@ -22,3 +22,7 @@ mvn -B -pl exercises/extensions/contribution/solution -am test
 ## 发布产物验收
 
 [第 136 课](../../../docs/zh-CN/guide/09-extensions/25-contribution-jar-check.md)完成 PackagedCompatibilityIT 并解除禁用。从仓库根目录运行 `mvn -B -pl exercises/extensions/contribution -am clean verify`，检查每个模块的 8 项单元测试和 1 项 JAR 集成测试。
+
+## 发布综合验收
+
+[第 137 课](../../../docs/zh-CN/guide/09-extensions/26-contribution-review.md)用空 JAR 和仅包含 long 重载的 JAR 验证发布检查会拒绝不兼容产物。完成 PackagedCompatibilityIT 的负例并解除禁用。运行上面的 clean verify，最终每个模块应通过 8 项单元测试和 3 项集成测试。

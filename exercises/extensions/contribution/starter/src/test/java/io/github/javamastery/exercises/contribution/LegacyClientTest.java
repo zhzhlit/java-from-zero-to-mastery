@@ -54,7 +54,7 @@ class LegacyClientTest {
         throw new UnsupportedOperationException("Run the compiled client without oldApi on the runtime classpath");
     }
 
-    private static void compile(Path source, Path output, Path classpath) throws IOException {
+    static void compile(Path source, Path output, Path classpath) throws IOException {
         throw new UnsupportedOperationException("Compile the source with an explicit destination and classpath");
     }
 }

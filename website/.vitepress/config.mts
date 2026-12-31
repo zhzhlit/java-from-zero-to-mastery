@@ -273,7 +273,8 @@ const advanced = [
       { text: '开源协作：最小复现与回归验证', link: '/zh-CN/guide/09-extensions/22-contribution-repro' },
       { text: '开源协作：公共 API 兼容性', link: '/zh-CN/guide/09-extensions/23-contribution-compatibility' },
       { text: '开源协作：自动验证二进制兼容性', link: '/zh-CN/guide/09-extensions/24-contribution-binary-check' },
-      { text: '开源协作：用发布 JAR 验证旧客户端', link: '/zh-CN/guide/09-extensions/25-contribution-jar-check' }
+      { text: '开源协作：用发布 JAR 验证旧客户端', link: '/zh-CN/guide/09-extensions/25-contribution-jar-check' },
+      { text: '开源协作：发布验收与失败证据', link: '/zh-CN/guide/09-extensions/26-contribution-review' }
     ]
   }
 ]
