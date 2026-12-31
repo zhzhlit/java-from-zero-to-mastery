@@ -226,6 +226,7 @@ verifiedAt: "2026-06-26"
 
 Android：从课程列表出发，用纯 Java 验证页面状态和异步交互。
 
-128. [Android 课程列表的页面状态](../guide/09-extensions/17-android-state.md)
+128. [Android 课程列表的页面状态](../guide/09-extensions/17-android-state.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/f282fdac937b8adadd5b7fa5248feb483a6f5b36)
+129. [Android 后台加载与界面回调](../guide/09-extensions/18-android-loader.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
