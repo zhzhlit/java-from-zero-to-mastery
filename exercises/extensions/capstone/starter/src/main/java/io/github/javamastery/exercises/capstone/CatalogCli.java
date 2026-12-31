@@ -13,6 +13,13 @@ public final class CatalogCli {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && "--check".equals(args[0])) {
+            return check(args, out, err);
+        }
         throw new UnsupportedOperationException("Map arguments and publication results to the command contract");
+    }
+
+    private static int check(String[] args, PrintStream out, PrintStream err) {
+        throw new UnsupportedOperationException("Validate the source without resolving a publication destination");
     }
 }

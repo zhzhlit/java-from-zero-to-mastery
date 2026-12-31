@@ -45,6 +45,22 @@ class CatalogJarIT {
     }
 
     @Test
+    void checksThePackagedCatalogWithoutPublishing() throws Exception {
+        Path input = work.resolve("input catalog.tsv");
+        Path live = work.resolve("live.tsv");
+        Files.writeString(input, "a\tJava\t30\n");
+        Files.writeString(live, "old\tOld Course\t15\n");
+
+        var result = launch("--check", "input catalog.tsv");
+
+        assertEquals(0, result.exit(), result.stderr());
+        assertEquals("Validated courses: 1" + System.lineSeparator(), result.stdout());
+        assertEquals("", result.stderr());
+        assertEquals("a\tJava\t30\n", Files.readString(input));
+        assertEquals("old\tOld Course\t15\n", Files.readString(live));
+    }
+
+    @Test
     void reportsUsageWhenAnArgumentIsMissing() throws Exception {
         var result = launch("missing.tsv");
 

@@ -13,6 +13,9 @@ public final class CatalogCli {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err) {
+        if (args.length > 0 && "--check".equals(args[0])) {
+            return check(args, out, err);
+        }
         if (args.length != 2 || args[0].isBlank() || args[1].isBlank()) {
             err.println("Usage: java -jar catalog.jar <input.tsv> <output.tsv>");
             return 2;
@@ -36,17 +39,43 @@ public final class CatalogCli {
             return 4;
         }
         if (!result.published()) {
-            var issues = result.preview().issues();
-            if (issues.isEmpty()) {
-                err.println("Catalog is empty; nothing published");
-            } else {
-                for (var issue : issues) {
-                    err.println("Line " + issue.line() + ": " + issue.reason());
-                }
-            }
-            return 3;
+            return reportRejection(result.preview(), err);
         }
         out.println("Published courses: " + result.preview().courses().size());
         return 0;
+    }
+
+    private static int check(String[] args, PrintStream out, PrintStream err) {
+        if (args.length != 2 || args[1].isBlank()) {
+            err.println("Usage: java -jar catalog.jar --check <input.tsv>");
+            return 2;
+        }
+        CatalogImport.Preview preview;
+        try {
+            // This branch never receives a destination or calls the publisher.
+            preview = CatalogImport.inspectFile(Path.of(args[1]));
+        } catch (InvalidPathException invalid) {
+            err.println("Invalid input path");
+            return 2;
+        } catch (IOException failure) {
+            err.println("Catalog I/O failed: " + failure.getMessage());
+            return 4;
+        }
+        if (preview.courses().isEmpty()) {
+            return reportRejection(preview, err);
+        }
+        out.println("Validated courses: " + preview.courses().size());
+        return 0;
+    }
+
+    private static int reportRejection(CatalogImport.Preview preview, PrintStream err) {
+        if (preview.issues().isEmpty()) {
+            err.println("Catalog is empty; nothing published");
+        } else {
+            for (var issue : preview.issues()) {
+                err.println("Line " + issue.line() + ": " + issue.reason());
+            }
+        }
+        return 3;
     }
 }

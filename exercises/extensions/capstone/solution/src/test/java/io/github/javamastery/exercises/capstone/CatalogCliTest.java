@@ -61,6 +61,46 @@ class CatalogCliTest {
         assertFalse(Files.exists(target));
     }
 
+    @Test
+    void checksPublishableRowsWithoutWritingFiles() throws IOException {
+        var input = Files.writeString(directory.resolve("course input.tsv"), "a\tJava\t20\n");
+        var live = Files.writeString(directory.resolve("live.tsv"), "old\tOld\t1\n");
+
+        assertEquals(0, run("--check", input.toString()));
+        assertEquals("Validated courses: 1", out.toString(UTF_8).strip());
+        assertEquals("", err.toString(UTF_8));
+        assertEquals("a\tJava\t20\n", Files.readString(input));
+        assertEquals("old\tOld\t1\n", Files.readString(live));
+        try (var files = Files.list(directory)) {
+            assertEquals(2, files.count());
+        }
+    }
+
+    @Test
+    void rejectsEmptyAndMalformedCatalogsDuringCheck() throws IOException {
+        var input = Files.writeString(directory.resolve("input.tsv"), "a\tJava\t20\ninvalid\n");
+        assertEquals(3, run("--check", input.toString()));
+        Files.writeString(input, "");
+        assertEquals(3, run("--check", input.toString()));
+
+        assertTrue(err.toString(UTF_8).contains("Line 2:"));
+        assertTrue(err.toString(UTF_8).contains("Catalog is empty"));
+        assertEquals("", out.toString(UTF_8));
+    }
+
+    @Test
+    void distinguishesCheckUsageFromMissingInput() {
+        assertEquals(2, run("--check"));
+        assertEquals(2, run("--check", "missing.tsv", "live.tsv"));
+        assertEquals(2, run("--check", " "));
+        assertEquals(2, run("--check", "invalid\0path"));
+        assertEquals(4, run("--check", directory.resolve("missing.tsv").toString()));
+
+        assertTrue(err.toString(UTF_8).contains("--check <input.tsv>"));
+        assertTrue(err.toString(UTF_8).contains("Catalog I/O failed:"));
+        assertEquals("", out.toString(UTF_8));
+    }
+
     private int run(String... args) {
         return CatalogCli.run(args, new PrintStream(out, false, UTF_8), new PrintStream(err, false, UTF_8));
     }

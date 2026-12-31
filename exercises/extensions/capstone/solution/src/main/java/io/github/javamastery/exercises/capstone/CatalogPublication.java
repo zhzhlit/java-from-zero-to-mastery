@@ -11,10 +11,7 @@ public final class CatalogPublication {
     private CatalogPublication() {}
 
     public static Result publish(Path source, Path destination) throws IOException {
-        CatalogImport.Preview preview;
-        try (var reader = Files.newBufferedReader(source)) {
-            preview = CatalogImport.inspect(reader);
-        }
+        CatalogImport.Preview preview = CatalogImport.inspectFile(source);
         // Valid empty input is distinct from malformed input, but cannot erase the live catalog.
         if (preview.courses().isEmpty()) return new Result(false, preview);
 

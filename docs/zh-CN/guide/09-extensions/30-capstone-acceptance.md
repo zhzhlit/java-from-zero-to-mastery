@@ -39,7 +39,7 @@ Failsafe 在打包后运行 CatalogJarIT。每个测试在自己的临时目录�
 mvn -B -pl exercises/extensions/capstone/solution -am verify
 ```
 
-预期 4 项验收通过，报告位于 solution 的 `target/failsafe-reports`。
+本课包含 4 项发布验收，报告位于 solution 的 `target/failsafe-reports`。后续课程会继续增加验收用例。
 
 ## 常见错误与排查
 
@@ -62,3 +62,7 @@ mvn -B -pl exercises/extensions/capstone/solution -am verify
 ## 本章总结
 
 以实际 JAR、可区分的退出码和确切的文件结果作为交付验收依据。
+
+## 下一步
+
+在正式写入前运行[只读目录预检](./31-capstone-check.md)，区分数据问题和发布环境问题。
