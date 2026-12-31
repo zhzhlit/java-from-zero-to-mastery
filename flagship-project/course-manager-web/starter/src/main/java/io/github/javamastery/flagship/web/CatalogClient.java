@@ -56,4 +56,8 @@ class CatalogClient implements AutoCloseable {
         if (!code.matches("[A-Z0-9_-]{1,32}")) throw new CourseNotFoundException("Course not found");
         throw new UnsupportedOperationException("Revalidate a matching snapshot without changing retry or fallback");
     }
+
+    private static boolean etagMatches(String sent, String received) {
+        throw new UnsupportedOperationException("Compare validated entity tags using the conditional GET rules");
+    }
 }

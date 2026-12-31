@@ -11,9 +11,11 @@ import java.util.Arrays;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.regex.Pattern;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
@@ -24,6 +26,7 @@ class CatalogClient implements AutoCloseable {
     record Result(CourseData.Detail detail, boolean degraded) {}
     private record Snapshot(String etag, CourseData.Detail detail) {}
     private static final int SNAPSHOT_LIMIT = 128;
+    private static final Pattern ENTITY_TAG = Pattern.compile("(?:W/)?\"[!#-~]*\"");
 
     private final CourseDetailCache local;
     private final ObjectMapper mapper;
@@ -82,6 +85,10 @@ class CatalogClient implements AutoCloseable {
                     if (observed == null) {
                         throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "No catalog snapshot to revalidate");
                     }
+                    if (usableEtag(response).filter(tag -> etagMatches(observed.etag(), tag)).isEmpty()) {
+                        forget(code, observed);
+                        throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "Invalid catalog revalidation tag");
+                    }
                     if (noStore(response)) forget(code, observed);
                     yield new Result(observed.detail(), false);
                 }
@@ -102,7 +109,7 @@ class CatalogClient implements AutoCloseable {
 
     private Result remember(String code, HttpResponse<byte[]> response) {
         var detail = decode(code, response.body());
-        var etag = response.headers().firstValue("ETag").filter(tag -> tag.matches("(?:W/)?\"[!#-~]*\""));
+        var etag = usableEtag(response);
         boolean keep = etag.isPresent() && !noStore(response);
         synchronized (snapshots) {
             if (!keep) {
@@ -113,6 +120,21 @@ class CatalogClient implements AutoCloseable {
             }
         }
         return new Result(detail, false);
+    }
+
+    private static Optional<String> usableEtag(HttpResponse<?> response) {
+        var tags = response.headers().allValues("ETag");
+        return tags.size() == 1 && ENTITY_TAG.matcher(tags.getFirst()).matches()
+                ? Optional.of(tags.getFirst()) : Optional.empty();
+    }
+
+    private static boolean etagMatches(String sent, String received) {
+        // If-None-Match compares the opaque values, ignoring only the weak prefix.
+        int sentStart = sent.startsWith("W/") ? 2 : 0;
+        int receivedStart = received.startsWith("W/") ? 2 : 0;
+        int length = sent.length() - sentStart;
+        return length == received.length() - receivedStart
+                && sent.regionMatches(sentStart, received, receivedStart, length);
     }
 
     private boolean noStore(HttpResponse<?> response) {

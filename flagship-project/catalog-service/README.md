@@ -8,6 +8,8 @@
 
 [第 150 课：目录客户端重新验证](../../docs/zh-CN/projects/catalog-revalidation.md)在 Web 服务复用目录正文，保留故障时的既有行为。
 
+[第 151 课：目录条件请求的响应契约](../../docs/zh-CN/projects/catalog-validator-contract.md)验证 `304` 标签异常和并发返回时的正文匹配。
+
 从仓库根目录构建并运行：
 
 ```bash

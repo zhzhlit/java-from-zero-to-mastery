@@ -47,3 +47,7 @@ mvn -B -pl flagship-project/course-manager-web/solution -am -Dtest=CatalogRevali
 ## 本章总结
 
 条件请求可减少跨服务传输，但只有远端确认版本未变化时才复用正文。可用性仍由超时、重试和降级规则负责。
+
+## 下一步
+
+检查 [`304` 的响应标签与并发顺序](./catalog-validator-contract.md)，避免把错误响应当成有效确认。
