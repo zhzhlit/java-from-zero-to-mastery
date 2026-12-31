@@ -27,6 +27,14 @@ public final class CourseScreen {
         throw new UnsupportedOperationException("Render the current state and return a binding-specific detach action");
     }
 
+    public State saveState() {
+        throw new UnsupportedOperationException("Save the last phase that can be restored without a request");
+    }
+
+    public static CourseScreen restore(State saved) {
+        throw new UnsupportedOperationException("Restore the saved snapshot into a fresh model");
+    }
+
     public State state() {
         return state;
     }

@@ -24,3 +24,7 @@ mvn -B -pl exercises/extensions/android/solution -am test
 ## 取消刷新
 
 [第 131 课](../../../docs/zh-CN/guide/09-extensions/20-android-cancel.md)区分视图解绑和用户主动取消。完成 CourseScreen.cancel 与 CourseLoader.refreshCancellable，解除 CourseCancellationTest 禁用。四课合计 20 项测试。
+
+## 状态恢复与综合验收
+
+[第 132 课](../../../docs/zh-CN/guide/09-extensions/21-android-review.md)实现 CourseScreen.saveState 和 restore，解除 CourseRecoveryTest 禁用。五课合计 24 项测试。

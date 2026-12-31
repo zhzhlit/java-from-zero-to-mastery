@@ -51,6 +51,22 @@ public final class CourseScreen {
         if (renderer != null) renderer.accept(next);
     }
 
+    public State saveState() {
+        // The in-flight request belongs to this instance and cannot be restored.
+        return active == null ? state : new State(beforeRefresh, state.titles());
+    }
+
+    public static CourseScreen restore(State saved) {
+        Objects.requireNonNull(saved);
+        Objects.requireNonNull(saved.phase());
+        if (saved.phase() == Phase.LOADING) {
+            throw new IllegalArgumentException("Cannot restore an in-flight request");
+        }
+        var screen = new CourseScreen();
+        screen.state = saved;
+        return screen;
+    }
+
     public State state() {
         return state;
     }
