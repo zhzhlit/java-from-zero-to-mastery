@@ -45,3 +45,7 @@ mvn -B -pl flagship-project/course-manager-web/solution -am -Dtest=CatalogRevali
 ## 本章总结
 
 复用正文需要三条证据：本次请求实际发送的标签、对应的已验证正文，以及远端对该标签的确认。
+
+## 下一步
+
+在[网关验证公开目录的条件请求](./gateway-conditional-get.md)，确认验证头不会被入口丢弃。

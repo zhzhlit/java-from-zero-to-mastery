@@ -29,11 +29,12 @@ record Route(boolean catalog, String path) {
     }
 
     List<String> requestHeaders() {
-        return catalog ? List.of() : List.of("Content-Type", "Cookie", "X-CSRF-TOKEN");
+        // Validators describe the public representation; session headers stay on Web routes.
+        return catalog ? List.of("If-None-Match") : List.of("Content-Type", "Cookie", "X-CSRF-TOKEN");
     }
 
     List<String> responseHeaders() {
-        return catalog ? List.of("Content-Type", "Cache-Control")
+        return catalog ? List.of("Content-Type", "Cache-Control", "ETag")
                 : List.of("Content-Type", "Cache-Control", "Set-Cookie", "X-Catalog-Source");
     }
 }

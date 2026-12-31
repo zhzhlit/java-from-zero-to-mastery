@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class GatewayTest {
+    private static final String TAG = "W/\"catalog-v1\"";
     private final AtomicInteger calls = new AtomicInteger();
     private final HttpClient client = HttpClient.newHttpClient();
     private HttpServer web;
@@ -42,6 +43,11 @@ class GatewayTest {
                 var bytes = text.getBytes(StandardCharsets.UTF_8);
                 exchange.getResponseHeaders().add("Set-Cookie", "JSESSIONID=new");
                 exchange.getResponseHeaders().add("X-Catalog-Source", "local-fallback");
+                exchange.getResponseHeaders().add("ETag", TAG);
+                if (TAG.equals(headers.getFirst("If-None-Match"))) {
+                    exchange.sendResponseHeaders(304, -1);
+                    return;
+                }
                 exchange.sendResponseHeaders(exchange.getRequestURI().getPath().endsWith("/retry") ? 409 : 200, bytes.length);
                 exchange.getResponseBody().write(bytes);
             }
@@ -59,11 +65,16 @@ class GatewayTest {
     }
 
     private HttpResponse<String> send(String method, String path, String body) throws Exception {
+        return send(method, path, body, null);
+    }
+
+    private HttpResponse<String> send(String method, String path, String body, String tag) throws Exception {
         var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + gateway.port() + path))
                 .header("Cookie", "JSESSIONID=old").header("X-CSRF-TOKEN", "token")
                 .header("Content-Type", "application/x-www-form-urlencoded")
-                .method(method, HttpRequest.BodyPublishers.ofString(body)).build();
-        return client.send(request, HttpResponse.BodyHandlers.ofString());
+                .method(method, HttpRequest.BodyPublishers.ofString(body));
+        if (tag != null) request.header("If-None-Match", tag);
+        return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
     }
 
     @Test
@@ -80,6 +91,24 @@ class GatewayTest {
         var response = send("GET", "/api/catalog/courses/JAVA-CORE", "");
         assertEquals("catalog GET /catalog/courses/JAVA-CORE null null null ", response.body());
         assertTrue(response.headers().allValues("Set-Cookie").isEmpty());
+    }
+
+    @Test
+    void forwardsValidatorsOnlyOnThePublicCatalogRoute() throws Exception {
+        var initial = send("GET", "/api/catalog/courses/JAVA-CORE", "");
+        assertEquals(200, initial.statusCode());
+        assertEquals(TAG, initial.headers().firstValue("ETag").orElseThrow());
+
+        var catalog = send("GET", "/api/catalog/courses/JAVA-CORE", "", TAG);
+        assertEquals(304, catalog.statusCode());
+        assertEquals("", catalog.body());
+        assertEquals(TAG, catalog.headers().firstValue("ETag").orElseThrow());
+        assertTrue(catalog.headers().allValues("Set-Cookie").isEmpty());
+
+        var web = send("GET", "/api/courses/JAVA-CORE/progress", "", TAG);
+        assertEquals(200, web.statusCode());
+        assertTrue(web.headers().allValues("ETag").isEmpty());
+        assertTrue(web.body().contains("JSESSIONID=old"));
     }
 
     @Test

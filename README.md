@@ -2,7 +2,7 @@
 
 一套面向大学生、Java 初级开发者和中级开发者的开源学习项目，以 Java 21 为基线，提供系统课程、工程手册和递进式实战。
 
-> 当前学习版本：v0.21.2。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。最新课程：[主项目实战：目录条件请求的响应契约](docs/zh-CN/projects/catalog-validator-contract.md)。
+> 当前学习版本：v0.21.3。课程已覆盖 Java 基础、企业开发、中间件、Java 高级及云原生综合复盘；主项目提供 Spring Boot 课程管理 API 和 Vue 学习工作台。最新课程：[主项目实战：网关转发公开目录条件请求](docs/zh-CN/projects/gateway-conditional-get.md)。
 
 ## 三条学习主线
 

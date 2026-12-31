@@ -258,6 +258,7 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 
 149. [主项目实战：课程详情的条件 GET](../projects/catalog-conditional-get.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/6dbdacd9973b13615ac75410ceb9891c3f69ef45)
 150. [主项目实战：目录客户端重新验证](../projects/catalog-revalidation.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e07e1508df0fe8bdcc4cc2e1b1d59a84231856a8)
-151. [主项目实战：目录条件请求的响应契约](../projects/catalog-validator-contract.md)
+151. [主项目实战：目录条件请求的响应契约](../projects/catalog-validator-contract.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/6581f51f4663e8ebd292a96a7b47488581c5ff88)
+152. [主项目实战：网关转发公开目录条件请求](../projects/gateway-conditional-get.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

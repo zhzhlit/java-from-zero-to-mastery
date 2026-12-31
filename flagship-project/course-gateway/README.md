@@ -18,4 +18,6 @@ java -cp flagship-project/course-gateway/solution/target/classes io.github.javam
 
 starter 需实现 `Route` 和 `CourseGateway.endpoint`，移除 `GatewayTest` 的 `@Disabled` 后运行 `mvn -B -pl flagship-project/course-gateway/starter -am test`。
 
+[第 152 课：网关转发公开目录条件请求](../../docs/zh-CN/projects/gateway-conditional-get.md)验证公开目录的请求标签和响应标签能经过网关，会话路由保持原状。
+
 [三服务 Compose 编排](../../docs/zh-CN/projects/course-compose.md)通过 `-Dweb.host=web -Dcatalog.host=catalog` 设置上游主机，镜像内 `-Dgateway.address=0.0.0.0` 接受容器网络请求，普通本机运行仍使用回环地址。

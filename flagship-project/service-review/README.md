@@ -18,3 +18,7 @@ node --test flagship-project/service-review/starter/review.test.mjs
 ```
 
 不要修改场景驱动或用固定响应替代实际请求。
+
+## 公开目录条件请求
+
+第 152 课在原有停服恢复流程之前增加[公开目录条件请求验收](../../docs/zh-CN/projects/gateway-conditional-get.md)，复用同一组服务进程。

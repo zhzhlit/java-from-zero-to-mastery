@@ -4,6 +4,25 @@ const detail = '/api/courses/JAVA-CORE';
 const direct = '/api/catalog/courses/JAVA-CORE';
 const progress = detail + '/progress';
 
+export async function reviewCatalogValidators({ original, sendRaw }) {
+  const initial = await sendRaw(direct);
+  assert.equal(initial.status, 200);
+  const tag = initial.headers.get('etag');
+  assert.ok(tag, 'public catalog response must expose its tag');
+  assert.deepEqual(await initial.json(), original.body);
+
+  const conditional = { headers: { 'If-None-Match': tag } };
+  const unchanged = await sendRaw(direct, conditional);
+  assert.equal(unchanged.status, 304);
+  assert.equal(unchanged.headers.get('etag'), tag);
+  assert.equal(await unchanged.text(), '');
+
+  const web = await sendRaw(detail, conditional);
+  assert.equal(web.status, 200);
+  assert.equal(web.headers.get('etag'), null);
+  assert.deepEqual(await web.json(), original.body);
+}
+
 export async function reviewSplit({ original, send, stopCatalog, restartCatalog }) {
   assert.equal(original.status, 200);
   assert.equal(original.body.code, 'JAVA-CORE');

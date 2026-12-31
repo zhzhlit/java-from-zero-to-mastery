@@ -79,6 +79,7 @@ export async function withServices(review) {
     return await review({
       original,
       send: (path, options) => request(entry.port, path, options),
+      sendRaw: (path, options) => rawRequest(entry.port, path, options),
       stopCatalog: catalog.stop,
       restartCatalog: () => spring(catalogJar, catalog.port)
     });
@@ -88,10 +89,14 @@ export async function withServices(review) {
 }
 
 async function request(port, path, options) {
-  const response = await fetch(`http://127.0.0.1:${port}${path}`, {
-    ...options, redirect: 'error', signal: AbortSignal.timeout(6000)
-  });
+  const response = await rawRequest(port, path, options);
   const body = response.status === 200 ? await response.json() : null;
   if (response.status !== 200) await response.body?.cancel();
   return { status: response.status, body };
+}
+
+function rawRequest(port, path, options) {
+  return fetch(`http://127.0.0.1:${port}${path}`, {
+    ...options, redirect: 'error', signal: AbortSignal.timeout(6000)
+  });
 }

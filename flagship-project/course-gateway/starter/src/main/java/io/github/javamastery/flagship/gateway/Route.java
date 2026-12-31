@@ -12,10 +12,10 @@ record Route(boolean catalog, String path) {
     }
 
     List<String> requestHeaders() {
-        throw new UnsupportedOperationException("Forward session headers only to Web");
+        throw new UnsupportedOperationException("Scope public validators to the catalog and session headers to Web");
     }
 
     List<String> responseHeaders() {
-        throw new UnsupportedOperationException("Keep response headers scoped to each service");
+        throw new UnsupportedOperationException("Forward catalog ETag without exposing session response headers");
     }
 }

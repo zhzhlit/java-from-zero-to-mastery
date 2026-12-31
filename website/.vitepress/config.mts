@@ -315,6 +315,7 @@ const projects = {
     { text: '课程详情的条件 GET', link: '/zh-CN/projects/catalog-conditional-get' },
     { text: '目录客户端重新验证', link: '/zh-CN/projects/catalog-revalidation' },
     { text: '目录条件请求的响应契约', link: '/zh-CN/projects/catalog-validator-contract' },
+    { text: '网关转发公开目录条件请求', link: '/zh-CN/projects/gateway-conditional-get' },
     { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' },
     { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' },
     { text: '微服务拆分复盘', link: '/zh-CN/projects/service-review' },
