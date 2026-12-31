@@ -16,6 +16,8 @@
 
 [第 157 课：离线预检目录快照](../../docs/zh-CN/projects/catalog-offline-check.md)使用 `--check-catalog-snapshot <file.json>` 运行同一套启动校验，但不监听端口。
 
+[第 158 课：目录换版兼容审查](../../docs/zh-CN/projects/catalog-upgrade-check.md)使用 `--check-catalog-upgrade <baseline.json> <candidate.json>` 拒绝移除仍属于旧目录的课程和课节标识。
+
 从仓库根目录构建并运行：
 
 ```bash

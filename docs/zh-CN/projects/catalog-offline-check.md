@@ -56,3 +56,7 @@ java -jar "$jar" --check-catalog-snapshot "$file"
 ## 本章总结
 
 先用待部署的程序读取待部署的数据，把数据问题提前发现，再进入实际换版。
+
+## 下一步
+
+在[目录换版兼容审查](./catalog-upgrade-check.md)中检查合法候选是否还保留上一版的公开标识。

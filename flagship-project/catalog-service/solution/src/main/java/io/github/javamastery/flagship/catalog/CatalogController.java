@@ -10,6 +10,8 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 class CatalogController {
     record Lesson(String id, String title, int durationMinutes) {}
     record Detail(String code, String title, String level, List<Lesson> lessons) {}
-    private record Snapshot(byte[] json, String etag) {}
+    private record Snapshot(byte[] json, String etag, Set<String> lessonIds) {}
 
     private static final List<Detail> COURSES = List.of(
             new Detail("JAVA-BASICS", "Java 基础回顾", "BASICS", List.of(
@@ -43,13 +45,19 @@ class CatalogController {
             // Derive the validator from the same immutable bytes that the endpoint serves.
             byte[] json = mapper.writeValueAsBytes(course);
             String etag = "W/\"" + HexFormat.of().formatHex(digest.digest(json)) + "\"";
-            snapshots.put(course.code(), new Snapshot(json, etag));
+            var lessonIds = course.lessons().stream().map(Lesson::id).collect(Collectors.toUnmodifiableSet());
+            snapshots.put(course.code(), new Snapshot(json, etag, lessonIds));
         }
         catalog = Map.copyOf(snapshots);
     }
 
     int snapshotCount() {
         return catalog.size();
+    }
+
+    Map<String, Set<String>> identities() {
+        return catalog.entrySet().stream()
+                .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, entry -> entry.getValue().lessonIds()));
     }
 
     @GetMapping(value = "/catalog/courses/{code}", produces = MediaType.APPLICATION_JSON_VALUE)

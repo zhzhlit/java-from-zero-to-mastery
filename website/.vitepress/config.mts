@@ -321,6 +321,7 @@ const projects = {
     { text: '启动时加载外部目录快照', link: '/zh-CN/projects/catalog-external-snapshot' },
     { text: '目录换版与回退联调', link: '/zh-CN/projects/catalog-snapshot-rollover' },
     { text: '离线预检目录快照', link: '/zh-CN/projects/catalog-offline-check' },
+    { text: '目录换版兼容审查', link: '/zh-CN/projects/catalog-upgrade-check' },
     { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' },
     { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' },
     { text: '微服务拆分复盘', link: '/zh-CN/projects/service-review' },
