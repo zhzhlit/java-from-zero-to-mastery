@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/18-android-loader
+      link: /zh-CN/guide/09-extensions/19-android-binding
 
 features:
   - title: 学习路线

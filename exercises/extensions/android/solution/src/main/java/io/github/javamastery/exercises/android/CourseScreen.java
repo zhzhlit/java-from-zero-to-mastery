@@ -1,6 +1,8 @@
 package io.github.javamastery.exercises.android;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 // The UI thread owns this model and delivers callbacks serially.
 public final class CourseScreen {
@@ -18,27 +20,59 @@ public final class CourseScreen {
 
     private State state = new State(Phase.IDLE, List.of());
     private Request active;
+    private Consumer<State> renderer;
+    private Object binding;
+
+    public Runnable bind(Consumer<State> view) {
+        Objects.requireNonNull(view);
+        // A reused callback can belong to two different view lifetimes.
+        var token = new Object();
+        binding = token;
+        renderer = view;
+        try {
+            view.accept(state);
+        } catch (RuntimeException | Error failure) {
+            detach(token);
+            throw failure;
+        }
+        return () -> detach(token);
+    }
+
+    private void detach(Object token) {
+        if (binding == token) {
+            binding = null;
+            renderer = null;
+        }
+    }
+
+    private void publish(State next) {
+        state = next;
+        if (renderer != null) renderer.accept(next);
+    }
 
     public State state() {
         return state;
     }
 
     public Request refresh() {
-        active = new Request();
-        state = new State(Phase.LOADING, state.titles());
-        return active;
+        var request = new Request();
+        active = request;
+        publish(new State(Phase.LOADING, state.titles()));
+        return request;
     }
 
     public void succeed(Request request, List<String> titles) {
         // Identity also rejects callbacks from a different screen instance.
         if (active == null || active != request) return;
-        state = new State(titles.isEmpty() ? Phase.EMPTY : Phase.CONTENT, titles);
+        var next = new State(titles.isEmpty() ? Phase.EMPTY : Phase.CONTENT, titles);
+        // A render callback can start another refresh, so finish this one first.
         active = null;
+        publish(next);
     }
 
     public void fail(Request request) {
         if (active == null || active != request) return;
-        state = new State(Phase.ERROR, state.titles());
         active = null;
+        publish(new State(Phase.ERROR, state.titles()));
     }
 }

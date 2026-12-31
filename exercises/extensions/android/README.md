@@ -16,3 +16,7 @@ mvn -B -pl exercises/extensions/android/solution -am test
 ## 后台加载
 
 [第 129 课](../../../docs/zh-CN/guide/09-extensions/18-android-loader.md)把 CourseScreen 接到后台数据源。完成 starter 中的 CourseLoader.refresh，解除 CourseLoaderTest 禁用。沿用上面的命令，两课合计 10 项测试。重点检查旧请求晚到、源列表被复用以及任务提交失败。
+
+## 页面重建
+
+[第 130 课](../../../docs/zh-CN/guide/09-extensions/19-android-binding.md)在同一个 CourseScreen 上交替绑定两个视图。完成 bind 和状态通知，解除 CourseBindingTest 禁用，再运行上面的命令。三课合计 15 项测试。

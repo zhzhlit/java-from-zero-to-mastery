@@ -1,6 +1,8 @@
 package io.github.javamastery.exercises.android;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.function.Consumer;
 
 // The UI thread owns this model and delivers callbacks serially.
 public final class CourseScreen {
@@ -18,6 +20,12 @@ public final class CourseScreen {
 
     private State state = new State(Phase.IDLE, List.of());
     private Request active;
+    private Consumer<State> renderer;
+    private Object binding;
+
+    public Runnable bind(Consumer<State> view) {
+        throw new UnsupportedOperationException("Render the current state and return a binding-specific detach action");
+    }
 
     public State state() {
         return state;
