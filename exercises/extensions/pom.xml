@@ -13,5 +13,6 @@
         <module>data</module>
         <module>architecture</module>
         <module>android</module>
+        <module>contribution</module>
     </modules>
 </project>

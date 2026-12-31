@@ -230,6 +230,10 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 129. [Android 后台加载与界面回调](../guide/09-extensions/18-android-loader.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/9b4c61d95a25f70a842531dcc11376400aa41b49)
 130. [Android 页面重建与状态绑定](../guide/09-extensions/19-android-binding.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/79ef568c8bb72e4c9e0ea23532b8b1d1a325cee7)
 131. [Android 刷新取消与状态回退](../guide/09-extensions/20-android-cancel.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/98dc602f808b48928323d980a580192c4e52e031)
-132. [Android 课程列表综合验收](../guide/09-extensions/21-android-review.md)
+132. [Android 课程列表综合验收](../guide/09-extensions/21-android-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/c9a20e28792f3afdc654172b3edc5b8db00ee151)
+
+开源协作：从可复现的问题出发，提交范围明确、可独立验证的修改。
+
+133. [开源协作：最小复现与回归验证](../guide/09-extensions/22-contribution-repro.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
