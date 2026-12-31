@@ -101,6 +101,30 @@ class CatalogCliTest {
         assertEquals("", out.toString(UTF_8));
     }
 
+    @Test
+    void diffRejectsBadInputsWithoutReportingPartialChanges() throws IOException {
+        var baseline = Files.writeString(directory.resolve("baseline.tsv"), "a\tJava\t20\n");
+        var candidate = Files.writeString(directory.resolve("candidate.tsv"), "a\tJava\t30\nbroken\n");
+        assertEquals(3, run("--diff", baseline.toString(), candidate.toString()));
+        assertTrue(err.toString(UTF_8).contains("Invalid candidate catalog:"));
+        assertTrue(err.toString(UTF_8).contains("Line 2:"));
+
+        Files.writeString(baseline, "");
+        assertEquals(3, run("--diff", baseline.toString(), candidate.toString()));
+        assertTrue(err.toString(UTF_8).contains("Invalid baseline catalog:"));
+        assertEquals("", out.toString(UTF_8));
+    }
+
+    @Test
+    void diffDistinguishesBadArgumentsFromMissingFiles() {
+        assertEquals(2, run("--diff", "baseline.tsv"));
+        assertEquals(2, run("--diff", "baseline.tsv", "invalid\0path"));
+        assertEquals(4, run("--diff", directory.resolve("missing.tsv").toString(), "candidate.tsv"));
+        assertTrue(err.toString(UTF_8).contains("--diff <baseline.tsv> <candidate.tsv>"));
+        assertTrue(err.toString(UTF_8).contains("Catalog I/O failed:"));
+        assertEquals("", out.toString(UTF_8));
+    }
+
     private int run(String... args) {
         return CatalogCli.run(args, new PrintStream(out, false, UTF_8), new PrintStream(err, false, UTF_8));
     }

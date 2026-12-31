@@ -28,3 +28,5 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 [第 144 课：独立验收交付 JAR](../../../docs/zh-CN/guide/09-extensions/33-capstone-delivery.md)完成 starter 的 `verify-catalog.sh`。CI 下载同一次运行上传的 JAR 和脚本，用 JDK 21 验证 CLI，无需源码、Maven 或 Docker。
 
 [第 145 课：发布中的并发读验收](../../../docs/zh-CN/guide/09-extensions/34-capstone-visibility.md)完成 CatalogVisibilityTest 的快照比较，验证重开正式路径的读取者只能看到完整的旧版或新版。
+
+[第 146 课：比较两版课程目录](../../../docs/zh-CN/guide/09-extensions/35-capstone-diff.md)实现 CatalogDiff 和 `--diff` 命令，检查两份合法目录的新增、删除和修改，不发布任何文件。

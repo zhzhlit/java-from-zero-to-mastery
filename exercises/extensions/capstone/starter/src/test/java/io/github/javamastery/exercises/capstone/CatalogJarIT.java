@@ -3,6 +3,7 @@ package io.github.javamastery.exercises.capstone;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -124,6 +125,25 @@ class CatalogJarIT {
 
     private void assertPublished(String source, Path live, int count) throws Exception {
         throw new UnsupportedOperationException("Publish the input through the JAR and check the process result");
+    }
+
+    @Test
+    void reportsTheDeliveredCatalogDiffWithoutChangingEitherFile() throws Exception {
+        Path baseline = work.resolve("baseline catalog.tsv");
+        Path candidate = work.resolve("candidate catalog.tsv");
+        byte[] original = "a\tJava\t30\r\nb\tSQL\t45\r\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        String proposed = "c\tGit\t20\na\tJava\t60\n";
+        Files.write(baseline, original);
+        Files.writeString(candidate, proposed);
+
+        var result = launch("--diff", baseline.getFileName().toString(), candidate.getFileName().toString());
+
+        assertEquals(0, result.exit(), result.stderr());
+        assertEquals(List.of("Catalog diff: added=1 removed=1 updated=1",
+                "Added: c", "Removed: b", "Updated: a"), result.stdout().lines().toList());
+        assertEquals("", result.stderr());
+        assertArrayEquals(original, Files.readAllBytes(baseline));
+        assertEquals(proposed, Files.readString(candidate));
     }
 
     private Run launch(String... args) throws IOException, InterruptedException {

@@ -131,6 +131,25 @@ class CatalogJarIT {
         assertEquals("", result.stderr());
     }
 
+    @Test
+    void reportsTheDeliveredCatalogDiffWithoutChangingEitherFile() throws Exception {
+        Path baseline = work.resolve("baseline catalog.tsv");
+        Path candidate = work.resolve("candidate catalog.tsv");
+        byte[] original = "a\tJava\t30\r\nb\tSQL\t45\r\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+        String proposed = "c\tGit\t20\na\tJava\t60\n";
+        Files.write(baseline, original);
+        Files.writeString(candidate, proposed);
+
+        var result = launch("--diff", baseline.getFileName().toString(), candidate.getFileName().toString());
+
+        assertEquals(0, result.exit(), result.stderr());
+        assertEquals(List.of("Catalog diff: added=1 removed=1 updated=1",
+                "Added: c", "Removed: b", "Updated: a"), result.stdout().lines().toList());
+        assertEquals("", result.stderr());
+        assertArrayEquals(original, Files.readAllBytes(baseline));
+        assertEquals(proposed, Files.readString(candidate));
+    }
+
     private Run launch(String... args) throws IOException, InterruptedException {
         String java = System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")
                 ? "java.exe" : "java";

@@ -53,3 +53,7 @@ mvn -B -pl exercises/extensions/capstone/solution -am -Dtest=CatalogVisibilityTe
 ## 本章总结
 
 用结果集合表达允许的并发行为，再验证每次观察值都在集合内。
+
+## 下一步
+
+在发布前[比较两版目录](./35-capstone-diff.md)，把格式合法但可能意外的业务变化交给维护者确认。
