@@ -253,6 +253,7 @@ const advanced = [
       { text: '检查类文件版本与多版本 JAR', link: '/zh-CN/guide/09-extensions/02-jar-release' },
       { text: '检查 Spring Boot 内嵌依赖', link: '/zh-CN/guide/09-extensions/03-boot-libraries' },
       { text: '命令行工具交付验收', link: '/zh-CN/guide/09-extensions/04-jar-cli-review' },
+      { text: '查找并运行 Maven 练习模块', link: '/zh-CN/guide/09-extensions/38-reactor-lookup' },
       { text: '学习事件导入与坏行隔离', link: '/zh-CN/guide/09-extensions/05-event-ingestion' },
       { text: '事件去重与学习日报', link: '/zh-CN/guide/09-extensions/06-daily-learning' },
       { text: '学习日报的原子发布', link: '/zh-CN/guide/09-extensions/07-report-publication' },

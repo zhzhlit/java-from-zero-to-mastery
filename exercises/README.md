@@ -18,6 +18,8 @@
 
 ## 运行
 
+只记得主题时，先用[模块查找工具](../docs/zh-CN/guide/09-extensions/38-reactor-lookup.md)按关键词查询当前 Maven 路径和 `artifactId`，再选择对应的 starter 或 solution。
+
 在仓库根目录验证全部 Java 模块：
 
 ```bash

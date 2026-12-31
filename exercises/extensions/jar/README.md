@@ -53,3 +53,7 @@ mvn -B -pl exercises/extensions/jar/solution -am clean verify
 ```
 
 核对各模块 `target/failsafe-reports` 中的 JarInspectorIT 报告。应运行 3 项且无跳过。仅执行 test 不会验证生成的 JAR。
+
+## 查找 Maven 练习模块
+
+[第 160 课](../../../docs/zh-CN/guide/09-extensions/38-reactor-lookup.md)读取当前仓库的 Maven 聚合关系。在 starter 中完成 ReactorLookup 并启用 ReactorLookupTest；solution 可以用 JDK 21 直接运行源文件。

@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/projects/catalog-release-gate
+      link: /zh-CN/guide/09-extensions/38-reactor-lookup
 
 features:
   - title: 学习路线

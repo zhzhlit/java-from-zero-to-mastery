@@ -266,6 +266,10 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 156. [主项目实战：目录换版与回退联调](../projects/catalog-snapshot-rollover.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/5a4ff16b0a3d3ba547f8f72bd4ad10766f332cae)
 157. [主项目实战：离线预检目录快照](../projects/catalog-offline-check.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/9c448f68fecbc6a53a241871ed83b2373a4a15aa)
 158. [主项目实战：目录换版兼容审查](../projects/catalog-upgrade-check.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/79fe1056d1d63cddbbba4bfd776f09e9ce29cd6a)
-159. [主项目实战：目录发布前门禁演练](../projects/catalog-release-gate.md)
+159. [主项目实战：目录发布前门禁演练](../projects/catalog-release-gate.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/adcc509a2d650f52c33cda76f880ebb8fa883a92)
+
+### 工程效率进阶
+
+160. [工具开发：查找并运行 Maven 练习模块](../guide/09-extensions/38-reactor-lookup.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
