@@ -10,3 +10,7 @@ mvn -B -pl exercises/extensions/architecture/solution -am test
 ```
 
 同一学员重复报名优先于满员判断。只有成功写入才返回 ENROLLED；版本冲突不能覆盖新名单，也不能直接断定已满。
+
+## JDBC 名单存储
+
+[第 124 课](../../../docs/zh-CN/guide/09-extensions/13-jdbc-roster.md)使用测试范围的 H2，无需外部数据库。实现 starter 的 JdbcStore.find 和 replace，解除 JdbcStoreTest 禁用，沿用上面的测试命令。验证空名单、版本冲突与写入失败后的完整回滚。

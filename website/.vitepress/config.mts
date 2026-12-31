@@ -260,7 +260,8 @@ const advanced = [
       { text: '批次清单与数据质量校验', link: '/zh-CN/guide/09-extensions/09-batch-manifest' },
       { text: '学习日报逐项对账', link: '/zh-CN/guide/09-extensions/10-report-reconciliation' },
       { text: '数据工程综合验收', link: '/zh-CN/guide/09-extensions/11-data-review' },
-      { text: '课程报名的端口与适配器', link: '/zh-CN/guide/09-extensions/12-enrollment-ports' }
+      { text: '课程报名的端口与适配器', link: '/zh-CN/guide/09-extensions/12-enrollment-ports' },
+      { text: 'JDBC 名单适配器与事务回滚', link: '/zh-CN/guide/09-extensions/13-jdbc-roster' }
     ]
   }
 ]
