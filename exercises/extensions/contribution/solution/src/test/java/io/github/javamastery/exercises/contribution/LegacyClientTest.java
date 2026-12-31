@@ -21,6 +21,11 @@ class LegacyClientTest {
 
     @Test
     void aClientCompiledAgainstTheOldApiUsesTheNewLibrary() throws Exception {
+        var client = compileClient(temp);
+        assertEquals(1_073_741_824, runClient(client, PageCounts.class.getClassLoader()));
+    }
+
+    static Path compileClient(Path temp) throws IOException {
         var stub = Files.writeString(temp.resolve("PageCounts.java"), """
                 package io.github.javamastery.exercises.contribution;
                 public final class PageCounts {
@@ -41,12 +46,13 @@ class LegacyClientTest {
         var client = Files.createDirectory(temp.resolve("client"));
         compile(stub, oldApi, oldApi);
         compile(source, client, oldApi);
+        return client;
+    }
 
-        // The child sees the client bytecode; only the parent can supply PageCounts.
-        try (var loader = new URLClassLoader(new URL[] { client.toUri().toURL() },
-                PageCounts.class.getClassLoader())) {
+    static Object runClient(Path client, ClassLoader library) throws Exception {
+        try (var loader = new URLClassLoader(new URL[] { client.toUri().toURL() }, library)) {
             var legacy = Class.forName("LegacyClient", true, loader);
-            assertEquals(1_073_741_824, legacy.getMethod("count").invoke(null));
+            return legacy.getMethod("count").invoke(null);
         }
     }
 

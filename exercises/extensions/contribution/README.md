@@ -18,3 +18,7 @@ mvn -B -pl exercises/extensions/contribution/solution -am test
 ## 旧客户端自动验收
 
 [第 135 课](../../../docs/zh-CN/guide/09-extensions/24-contribution-binary-check.md)用 LegacyClientTest 固定旧签名，编译客户端后只使用新版库运行。实现 starter 的编译和加载步骤，解除该测试禁用；三课合计 8 项测试。
+
+## 发布产物验收
+
+[第 136 课](../../../docs/zh-CN/guide/09-extensions/25-contribution-jar-check.md)完成 PackagedCompatibilityIT 并解除禁用。从仓库根目录运行 `mvn -B -pl exercises/extensions/contribution -am clean verify`，检查每个模块的 8 项单元测试和 1 项 JAR 集成测试。

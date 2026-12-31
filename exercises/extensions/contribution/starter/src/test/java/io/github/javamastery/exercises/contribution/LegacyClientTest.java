@@ -22,6 +22,11 @@ class LegacyClientTest {
 
     @Test
     void aClientCompiledAgainstTheOldApiUsesTheNewLibrary() throws Exception {
+        var client = compileClient(temp);
+        assertEquals(1_073_741_824, runClient(client, PageCounts.class.getClassLoader()));
+    }
+
+    static Path compileClient(Path temp) throws IOException {
         var stub = Files.writeString(temp.resolve("PageCounts.java"), """
                 package io.github.javamastery.exercises.contribution;
                 public final class PageCounts {
@@ -42,7 +47,10 @@ class LegacyClientTest {
         var client = Files.createDirectory(temp.resolve("client"));
         compile(stub, oldApi, oldApi);
         compile(source, client, oldApi);
+        return client;
+    }
 
+    static Object runClient(Path client, ClassLoader library) throws Exception {
         throw new UnsupportedOperationException("Run the compiled client without oldApi on the runtime classpath");
     }
 
