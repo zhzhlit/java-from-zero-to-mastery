@@ -281,7 +281,8 @@ const advanced = [
       { text: '结业项目：可执行 JAR 端到端验收', link: '/zh-CN/guide/09-extensions/30-capstone-acceptance' },
       { text: '结业项目：只读目录预检命令', link: '/zh-CN/guide/09-extensions/31-capstone-check' },
       { text: '结业项目：目录发布回退演练', link: '/zh-CN/guide/09-extensions/32-capstone-recovery' },
-      { text: '结业项目：独立验收交付 JAR', link: '/zh-CN/guide/09-extensions/33-capstone-delivery' }
+      { text: '结业项目：独立验收交付 JAR', link: '/zh-CN/guide/09-extensions/33-capstone-delivery' },
+      { text: '结业项目：发布中的并发读验收', link: '/zh-CN/guide/09-extensions/34-capstone-visibility' }
     ]
   }
 ]

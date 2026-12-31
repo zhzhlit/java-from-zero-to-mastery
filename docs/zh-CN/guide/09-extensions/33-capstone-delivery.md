@@ -51,3 +51,7 @@ bash verify-catalog.sh catalog.jar
 ## 本章总结
 
 将构建、上传和使用者验收分开。用实际下载的产物通过检查，再将结果纳入发布门禁。
+
+## 下一步
+
+从单进程验收进一步检查[发布期间的并发读取](./34-capstone-visibility.md)。

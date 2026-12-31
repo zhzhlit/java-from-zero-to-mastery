@@ -26,3 +26,5 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 [第 143 课：目录发布回退演练](../../../docs/zh-CN/guide/09-extensions/32-capstone-recovery.md)完成 CatalogJarIT 的发布断言，记录已验收目录的快照，验证恢复后字节一致、坏快照被拒绝。solution 共运行 7 项 JAR 验收。
 
 [第 144 课：独立验收交付 JAR](../../../docs/zh-CN/guide/09-extensions/33-capstone-delivery.md)完成 starter 的 `verify-catalog.sh`。CI 下载同一次运行上传的 JAR 和脚本，用 JDK 21 验证 CLI，无需源码、Maven 或 Docker。
+
+[第 145 课：发布中的并发读验收](../../../docs/zh-CN/guide/09-extensions/34-capstone-visibility.md)完成 CatalogVisibilityTest 的快照比较，验证重开正式路径的读取者只能看到完整的旧版或新版。
