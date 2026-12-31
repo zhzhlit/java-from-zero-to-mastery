@@ -50,3 +50,7 @@ node --test flagship-project/service-review/solution/review.test.mjs
 ## 本章总结
 
 条件请求要在整条链路上保留验证头。按路由转发，才能让公开目录和会话接口保持各自的契约。
+
+## 下一步
+
+在相同的网关和数据下[测量响应正文字节](./catalog-transfer-baseline.md)，把可观测收益与未测指标分开。

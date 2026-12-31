@@ -22,3 +22,5 @@ node --test flagship-project/service-review/starter/review.test.mjs
 ## 公开目录条件请求
 
 第 152 课在原有停服恢复流程之前增加[公开目录条件请求验收](../../docs/zh-CN/projects/gateway-conditional-get.md)，复用同一组服务进程。
+
+第 153 课增加[目录响应正文的传输基线](../../docs/zh-CN/projects/catalog-transfer-baseline.md)。构建上述模块后，用 `node flagship-project/service-review/solution/measure-catalog-transfer.mjs` 输出 JSON 对比报告。
