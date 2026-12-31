@@ -270,7 +270,8 @@ const advanced = [
       { text: 'Android 页面重建与状态绑定', link: '/zh-CN/guide/09-extensions/19-android-binding' },
       { text: 'Android 刷新取消与状态回退', link: '/zh-CN/guide/09-extensions/20-android-cancel' },
       { text: 'Android 课程列表综合验收', link: '/zh-CN/guide/09-extensions/21-android-review' },
-      { text: '开源协作：最小复现与回归验证', link: '/zh-CN/guide/09-extensions/22-contribution-repro' }
+      { text: '开源协作：最小复现与回归验证', link: '/zh-CN/guide/09-extensions/22-contribution-repro' },
+      { text: '开源协作：公共 API 兼容性', link: '/zh-CN/guide/09-extensions/23-contribution-compatibility' }
     ]
   }
 ]

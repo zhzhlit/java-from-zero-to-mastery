@@ -10,3 +10,7 @@ mvn -B -pl exercises/extensions/contribution/solution -am test
 ```
 
 使用 JDK 21。完成后两组各应通过 4 项测试。只在本地练习写 Issue 和 PR 说明，不提交演练 Issue。
+
+## 兼容性检查
+
+[第 134 课](../../../docs/zh-CN/guide/09-extensions/23-contribution-compatibility.md)在保留 int 入口的前提下增加 long 重载。先完成上一课，再实现重载、复用计算并启用 PageCountsCompatibilityTest；两课合计 7 项测试。

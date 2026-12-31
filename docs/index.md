@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/22-contribution-repro
+      link: /zh-CN/guide/09-extensions/23-contribution-compatibility
 
 features:
   - title: 学习路线
