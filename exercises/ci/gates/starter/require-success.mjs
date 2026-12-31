@@ -2,7 +2,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 export const REQUIRED_JOBS = Object.freeze([
-  'verify-java', 'verify-docs', 'verify-containers', 'verify-delivery'
+  'verify-java', 'verify-docs', 'verify-containers', 'verify-delivery', 'verify-catalog-delivery'
 ]);
 
 export function requireSuccessfulJobs(needs) {

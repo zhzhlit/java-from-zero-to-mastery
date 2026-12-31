@@ -120,6 +120,24 @@ export function validateWorkflow(workflow) {
     '/actuator/health/readiness', 'Delivered image']) assert(deliveryRun.includes(required), `Missing delivery check: ${required}`);
   assert(!deliveryRun.includes('docker build'), 'Delivery must verify the exported image, not rebuild it');
 
+  const catalog = jobs['verify-catalog-delivery'];
+  const catalogArtifact = 'catalog-jar-${{ github.sha }}';
+  assert.deepEqual(needs(catalog), ['verify-java']);
+  const catalogUpload = java.steps.find(step => step.uses === 'actions/upload-artifact@v4'
+    && step.with?.name === catalogArtifact);
+  assert.equal(catalogUpload?.with.path, 'target/catalog-delivery/');
+  assert.equal(catalogUpload.with['if-no-files-found'], 'error');
+  assert.equal(catalogUpload.with.overwrite, true);
+  const stageCatalog = java.steps.findIndex(step => step.run?.includes('catalog-capstone-solution-*.jar'));
+  assert(stageCatalog > java.steps.findIndex(step => step.run === 'mvn -B clean verify'));
+  assert(java.steps.indexOf(catalogUpload) > stageCatalog);
+  assert.deepEqual(catalog.steps.map(step => step.uses ?? step.run), [
+    'actions/setup-java@v4', 'actions/download-artifact@v4', 'bash verify-catalog.sh catalog.jar'
+  ]);
+  assert.equal(catalog.steps[0].with['java-version'], '21');
+  assert.deepEqual(catalog.steps[1].with, { name: catalogArtifact, path: 'catalog' });
+  assert.equal(catalog.steps[2]['working-directory'], 'catalog');
+
   assert.equal(gate.name ?? 'verify', 'verify');
   assert.deepEqual(needs(gate).toSorted(), [...REQUIRED_JOBS].sort());
   assert.equal(gate.if, '${{ always() }}');

@@ -38,6 +38,7 @@ NEEDS_JSON='{}' node exercises/ci/gates/solution/require-success.mjs
 | verify-docs | 无 | npm ci、门禁测试、工作流契约、链接与文档构建 |
 | verify-containers | verify-java | Redis、非 root 容器、Compose/Flyway、Prometheus、middleware 冒烟及镜像归档 |
 | verify-delivery | verify-containers | 下载同一 SHA 的镜像归档，校验后运行，不重新构建 |
+| verify-catalog-delivery | verify-java | 下载同一 SHA 的结业 JAR，用 JDK 21 独立验收，不依赖 Docker |
 | verify | 上面四项 | always() 后读取真实 needs，只有全部 success 才通过 |
 
 文档验证不再被容器错误挡住；但整个 CI 的成功仍然要求容器和交付通过。Redis 验证选择三个原有 solution 模块及其 -am 依赖；四个显式集成 profile 均保留，没有通过删除或禁用测试实现“分层”。

@@ -10,13 +10,13 @@ import { createEvidence } from './write-evidence.mjs';
 
 test.skip('evidence contains only required job IDs and approved states', () => {
   const needs = Object.fromEntries(REQUIRED_JOBS.map((id, index) => [id, {
-    result: ['success', 'failure', 'cancelled', 'skipped'][index], outputs: { token: 'secret-token' }
+    result: ['success', 'failure', 'cancelled', 'skipped', 'success'][index], outputs: { token: 'secret-token' }
   }]));
   needs.extra = { result: 'failure', token: 'another-secret' };
   const report = createEvidence(needs);
   assert.deepEqual(report, { schemaVersion: 1, jobs: {
     'verify-java': 'success', 'verify-docs': 'failure',
-    'verify-containers': 'cancelled', 'verify-delivery': 'skipped'
+    'verify-containers': 'cancelled', 'verify-delivery': 'skipped', 'verify-catalog-delivery': 'success'
   } });
   assert.doesNotMatch(JSON.stringify(report), /secret|outputs|extra/);
 });
@@ -25,7 +25,7 @@ test.skip('missing and malformed results are explicit without copying raw values
   const report = createEvidence({ 'verify-java': { result: 'secret-token' }, 'verify-docs': null });
   assert.deepEqual(report.jobs, {
     'verify-java': 'invalid', 'verify-docs': 'invalid',
-    'verify-containers': 'missing', 'verify-delivery': 'missing'
+    'verify-containers': 'missing', 'verify-delivery': 'missing', 'verify-catalog-delivery': 'missing'
   });
   assert.doesNotMatch(JSON.stringify(report), /secret-token/);
   assert.equal(createEvidence(Object.create({ 'verify-java': { result: 'success' } })).jobs['verify-java'], 'missing');

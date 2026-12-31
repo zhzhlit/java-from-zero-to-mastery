@@ -34,6 +34,11 @@ const regressions = {
   'delivery dependency bypasses container checks': workflow => { workflow.jobs['verify-delivery'].needs = 'verify-java'; },
   'image artifact revision does not match': workflow => { workflow.jobs['verify-delivery'].steps[0].with.name = 'latest'; },
   'delivery rebuilds instead of verifies': workflow => { workflow.jobs['verify-delivery'].steps.at(-1).run += '\ndocker build .\n'; },
+  'catalog delivery waits for Docker': workflow => { workflow.jobs['verify-catalog-delivery'].needs = 'verify-containers'; },
+  'catalog delivery downloads a different revision': workflow => { workflow.jobs['verify-catalog-delivery'].steps[1].with.name = 'latest'; },
+  'catalog delivery rebuilds instead of running the artifact': workflow => {
+    workflow.jobs['verify-catalog-delivery'].steps[2].run = 'mvn package';
+  },
   'gate is replaced with unconditional success': workflow => { gateCheck(workflow).run = 'exit 0'; },
   'gate input is not the real needs results': workflow => { gateCheck(workflow).env.NEEDS_JSON = '{}'; },
   'Java runtime version drifts': workflow => { workflow.jobs['verify-java'].steps[1].with['java-version'] = '17'; },

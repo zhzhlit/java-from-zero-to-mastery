@@ -27,6 +27,23 @@ jobs:
       - name: Verify catalog outage and recovery through the gateway
         timeout-minutes: 5
         run: node --test flagship-project/service-review/solution/review.test.mjs
+      - name: Stage verified catalog JAR
+        shell: bash
+        run: |
+          jars=(exercises/extensions/capstone/solution/target/catalog-capstone-solution-*.jar)
+          test "${#jars[@]}" -eq 1
+          test -f "${jars[0]}"
+          mkdir -p target/catalog-delivery
+          cp "${jars[0]}" target/catalog-delivery/catalog.jar
+          cp exercises/extensions/capstone/solution/verify-catalog.sh target/catalog-delivery/
+      - name: Upload catalog delivery bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: catalog-jar-${{ github.sha }}
+          path: target/catalog-delivery/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
       - name: Upload failed Java test reports
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
@@ -222,8 +239,26 @@ jobs:
           test "$ready" = true
           curl --fail --silent --max-time 2 "http://127.0.0.1:${port}/api/courses" | jq --exit-status 'length == 1 and .[0].id == 1 and .[0].title == "Delivered image"'
 
+  verify-catalog-delivery:
+    needs: verify-java
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Download catalog delivery bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: catalog-jar-${{ github.sha }}
+          path: catalog
+      - name: Run delivered catalog JAR without rebuilding
+        working-directory: catalog
+        run: bash verify-catalog.sh catalog.jar
+
   verify:
-    needs: [verify-java, verify-docs, verify-containers, verify-delivery]
+    needs: [verify-java, verify-docs, verify-containers, verify-delivery, verify-catalog-delivery]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
