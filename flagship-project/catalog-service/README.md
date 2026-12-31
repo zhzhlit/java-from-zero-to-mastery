@@ -14,6 +14,8 @@
 
 [第 155 课：启动时加载外部目录快照](../../docs/zh-CN/projects/catalog-external-snapshot.md)使用 `--course.catalog.snapshot-file=本地文件路径` 替换内置目录。文件缺失或无效会阻止启动。
 
+[第 157 课：离线预检目录快照](../../docs/zh-CN/projects/catalog-offline-check.md)使用 `--check-catalog-snapshot <file.json>` 运行同一套启动校验，但不监听端口。
+
 从仓库根目录构建并运行：
 
 ```bash

@@ -28,6 +28,10 @@ class CatalogController {
         // Use the mapper here to prepare the response snapshots once at startup.
     }
 
+    int snapshotCount() {
+        throw new UnsupportedOperationException("Count the prepared public course snapshots");
+    }
+
     @GetMapping("/catalog/courses/{code}")
     ResponseEntity<byte[]> detail(@PathVariable("code") String code) {
         throw new UnsupportedOperationException("Return the cached JSON and ETag for a normalized code, or 404");

@@ -48,6 +48,10 @@ class CatalogController {
         catalog = Map.copyOf(snapshots);
     }
 
+    int snapshotCount() {
+        return catalog.size();
+    }
+
     @GetMapping(value = "/catalog/courses/{code}", produces = MediaType.APPLICATION_JSON_VALUE)
     ResponseEntity<byte[]> detail(@PathVariable("code") String code) {
         Snapshot snapshot = catalog.get(code.strip().toUpperCase(Locale.ROOT));

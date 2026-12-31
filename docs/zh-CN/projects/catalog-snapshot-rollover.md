@@ -53,3 +53,7 @@ node --test flagship-project/service-review/solution/review.test.mjs
 ## 本章总结
 
 让已持有旧数据的消费者跨过更新和回退，才能验证缓存、服务和用户状态的实际交互。
+
+## 下一步
+
+在停服务之前用[离线预检命令](./catalog-offline-check.md)检查即将部署的文件。
