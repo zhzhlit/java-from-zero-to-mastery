@@ -8,7 +8,12 @@ import static io.github.javamastery.exercises.architecture.Enrollment.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @org.junit.jupiter.api.Disabled("Complete Enrollment and MemoryStore first")
-class EnrollmentTest {
+class EnrollmentTest implements StoreContract {
+    @Override
+    public Store store() {
+        return store;
+    }
+
     private final MemoryStore store = new MemoryStore(new Roster("A", 1, Set.of(), 0),
             new Roster("B", 2, Set.of("bob"), 7));
     private final Enrollment enrollment = new Enrollment(store);

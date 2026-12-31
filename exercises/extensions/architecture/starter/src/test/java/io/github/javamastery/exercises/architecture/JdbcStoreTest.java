@@ -13,7 +13,12 @@ import static io.github.javamastery.exercises.architecture.Enrollment.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 @org.junit.jupiter.api.Disabled("Complete Enrollment and JdbcStore first")
-class JdbcStoreTest {
+class JdbcStoreTest implements StoreContract {
+    @Override
+    public Store store() {
+        return store;
+    }
+
     private final JdbcDataSource source = new JdbcDataSource();
     private final JdbcStore store = new JdbcStore(source);
     private Connection keeper;

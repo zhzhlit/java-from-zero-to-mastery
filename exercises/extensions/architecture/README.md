@@ -14,3 +14,7 @@ mvn -B -pl exercises/extensions/architecture/solution -am test
 ## JDBC 名单存储
 
 [第 124 课](../../../docs/zh-CN/guide/09-extensions/13-jdbc-roster.md)使用测试范围的 H2，无需外部数据库。实现 starter 的 JdbcStore.find 和 replace，解除 JdbcStoreTest 禁用，沿用上面的测试命令。验证空名单、版本冲突与写入失败后的完整回滚。
+
+## 共用存储契约
+
+[第 125 课](../../../docs/zh-CN/guide/09-extensions/14-store-contract.md)让 EnrollmentTest 和 JdbcStoreTest 继承相同的 JUnit 测试。完成前两课后，在 starter 的 StoreContract 中实现 afterBothReads，移除并发方法的禁用标记。运行上面的命令，两种适配器应各通过 5 项测试。

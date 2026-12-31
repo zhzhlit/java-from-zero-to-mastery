@@ -261,7 +261,8 @@ const advanced = [
       { text: '学习日报逐项对账', link: '/zh-CN/guide/09-extensions/10-report-reconciliation' },
       { text: '数据工程综合验收', link: '/zh-CN/guide/09-extensions/11-data-review' },
       { text: '课程报名的端口与适配器', link: '/zh-CN/guide/09-extensions/12-enrollment-ports' },
-      { text: 'JDBC 名单适配器与事务回滚', link: '/zh-CN/guide/09-extensions/13-jdbc-roster' }
+      { text: 'JDBC 名单适配器与事务回滚', link: '/zh-CN/guide/09-extensions/13-jdbc-roster' },
+      { text: '报名存储契约与并发验证', link: '/zh-CN/guide/09-extensions/14-store-contract' }
     ]
   }
 ]

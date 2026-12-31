@@ -12,7 +12,12 @@ import org.junit.jupiter.api.Test;
 import static io.github.javamastery.exercises.architecture.Enrollment.*;
 import static org.junit.jupiter.api.Assertions.*;
 
-class JdbcStoreTest {
+class JdbcStoreTest implements StoreContract {
+    @Override
+    public Store store() {
+        return store;
+    }
+
     private final JdbcDataSource source = new JdbcDataSource();
     private final JdbcStore store = new JdbcStore(source);
     private Connection keeper;
