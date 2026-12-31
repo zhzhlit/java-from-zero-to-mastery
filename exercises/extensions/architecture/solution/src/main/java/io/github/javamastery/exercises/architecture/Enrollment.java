@@ -30,6 +30,15 @@ public final class Enrollment {
         this.store = store;
     }
 
+    public Result enrollWithRetry(String course, String learner, int maxAttempts) {
+        if (maxAttempts < 1) throw new IllegalArgumentException("At least one attempt is required");
+        // Each conflict invalidates the snapshot. Re-run the whole use case, not just replace.
+        for (int remaining = maxAttempts; ; remaining--) {
+            var result = enroll(course, learner);
+            if (result != Result.CONFLICT || remaining == 1) return result;
+        }
+    }
+
     public Result enroll(String course, String learner) {
         if (course == null || course.isBlank() || learner == null || learner.isBlank()) {
             throw new IllegalArgumentException("Course and learner are required");

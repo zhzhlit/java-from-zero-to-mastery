@@ -30,6 +30,10 @@ public final class Enrollment {
         this.store = store;
     }
 
+    public Result enrollWithRetry(String course, String learner, int maxAttempts) {
+        throw new UnsupportedOperationException("Retry only conflicts within the total attempt budget");
+    }
+
     public Result enroll(String course, String learner) {
         throw new UnsupportedOperationException("Validate the request and save a new roster only when a seat is available");
     }

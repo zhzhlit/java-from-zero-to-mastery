@@ -18,3 +18,7 @@ mvn -B -pl exercises/extensions/architecture/solution -am test
 ## 共用存储契约
 
 [第 125 课](../../../docs/zh-CN/guide/09-extensions/14-store-contract.md)让 EnrollmentTest 和 JdbcStoreTest 继承相同的 JUnit 测试。完成前两课后，在 starter 的 StoreContract 中实现 afterBothReads，移除并发方法的禁用标记。运行上面的命令，两种适配器应各通过 5 项测试。
+
+## 有限重试
+
+[第 126 课](../../../docs/zh-CN/guide/09-extensions/15-enrollment-retry.md)在原有单次报名逻辑上实现 Enrollment.enrollWithRetry。完成 starter 后解除 EnrollmentRetryTest 禁用。总尝试次数含首次调用，仅在 CONFLICT 时重读名单。
