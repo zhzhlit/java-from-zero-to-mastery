@@ -24,7 +24,15 @@ async function assertUnchanged(sendRaw, tag) {
   assert.equal(await response.text(), '');
 }
 
-export async function reviewCatalogRollover({ original, send, sendRaw, stopCatalog, restartCatalog }) {
+export async function promoteCatalog({ checkCatalogUpgrade, stopCatalog, restartCatalog }, baseline, candidate) {
+  const check = await checkCatalogUpgrade(baseline, candidate);
+  if (check.code !== 0) return check;
+  await stopCatalog();
+  await restartCatalog({ snapshotFile: candidate });
+  return check;
+}
+
+export async function reviewCatalogRollover({ original, send, sendRaw, stopCatalog, restartCatalog, checkCatalogUpgrade }) {
   const firstTag = await assertCatalogVersion(sendRaw, original.body);
   assert.deepEqual(await send(web), original);
   const progressWrite = await send(web + '/lessons/core-oop/progress', {
@@ -38,18 +46,45 @@ export async function reviewCatalogRollover({ original, send, sendRaw, stopCatal
 
   const dir = await mkdtemp(join(tmpdir(), 'java-mastery-catalog-'));
   try {
+    const basics = await send('/api/catalog/courses/JAVA-BASICS');
+    assert.equal(basics.status, 200);
+    const baseline = join(dir, 'approved catalog.json');
+    await writeFile(baseline, JSON.stringify([basics.body, original.body]), 'utf8');
+
     const second = { ...original.body, title: original.body.title + ' (updated)' };
-    const file = join(dir, 'updated catalog.json');
-    await writeFile(file, JSON.stringify([second]), 'utf8');
+    const incompatible = join(dir, 'incompatible catalog.json');
+    await writeFile(incompatible, JSON.stringify([second]), 'utf8');
+    const compatible = join(dir, 'updated catalog.json');
+    await writeFile(compatible, JSON.stringify([basics.body, second]), 'utf8');
 
     // Keep Web and gateway alive so both changes exercise an already warm Web snapshot.
-    await stopCatalog();
-    assert.equal((await send(web)).status, 503);
-    await restartCatalog({ snapshotFile: file });
+    let stops = 0;
+    const release = {
+      checkCatalogUpgrade,
+      restartCatalog,
+      stopCatalog: async () => {
+        stops++;
+        await stopCatalog();
+        assert.equal((await send(web)).status, 503);
+      }
+    };
+    const blocked = await promoteCatalog(release, baseline, incompatible);
+    assert.equal(blocked.code, 4, blocked.stderr);
+    assert.equal(blocked.stderr.trim(), 'Removed course: JAVA-BASICS');
+    assert.equal(stops, 0);
+    await assertUnchanged(sendRaw, firstTag);
+    assert.deepEqual(await send('/api/catalog/courses/JAVA-BASICS'), basics);
+    assert.deepEqual(await send(progress), saved);
+
+    const approved = await promoteCatalog(release, baseline, compatible);
+    assert.equal(approved.code, 0, approved.stderr);
+    assert.equal(approved.stdout.trim(), 'Compatible catalog courses: 2');
+    assert.equal(stops, 1);
 
     const secondTag = await assertCatalogVersion(sendRaw, second, conditional(firstTag));
     assert.notEqual(secondTag, firstTag);
     assert.deepEqual(await send(web), { status: 200, body: second });
+    assert.deepEqual(await send('/api/catalog/courses/JAVA-BASICS'), basics);
     await assertUnchanged(sendRaw, secondTag);
     assert.deepEqual(await send(progress), saved);
 

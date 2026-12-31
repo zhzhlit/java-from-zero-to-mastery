@@ -57,3 +57,7 @@ java -jar "$jar" --check-catalog-upgrade "$file" "$file"
 ## 本章总结
 
 能加载和能兼容升级是两项不同的证据。上线前应用同一份候选数据分别验证这两件事。
+
+## 下一步
+
+让[发布前门禁](./catalog-release-gate.md)在停服之前执行双文件审查，并用实际请求核对拒绝、切换和回退。

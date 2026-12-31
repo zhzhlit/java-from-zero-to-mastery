@@ -1,9 +1,12 @@
-import { spawn } from 'node:child_process';
+import { execFile, spawn } from 'node:child_process';
 import { readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline';
+import { promisify } from 'node:util';
 
 const root = new URL('../', import.meta.url);
+const execute = promisify(execFile);
+const javaEnv = () => ({ PATH: process.env.PATH, JAVA_HOME: process.env.JAVA_HOME, LANG: process.env.LANG });
 
 async function jar(module) {
   const target = new URL(`${module}/solution/target/`, root);
@@ -15,7 +18,7 @@ async function jar(module) {
 async function launch(args, pattern, cleanup) {
   const child = spawn('java', args, {
     stdio: ['ignore', 'pipe', 'inherit'],
-    env: { PATH: process.env.PATH, JAVA_HOME: process.env.JAVA_HOME, LANG: process.env.LANG }
+    env: javaEnv()
   });
   const lines = createInterface({ input: child.stdout });
   const closed = new Promise(resolve => child.once('close', resolve));
@@ -81,6 +84,8 @@ export async function withServices(review) {
       original,
       send: (path, options) => request(entry.port, path, options),
       sendRaw: (path, options) => rawRequest(entry.port, path, options),
+      checkCatalogUpgrade: (baselineFile, candidateFile) =>
+        checkCatalogUpgrade(catalogJar, baselineFile, candidateFile),
       stopCatalog: () => catalog.stop(),
       restartCatalog: async ({ snapshotFile } = {}) => {
         const args = snapshotFile ? [`--course.catalog.snapshot-file=${snapshotFile}`] : [];
@@ -89,6 +94,18 @@ export async function withServices(review) {
     });
   } finally {
     for (const stop of cleanup.reverse()) await stop();
+  }
+}
+
+async function checkCatalogUpgrade(jar, baseline, candidate) {
+  try {
+    const { stdout, stderr } = await execute('java', ['-jar', jar, '--check-catalog-upgrade', baseline, candidate],
+      { env: javaEnv(), timeout: 15000 });
+    return { code: 0, stdout, stderr };
+  } catch (error) {
+    // Unexpected process failures or timeouts stop the attempt before any service change.
+    if (![2, 3, 4].includes(error.code)) throw error;
+    return { code: error.code, stdout: error.stdout, stderr: error.stderr };
   }
 }
 

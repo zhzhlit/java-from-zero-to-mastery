@@ -226,6 +226,7 @@ v0.9.0 已提供 [Spring Boot 课程管理实战](./course-manager-web.md)，完
 - v0.21.7：[目录换版与回退联调](./catalog-snapshot-rollover.md)，只重启目录服务，核对网关标签、Web 详情和个人进度跨版本行为。
 - v0.21.8：[离线预检目录快照](./catalog-offline-check.md)，正式换版前用同一 JAR 实际准备快照，不占用服务端口。
 - v0.21.9：[目录换版兼容审查](./catalog-upgrade-check.md)，在确认候选文件可用之外，定位即将消失的课程和课节标识。
+- v0.22.0：[目录发布前门禁演练](./catalog-release-gate.md)，拒绝不兼容候选时不停止目录服务，通过审查后才演练切换和回退。
 
 **非目标**
 

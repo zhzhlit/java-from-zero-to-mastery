@@ -26,3 +26,5 @@ node --test flagship-project/service-review/starter/review.test.mjs
 第 153 课增加[目录响应正文的传输基线](../../docs/zh-CN/projects/catalog-transfer-baseline.md)。构建上述模块后，用 `node flagship-project/service-review/solution/measure-catalog-transfer.mjs` 输出 JSON 对比报告。
 
 第 156 课增加[目录换版与回退联调](../../docs/zh-CN/projects/catalog-snapshot-rollover.md)。执行同一联调命令，验证仅重启目录进程时的标签变化、Web 正文和进度。
+
+第 159 课增加[目录发布前门禁演练](../../docs/zh-CN/projects/catalog-release-gate.md)。联调用实际 JAR 拒绝不兼容文件，先确认原服务没有被停止，再换入兼容文件并回退。

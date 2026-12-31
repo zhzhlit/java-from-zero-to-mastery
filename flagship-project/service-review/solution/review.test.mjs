@@ -17,6 +17,6 @@ test('gateway scopes validators and catalog outage does not block progress write
   });
 });
 
-test('catalog replacement and rollback change validators without losing progress', async () => {
+test('catalog release gate blocks incompatible changes before restart and preserves rollback', async () => {
   await withServices(reviewCatalogRollover);
 });
