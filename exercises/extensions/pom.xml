@@ -14,5 +14,6 @@
         <module>architecture</module>
         <module>android</module>
         <module>contribution</module>
+        <module>capstone</module>
     </modules>
 </project>

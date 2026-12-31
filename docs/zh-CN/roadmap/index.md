@@ -238,6 +238,10 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 134. [开源协作：公共 API 兼容性](../guide/09-extensions/23-contribution-compatibility.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/202f0b43e0e3e96a41f825b3bde4586a383499e3)
 135. [开源协作：自动验证二进制兼容性](../guide/09-extensions/24-contribution-binary-check.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/603d7b0b6dffb4f186cd564ccdbadbf555a88740)
 136. [开源协作：用发布 JAR 验证旧客户端](../guide/09-extensions/25-contribution-jar-check.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/997f9c0e7af95a6744cd4787fb30432ebcae47a8)
-137. [开源协作：发布验收与失败证据](../guide/09-extensions/26-contribution-review.md)
+137. [开源协作：发布验收与失败证据](../guide/09-extensions/26-contribution-review.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/0dc09b3ecf72b27043394c9c0d91d607fd4b24d9)
+
+结业项目：把核心 Java、数据校验、架构边界和发布验收串成一次可交付的目录导入。
+
+138. [结业项目：课程目录导入预检](../guide/09-extensions/27-capstone-catalog.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。
