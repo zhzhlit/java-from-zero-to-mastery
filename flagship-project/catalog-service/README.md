@@ -4,6 +4,8 @@
 
 [第 101 课：目录服务容器化与健康探针](../../docs/zh-CN/projects/catalog-image.md)提供探针和镜像练习。构建后执行 `bash flagship-project/catalog-service/verify-image.sh solution` 验证镜像，需要 Docker、curl 和 jq。
 
+[第 149 课：课程详情的条件 GET](../../docs/zh-CN/projects/catalog-conditional-get.md)在公开目录路由加入 ETag，通过实际 HTTP 请求验证 `200`、`304` 和 `404`。
+
 从仓库根目录构建并运行：
 
 ```bash

@@ -62,3 +62,5 @@ mvn -B -pl flagship-project/course-manager-web/starter -Dtest=CatalogClientTest 
 目录可以独立启动、更新和停机，代价是多一次网络调用。它使用与演示课程一致的静态快照，没有同步 H2 的变更，因此不适用于自定义课程或压测数据。写入进度始终按本地课节校验，不依据远程快照授权。
 
 如果快照滞后，为什么本地回退可能显示另一份课程？哪些错误值得重试？先区分 404、超时与 5xx，再决定是否降级。
+
+进阶：[课程详情的条件 GET](./catalog-conditional-get.md)演示如何让只读目录服务在内容未变化时省去重复响应体。
