@@ -18,3 +18,5 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 ## 命令行交付
 
 [第 140 课：可执行目录发布命令](../../../docs/zh-CN/guide/09-extensions/29-capstone-cli.md)实现 CatalogCli.run 并启用 CatalogCliTest。三课合计 12 项测试；使用 `mvn -B -pl exercises/extensions/capstone/solution -am package` 打包后可通过 `java -jar` 调用。
+
+[第 141 课：可执行 JAR 端到端验收](../../../docs/zh-CN/guide/09-extensions/30-capstone-acceptance.md)实现 CatalogJarIT 中的子进程启动逻辑。使用 `mvn -B -pl exercises/extensions/capstone/solution -am verify` 打包并运行 4 项 JAR 验收，结果见 solution 的 `target/failsafe-reports`。

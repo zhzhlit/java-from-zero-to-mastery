@@ -70,4 +70,4 @@ java -jar exercises/extensions/capstone/solution/target/catalog-capstone-solutio
 
 ## 下一步
 
-把真实 java -jar 的退出码和目标文件检查纳入发布验收。
+将[可执行 JAR 的退出码和目标文件检查](./30-capstone-acceptance.md)纳入发布验收。
