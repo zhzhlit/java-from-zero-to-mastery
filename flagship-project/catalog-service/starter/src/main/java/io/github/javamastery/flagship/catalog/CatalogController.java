@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -23,7 +24,7 @@ class CatalogController {
                     new Lesson("core-collections", "集合、泛型与 Stream", 75),
                     new Lesson("core-io-time", "异常、文件与时间 API", 60))));
 
-    CatalogController(ObjectMapper mapper) {
+    CatalogController(ObjectMapper mapper, @Value("${course.catalog.snapshot-file:}") String snapshotFile) {
         // Use the mapper here to prepare the response snapshots once at startup.
     }
 

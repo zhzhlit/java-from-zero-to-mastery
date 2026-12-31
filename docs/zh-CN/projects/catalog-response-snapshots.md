@@ -45,3 +45,7 @@ mvn -B -pl flagship-project/catalog-service/solution -am verify
 ## 本章总结
 
 将静态表示生成移出请求路径，并从实际响应字节派生标签；这样可以分别验证对外契约和内部工作量。
+
+## 下一步
+
+[启动时加载外部目录快照](./catalog-external-snapshot.md)，把演示数据的交付从应用构建中拆出来。

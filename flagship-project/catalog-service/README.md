@@ -12,6 +12,8 @@
 
 [第 154 课：预生成目录响应快照](../../docs/zh-CN/projects/catalog-response-snapshots.md)在启动时一次性生成静态目录 JSON 和标签，保留条件请求的对外行为。
 
+[第 155 课：启动时加载外部目录快照](../../docs/zh-CN/projects/catalog-external-snapshot.md)使用 `--course.catalog.snapshot-file=本地文件路径` 替换内置目录。文件缺失或无效会阻止启动。
+
 从仓库根目录构建并运行：
 
 ```bash

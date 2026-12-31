@@ -318,6 +318,7 @@ const projects = {
     { text: '网关转发公开目录条件请求', link: '/zh-CN/projects/gateway-conditional-get' },
     { text: '目录响应正文的传输基线', link: '/zh-CN/projects/catalog-transfer-baseline' },
     { text: '预生成目录响应快照', link: '/zh-CN/projects/catalog-response-snapshots' },
+    { text: '启动时加载外部目录快照', link: '/zh-CN/projects/catalog-external-snapshot' },
     { text: '目录调用超时、重试与降级', link: '/zh-CN/projects/catalog-resilience' },
     { text: '网关路由与统一入口', link: '/zh-CN/projects/course-gateway' },
     { text: '微服务拆分复盘', link: '/zh-CN/projects/service-review' },

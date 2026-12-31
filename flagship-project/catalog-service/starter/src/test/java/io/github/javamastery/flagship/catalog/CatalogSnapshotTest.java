@@ -14,7 +14,7 @@ class CatalogSnapshotTest {
     @Test
     void serializesEachEntryAtStartupButNeverDuringLookup() throws Exception {
         var mapper = spy(new ObjectMapper());
-        var catalog = new CatalogController(mapper);
+        var catalog = new CatalogController(mapper, "");
         verify(mapper, times(2)).writeValueAsBytes(any(CatalogController.Detail.class));
         clearInvocations(mapper);
 
@@ -32,9 +32,9 @@ class CatalogSnapshotTest {
     @Test
     void theSameRepresentationKeepsItsTagAcrossInstances() throws Exception {
         var mapper = new ObjectMapper();
-        var first = new CatalogController(mapper).detail("JAVA-CORE");
-        var same = new CatalogController(mapper.copy()).detail("JAVA-CORE");
-        var formatted = new CatalogController(mapper.copy().enable(SerializationFeature.INDENT_OUTPUT))
+        var first = new CatalogController(mapper, "").detail("JAVA-CORE");
+        var same = new CatalogController(mapper.copy(), "").detail("JAVA-CORE");
+        var formatted = new CatalogController(mapper.copy().enable(SerializationFeature.INDENT_OUTPUT), "")
                 .detail("JAVA-CORE");
 
         assertArrayEquals(first.getBody(), same.getBody());

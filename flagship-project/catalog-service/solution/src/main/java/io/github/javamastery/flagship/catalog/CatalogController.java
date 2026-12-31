@@ -1,7 +1,8 @@
 package io.github.javamastery.flagship.catalog;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HashMap;
@@ -9,6 +10,7 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,10 +34,12 @@ class CatalogController {
 
     private final Map<String, Snapshot> catalog;
 
-    CatalogController(ObjectMapper mapper) throws JsonProcessingException, NoSuchAlgorithmException {
+    CatalogController(ObjectMapper mapper, @Value("${course.catalog.snapshot-file:}") String snapshotFile)
+            throws IOException, NoSuchAlgorithmException {
+        var courses = snapshotFile.isBlank() ? COURSES : CatalogSource.read(mapper, Path.of(snapshotFile));
         var snapshots = new HashMap<String, Snapshot>();
         var digest = MessageDigest.getInstance("SHA-256");
-        for (Detail course : COURSES) {
+        for (Detail course : courses) {
             // Derive the validator from the same immutable bytes that the endpoint serves.
             byte[] json = mapper.writeValueAsBytes(course);
             String etag = "W/\"" + HexFormat.of().formatHex(digest.digest(json)) + "\"";

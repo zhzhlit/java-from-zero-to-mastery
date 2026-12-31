@@ -1,0 +1,14 @@
+[
+  {
+    "code": "CUSTOM",
+    "title": "From a file",
+    "level": "CORE",
+    "lessons": [
+      {
+        "id": "first",
+        "title": "Introduction",
+        "durationMinutes": 30
+      }
+    ]
+  }
+]
