@@ -32,3 +32,5 @@ mvn -B -pl exercises/extensions/capstone/solution -am test
 [第 146 课：比较两版课程目录](../../../docs/zh-CN/guide/09-extensions/35-capstone-diff.md)实现 CatalogDiff 和 `--diff` 命令，检查两份合法目录的新增、删除和修改，不发布任何文件。
 
 [第 147 课：UTF-8 输入兼容](../../../docs/zh-CN/guide/09-extensions/36-capstone-encoding.md)在 CatalogImport 中处理 UTF-8 文件开头的 BOM，验证比较不误报、发布始终输出无 BOM 的 UTF-8。
+
+[第 148 课：综合交付验收](../../../docs/zh-CN/guide/09-extensions/37-capstone-review.md)从交付目录运行 `bash verify-catalog.sh catalog.jar`，验证同一个 JAR 完成基线发布、候选差异、拒绝坏输入与快照回退。

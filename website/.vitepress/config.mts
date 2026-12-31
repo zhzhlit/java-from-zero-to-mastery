@@ -284,7 +284,8 @@ const advanced = [
       { text: '结业项目：独立验收交付 JAR', link: '/zh-CN/guide/09-extensions/33-capstone-delivery' },
       { text: '结业项目：发布中的并发读验收', link: '/zh-CN/guide/09-extensions/34-capstone-visibility' },
       { text: '结业项目：比较两版课程目录', link: '/zh-CN/guide/09-extensions/35-capstone-diff' },
-      { text: '结业项目：UTF-8 输入兼容', link: '/zh-CN/guide/09-extensions/36-capstone-encoding' }
+      { text: '结业项目：UTF-8 输入兼容', link: '/zh-CN/guide/09-extensions/36-capstone-encoding' },
+      { text: '结业项目：综合交付验收', link: '/zh-CN/guide/09-extensions/37-capstone-review' }
     ]
   }
 ]

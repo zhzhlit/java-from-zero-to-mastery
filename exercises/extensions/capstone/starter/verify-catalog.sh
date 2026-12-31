@@ -9,12 +9,16 @@ fi
 jar=$1
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-input="$work/input catalog.tsv"
+baseline="$work/baseline.tsv"
+candidate="$work/candidate catalog.tsv"
 live="$work/live catalog.tsv"
+snapshot="$work/approved.tsv"
 
-printf ' java \t Java Basics \t30\r\n' > "$input"
-printf 'java\tJava Basics\t30\n' > "$work/expected.tsv"
+printf ' java \t Java Basics \t30\r\nsql\tSQL\t45\r\n' > "$baseline"
+printf 'java\tJava Basics\t30\nsql\tSQL\t45\n' > "$work/baseline expected.tsv"
+printf '\357\273\277java\tJava Basics\t60\r\ngit\tGit\t20\r\n' > "$candidate"
+printf 'java\tJava Basics\t60\ngit\tGit\t20\n' > "$work/candidate expected.tsv"
 
-# Complete the checks against the JAR, including the rejected publication.
+# Implement the staged checks and only report success after byte-for-byte rollback.
 printf 'The catalog delivery checks are not implemented.\n' >&2
 exit 1
