@@ -20,3 +20,7 @@ mvn -B -pl exercises/extensions/android/solution -am test
 ## 页面重建
 
 [第 130 课](../../../docs/zh-CN/guide/09-extensions/19-android-binding.md)在同一个 CourseScreen 上交替绑定两个视图。完成 bind 和状态通知，解除 CourseBindingTest 禁用，再运行上面的命令。三课合计 15 项测试。
+
+## 取消刷新
+
+[第 131 课](../../../docs/zh-CN/guide/09-extensions/20-android-cancel.md)区分视图解绑和用户主动取消。完成 CourseScreen.cancel 与 CourseLoader.refreshCancellable，解除 CourseCancellationTest 禁用。四课合计 20 项测试。

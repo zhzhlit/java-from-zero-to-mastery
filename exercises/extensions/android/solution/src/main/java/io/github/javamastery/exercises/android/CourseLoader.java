@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.concurrent.Executor;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class CourseLoader {
     @FunctionalInterface
@@ -25,13 +26,25 @@ public final class CourseLoader {
 
     // Called on the UI thread. The owner supplies and manages both executors.
     public void refresh() {
+        refreshCancellable();
+    }
+
+    public Runnable refreshCancellable() {
         var request = screen.refresh();
+        var cancelled = new AtomicBoolean();
         try {
-            worker.execute(() -> load(request));
+            worker.execute(() -> {
+                // Do not start queued I/O after cancellation. In-flight results are gated by the screen.
+                if (!cancelled.get()) load(request);
+            });
         } catch (RejectedExecutionException rejected) {
             // The worker never accepted the task; we are still on the UI thread.
             screen.fail(request);
         }
+        return () -> {
+            cancelled.set(true);
+            screen.cancel(request);
+        };
     }
 
     private void load(CourseScreen.Request request) {

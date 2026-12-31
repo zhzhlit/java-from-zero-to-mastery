@@ -20,6 +20,7 @@ public final class CourseScreen {
 
     private State state = new State(Phase.IDLE, List.of());
     private Request active;
+    private Phase beforeRefresh;
     private Consumer<State> renderer;
     private Object binding;
 
@@ -54,7 +55,15 @@ public final class CourseScreen {
         return state;
     }
 
+    public void cancel(Request request) {
+        if (active == null || active != request) return;
+        active = null;
+        publish(new State(beforeRefresh, state.titles()));
+    }
+
     public Request refresh() {
+        // Overlapping refreshes share the last stable phase, never another LOADING state.
+        if (active == null) beforeRefresh = state.phase();
         var request = new Request();
         active = request;
         publish(new State(Phase.LOADING, state.titles()));

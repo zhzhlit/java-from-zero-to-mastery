@@ -267,7 +267,8 @@ const advanced = [
       { text: '报名架构综合验收', link: '/zh-CN/guide/09-extensions/16-enrollment-review' },
       { text: 'Android 课程列表的页面状态', link: '/zh-CN/guide/09-extensions/17-android-state' },
       { text: 'Android 后台加载与界面回调', link: '/zh-CN/guide/09-extensions/18-android-loader' },
-      { text: 'Android 页面重建与状态绑定', link: '/zh-CN/guide/09-extensions/19-android-binding' }
+      { text: 'Android 页面重建与状态绑定', link: '/zh-CN/guide/09-extensions/19-android-binding' },
+      { text: 'Android 刷新取消与状态回退', link: '/zh-CN/guide/09-extensions/20-android-cancel' }
     ]
   }
 ]

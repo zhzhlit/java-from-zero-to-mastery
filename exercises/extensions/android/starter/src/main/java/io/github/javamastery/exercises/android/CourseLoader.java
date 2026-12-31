@@ -23,6 +23,10 @@ public final class CourseLoader {
         this.ui = ui;
     }
 
+    public Runnable refreshCancellable() {
+        throw new UnsupportedOperationException("Return a UI cancellation action and skip queued reads after cancellation");
+    }
+
     // Called on the UI thread. The owner supplies and manages both executors.
     public void refresh() {
         throw new UnsupportedOperationException("Load off the UI thread and deliver a snapshot or failure");

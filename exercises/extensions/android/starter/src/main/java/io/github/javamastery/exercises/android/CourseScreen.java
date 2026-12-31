@@ -31,6 +31,10 @@ public final class CourseScreen {
         return state;
     }
 
+    public void cancel(Request request) {
+        throw new UnsupportedOperationException("Restore the last non-loading state only for the active request");
+    }
+
     public Request refresh() {
         throw new UnsupportedOperationException("Start a request and retain the visible titles");
     }
