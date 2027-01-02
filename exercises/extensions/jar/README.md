@@ -65,3 +65,5 @@ mvn -B -pl exercises/extensions/jar/solution -am clean verify
 [第 163 课](../../../docs/zh-CN/guide/09-extensions/41-reactor-inventory.md)用 `--reactor --list-pairs` 导出完整或按关键词筛选的配对清单。
 
 [第 164 课](../../../docs/zh-CN/guide/09-extensions/42-reactor-pair-audit.md)增加 `--check-pairs`，检查指定目录下已登记的练习是否缺少配对模块或 README，并接入 Java CI。
+
+[第 165 课](../../../docs/zh-CN/guide/09-extensions/43-reactor-unlisted-exercises.md)扩展审计范围到磁盘上已有 POM、但两侧都未登记的练习。

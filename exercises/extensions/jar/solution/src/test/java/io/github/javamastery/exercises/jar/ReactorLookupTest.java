@@ -144,6 +144,27 @@ class ReactorLookupTest {
         assertEquals(2, run("--check-pairs", work.toString(), "../escape").code());
     }
 
+    @Test
+    void auditFindsAWholeUnlistedExerciseButIgnoresGeneratedAndNonMavenDirectories() throws IOException {
+        pom(work, "<artifactId>root</artifactId><modules><module>exercises/declared</module></modules>");
+        exercise("exercises/declared", "declared-starter", "declared-solution");
+        Files.writeString(work.resolve("exercises/declared/README.md"), "# Declared");
+
+        exercise("exercises/unlisted", "unlisted-starter", "unlisted-solution");
+        Files.writeString(work.resolve("exercises/unlisted/README.md"), "# Unlisted");
+        exercise("exercises/declared/target/copied", "copied-starter", "copied-solution");
+        exercise("exercises/.fixtures/hidden", "hidden-starter", "hidden-solution");
+        Files.createDirectories(work.resolve("exercises/node-example/starter"));
+        Files.createDirectories(work.resolve("exercises/node-example/solution"));
+
+        var audit = run("--check-pairs", work.toString(), "exercises");
+        assertEquals(6, audit.code());
+        assertEquals("", audit.stdout());
+        assertEquals(List.of("exercises/unlisted: missing reactor module starter",
+                "exercises/unlisted: missing reactor module solution"), audit.stderr().lines().toList());
+        assertEquals(3, run("--pair", work.toString(), "unlisted").code());
+    }
+
     private void exercise(String topic, String starter, String solution) throws IOException {
         Path directory = work.resolve(topic);
         pom(directory, "<artifactId>" + topic + "-exercise</artifactId>"

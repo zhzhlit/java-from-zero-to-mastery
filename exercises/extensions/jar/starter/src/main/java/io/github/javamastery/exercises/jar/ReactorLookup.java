@@ -19,7 +19,7 @@ public final class ReactorLookup {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err, String command) {
-        throw new UnsupportedOperationException("Find, list or audit declared Maven exercise pairs");
+        throw new UnsupportedOperationException("Find, list or audit Maven exercise pairs against their directories");
     }
 
     static List<Module> find(Path root, String keyword) throws IOException {

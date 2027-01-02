@@ -274,6 +274,7 @@ Android：从课程列表出发，用纯 Java 验证页面状态和异步交互�
 161. [工具开发：配对查找 starter 与 solution](../guide/09-extensions/39-reactor-pairs.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/7644ad5937b740016a4349d4e52fd2cdae364d73)
 162. [工具开发：交付可执行的模块查询工具](../guide/09-extensions/40-reactor-delivery.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/2feb33fec5674dea9f09f18ddd619bedd2cb31db)
 163. [工具开发：导出练习配对清单](../guide/09-extensions/41-reactor-inventory.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/afb5cf4b1636dfd167c60f05389fb0a2c98d1f63)
-164. [工具开发：检查练习目录完整性](../guide/09-extensions/42-reactor-pair-audit.md)
+164. [工具开发：检查练习目录完整性](../guide/09-extensions/42-reactor-pair-audit.md) · [源码](https://github.com/zhzhlit/java-from-zero-to-mastery/tree/e76d899f0026a9b032d11f212c0756221bad80d6)
+165. [工具开发：发现未登记的练习](../guide/09-extensions/43-reactor-unlisted-exercises.md)
 
 Java 核心、工程基础、数据库与 Web、企业级开发、中间件、Java 高级及微服务与云原生均已有递进练习与综合复盘。[主项目](../projects/flagship-roadmap.md) 已支持课程分页、登录、个人进度隔离、跨域直连、可选 Redis 详情缓存、Lucene 课程检索和异步学习统计。

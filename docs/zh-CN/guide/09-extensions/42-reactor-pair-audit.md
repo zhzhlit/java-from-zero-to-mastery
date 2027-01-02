@@ -34,7 +34,7 @@ java exercises/extensions/jar/solution/src/main/java/io/github/javamastery/exerc
 
 ## 最佳实践及边界
 
-审计只验证默认反应堆已登记的练习和说明文件是否存在。它不检查 README 内容，也发现不了两侧都未登记的主题。Node.js 练习与 Maven profile 模块继续按各自的约定验证。
+本课原始实现只从默认反应堆发现练习，不能发现两侧都未登记的主题。[下一课](./43-reactor-unlisted-exercises.md)扩展了当前命令的发现范围；README 正文和纯 Node.js 练习仍不在审计范围内。
 
 ## 本章总结
 

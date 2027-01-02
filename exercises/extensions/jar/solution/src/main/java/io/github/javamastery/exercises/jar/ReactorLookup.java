@@ -3,9 +3,13 @@ package io.github.javamastery.exercises.jar;
 import java.io.File;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.InvalidPathException;
+import java.nio.file.LinkOption;
 import java.nio.file.Path;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -14,6 +18,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -80,19 +85,29 @@ public final class ReactorLookup {
             err.println("Expected an audit directory relative to the repository");
             return 2;
         }
+        if (Files.notExists(directory, LinkOption.NOFOLLOW_LINKS)) {
+            err.println("No Maven exercise modules in " + scope);
+            return 3;
+        }
+        Path auditRoot = directory.toRealPath();
+        if (!auditRoot.startsWith(base) || !Files.isDirectory(auditRoot)) {
+            err.println("Expected an audit directory inside the repository");
+            return 2;
+        }
         var declared = new HashSet<Path>();
         var topics = new TreeSet<Path>(Comparator.comparing(ReactorLookup::portablePath));
         for (var module : scan(base)) {
             Path path = base.resolve(module.directory()).normalize();
             declared.add(path);
-            if (path.equals(base) || !path.startsWith(directory)) continue;
+            if (path.equals(base) || !path.startsWith(auditRoot)) continue;
             String side = path.getFileName().toString();
             if ("starter".equals(side) || "solution".equals(side)) {
                 topics.add(path.getParent());
             }
         }
+        discoverTopics(auditRoot, topics);
         if (topics.isEmpty()) {
-            err.println("No declared exercise modules in " + scope);
+            err.println("No Maven exercise modules in " + scope);
             return 3;
         }
 
@@ -116,6 +131,26 @@ public final class ReactorLookup {
         }
         out.println("Verified exercise pairs: " + topics.size());
         return 0;
+    }
+
+    private static void discoverTopics(Path directory, Set<Path> topics) throws IOException {
+        Files.walkFileTree(directory, new SimpleFileVisitor<>() {
+            @Override
+            public FileVisitResult preVisitDirectory(Path folder, BasicFileAttributes attributes) {
+                String name = folder.getFileName() == null ? "" : folder.getFileName().toString();
+                if (name.equals("starter") || name.equals("solution")) {
+                    if (Files.isRegularFile(folder.resolve("pom.xml"), LinkOption.NOFOLLOW_LINKS)) {
+                        topics.add(folder.getParent());
+                    }
+                    return FileVisitResult.SKIP_SUBTREE;
+                }
+                // Build output and source trees are not exercise topics.
+                if (name.startsWith(".") || name.equals("target") || name.equals("src") || name.equals("node_modules")) {
+                    return FileVisitResult.SKIP_SUBTREE;
+                }
+                return FileVisitResult.CONTINUE;
+            }
+        });
     }
 
     private static int reportPairs(List<Module> modules, String keyword, boolean inventory, PrintStream out, PrintStream err)

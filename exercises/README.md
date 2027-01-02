@@ -28,6 +28,8 @@
 
 维护练习时，可用 [`--check-pairs`](../docs/zh-CN/guide/09-extensions/42-reactor-pair-audit.md)检查反应堆里的 starter、solution 和主题 README。Java CI 对 `exercises/` 执行同一检查。
 
+审计还会[发现目录已存在但未纳入反应堆的练习](../docs/zh-CN/guide/09-extensions/43-reactor-unlisted-exercises.md)，普通查询不会把它们列成可构建模块。
+
 在仓库根目录验证全部 Java 模块：
 
 ```bash

@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/42-reactor-pair-audit
+      link: /zh-CN/guide/09-extensions/43-reactor-unlisted-exercises
 
 features:
   - title: 学习路线
