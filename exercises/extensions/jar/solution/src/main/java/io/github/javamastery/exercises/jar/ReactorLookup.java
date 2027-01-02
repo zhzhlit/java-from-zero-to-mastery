@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.TreeSet;
 import javax.xml.XMLConstants;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
@@ -39,17 +40,20 @@ public final class ReactorLookup {
     static int run(String[] args, PrintStream out, PrintStream err, String command) {
         boolean paired = args.length > 0 && "--pair".equals(args[0]);
         boolean inventory = args.length > 0 && "--list-pairs".equals(args[0]);
-        int offset = paired || inventory ? 1 : 0;
+        boolean audit = args.length > 0 && "--check-pairs".equals(args[0]);
+        int offset = paired || inventory || audit ? 1 : 0;
         boolean omittedKeyword = inventory && args.length == 2;
         if ((!omittedKeyword && args.length != offset + 2) || args[offset].isBlank()
                 || !omittedKeyword && args[offset + 1].isBlank()) {
             err.println("Usage: " + command + " [--pair] <repo-root> <keyword>");
             err.println("   or: " + command + " --list-pairs <repo-root> [keyword]");
+            err.println("   or: " + command + " --check-pairs <repo-root> <relative-directory>");
             return 2;
         }
         try {
             Path root = Path.of(args[offset]);
             String keyword = omittedKeyword ? "" : args[offset + 1];
+            if (audit) return auditPairs(root, Path.of(keyword), out, err);
             if (paired || inventory) return reportPairs(scan(root), keyword, inventory, out, err);
             var modules = find(root, keyword);
             if (modules.isEmpty()) {
@@ -67,6 +71,51 @@ public final class ReactorLookup {
     static List<Module> find(Path root, String keyword) throws IOException {
         String term = keyword.strip().toLowerCase(Locale.ROOT);
         return scan(root).stream().filter(module -> matches(module, term)).toList();
+    }
+
+    private static int auditPairs(Path root, Path scope, PrintStream out, PrintStream err) throws IOException {
+        Path base = root.toRealPath();
+        Path directory = base.resolve(scope).normalize();
+        if (scope.isAbsolute() || !directory.startsWith(base)) {
+            err.println("Expected an audit directory relative to the repository");
+            return 2;
+        }
+        var declared = new HashSet<Path>();
+        var topics = new TreeSet<Path>(Comparator.comparing(ReactorLookup::portablePath));
+        for (var module : scan(base)) {
+            Path path = base.resolve(module.directory()).normalize();
+            declared.add(path);
+            if (path.equals(base) || !path.startsWith(directory)) continue;
+            String side = path.getFileName().toString();
+            if ("starter".equals(side) || "solution".equals(side)) {
+                topics.add(path.getParent());
+            }
+        }
+        if (topics.isEmpty()) {
+            err.println("No declared exercise modules in " + scope);
+            return 3;
+        }
+
+        var problems = new ArrayList<String>();
+        for (var topic : topics) {
+            String relative = portablePath(base.relativize(topic));
+            if (relative.isEmpty()) relative = ".";
+            for (var side : List.of("starter", "solution")) {
+                if (!declared.contains(topic.resolve(side))) {
+                    problems.add(relative + ": missing reactor module " + side);
+                }
+            }
+            Path readme = topic.resolve("README.md");
+            if (!Files.isRegularFile(readme) || !readme.toRealPath().startsWith(base)) {
+                problems.add(relative + ": missing repository README.md");
+            }
+        }
+        if (!problems.isEmpty()) {
+            problems.forEach(err::println);
+            return 6;
+        }
+        out.println("Verified exercise pairs: " + topics.size());
+        return 0;
     }
 
     private static int reportPairs(List<Module> modules, String keyword, boolean inventory, PrintStream out, PrintStream err)

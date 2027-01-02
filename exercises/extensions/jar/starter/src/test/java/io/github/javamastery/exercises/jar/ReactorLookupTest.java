@@ -120,6 +120,32 @@ class ReactorLookupTest {
         assertEquals(2, run("--list-pairs", work.toString(), " ").code());
     }
 
+    @Test
+    void auditsDeclaredPairsAndReadmesOnlyInsideTheRequestedScope() throws IOException {
+        pom(work, """
+                <artifactId>root</artifactId>
+                <modules><module>exercises/good</module><module>exercises/partial</module><module>outside</module></modules>
+                """);
+        exercise("exercises/good", "good-starter", "good-solution");
+        Files.writeString(work.resolve("exercises/good/README.md"), "# Exercise");
+        var partial = work.resolve("exercises/partial");
+        pom(partial, "<artifactId>partial</artifactId><modules><module>starter</module></modules>");
+        pom(partial.resolve("starter"), "<artifactId>partial-starter</artifactId>");
+        pom(partial.resolve("solution"), "<artifactId>unlisted-solution</artifactId>");
+        exercise("outside", "outside-starter", "outside-solution");
+
+        var audited = run("--check-pairs", work.toString(), "exercises");
+        assertEquals(6, audited.code());
+        assertEquals("", audited.stdout());
+        assertEquals(List.of("exercises/partial: missing reactor module solution",
+                "exercises/partial: missing repository README.md"), audited.stderr().lines().toList());
+        var good = run("--check-pairs", work.toString(), "exercises/good");
+        assertEquals(0, good.code(), good.stderr());
+        assertEquals("Verified exercise pairs: 1", good.stdout().strip());
+        assertEquals(3, run("--check-pairs", work.toString(), "absent").code());
+        assertEquals(2, run("--check-pairs", work.toString(), "../escape").code());
+    }
+
     private void exercise(String topic, String starter, String solution) throws IOException {
         Path directory = work.resolve(topic);
         pom(directory, "<artifactId>" + topic + "-exercise</artifactId>"

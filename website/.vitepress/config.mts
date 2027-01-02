@@ -257,6 +257,7 @@ const advanced = [
       { text: '配对查找 starter 与 solution', link: '/zh-CN/guide/09-extensions/39-reactor-pairs' },
       { text: '交付可执行的模块查询工具', link: '/zh-CN/guide/09-extensions/40-reactor-delivery' },
       { text: '导出练习配对清单', link: '/zh-CN/guide/09-extensions/41-reactor-inventory' },
+      { text: '检查练习目录完整性', link: '/zh-CN/guide/09-extensions/42-reactor-pair-audit' },
       { text: '学习事件导入与坏行隔离', link: '/zh-CN/guide/09-extensions/05-event-ingestion' },
       { text: '事件去重与学习日报', link: '/zh-CN/guide/09-extensions/06-daily-learning' },
       { text: '学习日报的原子发布', link: '/zh-CN/guide/09-extensions/07-report-publication' },

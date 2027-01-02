@@ -39,3 +39,7 @@ java -jar "$tool" --reactor --list-pairs . exercises/spring
 ## 本章总结
 
 浏览允许多结果，执行前的定位要求唯一。两个命令可共享数据，但不必共享相同的成功条件。
+
+## 下一步
+
+清单会省略不完整的配对，维护者可再[检查练习目录完整性](./42-reactor-pair-audit.md)，找出被省略的主题。

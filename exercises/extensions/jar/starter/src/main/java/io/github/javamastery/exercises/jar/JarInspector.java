@@ -28,6 +28,7 @@ public final class JarInspector {
             err.println("Usage: java -jar jar-inspector.jar [--release 8..21 [--boot-libs]] <archive>");
             err.println("   or: java -jar jar-inspector.jar --reactor [--pair] <repo-root> <keyword>");
             err.println("   or: java -jar jar-inspector.jar --reactor --list-pairs <repo-root> [keyword]");
+            err.println("   or: java -jar jar-inspector.jar --reactor --check-pairs <repo-root> <relative-directory>");
             return 2;
         }
         try {

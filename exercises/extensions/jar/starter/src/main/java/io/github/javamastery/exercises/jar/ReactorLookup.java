@@ -19,7 +19,7 @@ public final class ReactorLookup {
     }
 
     static int run(String[] args, PrintStream out, PrintStream err, String command) {
-        throw new UnsupportedOperationException("Report matching modules, one pair, or a sorted inventory of pairs");
+        throw new UnsupportedOperationException("Find, list or audit declared Maven exercise pairs");
     }
 
     static List<Module> find(Path root, String keyword) throws IOException {

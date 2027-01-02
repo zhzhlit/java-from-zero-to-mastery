@@ -21,6 +21,8 @@ jobs:
           cache: maven
       - name: Verify Java without external services
         run: mvn -B clean verify
+      - name: Check exercise module pairs and README files
+        run: java exercises/extensions/jar/solution/src/main/java/io/github/javamastery/exercises/jar/ReactorLookup.java --check-pairs . exercises
       - uses: actions/setup-node@v4
         with:
           node-version: "22"

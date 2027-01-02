@@ -71,6 +71,7 @@ export function validateWorkflow(workflow) {
   assert.equal(hasAction(java, 'actions/setup-java@v4')?.with['java-version'], '21');
   assert.equal(hasAction(docs, 'actions/setup-node@v4')?.with['node-version'], '22');
   hasRun(java, 'mvn -B clean verify');
+  hasRun(java, 'java exercises/extensions/jar/solution/src/main/java/io/github/javamastery/exercises/jar/ReactorLookup.java --check-pairs . exercises');
   assert.equal(hasAction(java, 'actions/setup-node@v4')?.with['node-version'], '22');
   const review = 'node --test flagship-project/service-review/solution/review.test.mjs';
   hasRun(java, review);

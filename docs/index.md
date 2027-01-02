@@ -14,7 +14,7 @@ hero:
       link: /zh-CN/guide/01-getting-started/01-first-java-program
     - theme: alt
       text: 最新课程
-      link: /zh-CN/guide/09-extensions/41-reactor-inventory
+      link: /zh-CN/guide/09-extensions/42-reactor-pair-audit
 
 features:
   - title: 学习路线

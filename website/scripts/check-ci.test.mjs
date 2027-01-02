@@ -23,6 +23,10 @@ const regressions = {
   'renamed required gate': workflow => { workflow.jobs.verify.name = 'all-good'; },
   'docs wait for Docker': workflow => { workflow.jobs['verify-docs'].needs = 'verify-containers'; },
   'Java silently skips': workflow => { workflow.jobs['verify-java'].if = false; },
+  'exercise audit no longer covers exercises': workflow => {
+    const step = workflow.jobs['verify-java'].steps.find(entry => entry.run?.includes('--check-pairs'));
+    step.run = step.run.replace('--check-pairs . exercises', '--check-pairs . examples');
+  },
   'service review uses unbuilt artifacts': workflow => {
     const steps = workflow.jobs['verify-java'].steps;
     const index = steps.findIndex(step => step.run?.includes('service-review'));

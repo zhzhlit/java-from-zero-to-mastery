@@ -26,6 +26,8 @@
 
 想浏览整个阶段时，用 [`--list-pairs`](../docs/zh-CN/guide/09-extensions/41-reactor-inventory.md)输出按主题排序的配对清单。
 
+维护练习时，可用 [`--check-pairs`](../docs/zh-CN/guide/09-extensions/42-reactor-pair-audit.md)检查反应堆里的 starter、solution 和主题 README。Java CI 对 `exercises/` 执行同一检查。
+
 在仓库根目录验证全部 Java 模块：
 
 ```bash
