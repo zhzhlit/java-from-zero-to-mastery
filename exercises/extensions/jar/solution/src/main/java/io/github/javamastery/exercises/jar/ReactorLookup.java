@@ -38,15 +38,19 @@ public final class ReactorLookup {
 
     static int run(String[] args, PrintStream out, PrintStream err, String command) {
         boolean paired = args.length > 0 && "--pair".equals(args[0]);
-        int offset = paired ? 1 : 0;
-        if (args.length != offset + 2 || args[offset].isBlank() || args[offset + 1].isBlank()) {
+        boolean inventory = args.length > 0 && "--list-pairs".equals(args[0]);
+        int offset = paired || inventory ? 1 : 0;
+        boolean omittedKeyword = inventory && args.length == 2;
+        if ((!omittedKeyword && args.length != offset + 2) || args[offset].isBlank()
+                || !omittedKeyword && args[offset + 1].isBlank()) {
             err.println("Usage: " + command + " [--pair] <repo-root> <keyword>");
+            err.println("   or: " + command + " --list-pairs <repo-root> [keyword]");
             return 2;
         }
         try {
             Path root = Path.of(args[offset]);
-            String keyword = args[offset + 1];
-            if (paired) return reportPair(scan(root), keyword, out, err);
+            String keyword = omittedKeyword ? "" : args[offset + 1];
+            if (paired || inventory) return reportPairs(scan(root), keyword, inventory, out, err);
             var modules = find(root, keyword);
             if (modules.isEmpty()) {
                 err.println("No matching Maven modules");
@@ -65,7 +69,8 @@ public final class ReactorLookup {
         return scan(root).stream().filter(module -> matches(module, term)).toList();
     }
 
-    private static int reportPair(List<Module> modules, String keyword, PrintStream out, PrintStream err) {
+    private static int reportPairs(List<Module> modules, String keyword, boolean inventory, PrintStream out, PrintStream err)
+            throws IOException {
         String term = keyword.strip().toLowerCase(Locale.ROOT);
         var byDirectory = new HashMap<Path, Module>();
         var idCounts = new HashMap<String, Integer>();
@@ -90,6 +95,10 @@ public final class ReactorLookup {
             err.println("No matching starter/solution pair");
             return 3;
         }
+        if (inventory) {
+            writeInventory(pairs, idCounts, out);
+            return 0;
+        }
         if (pairs.size() > 1) {
             err.println("Multiple matching starter/solution pairs:");
             pairs.forEach(pair -> err.println(pair.topic()));
@@ -101,14 +110,33 @@ public final class ReactorLookup {
         return 0;
     }
 
+    private static void writeInventory(List<Pair> pairs, Map<String, Integer> idCounts, PrintStream out) throws IOException {
+        pairs.sort(Comparator.comparing(pair -> portablePath(pair.topic())));
+        var rows = new ArrayList<String>(pairs.size());
+        for (var pair : pairs) {
+            var cells = List.of(portablePath(pair.topic()), selector(pair.starter(), idCounts), selector(pair.solution(), idCounts));
+            // Validate the entire report before writing so a failed query never returns partial TSV.
+            if (cells.stream().anyMatch(cell -> cell.chars().anyMatch(c -> c == '\t' || c == '\r' || c == '\n'))) {
+                throw new IOException("A module name cannot be represented as a TSV field");
+            }
+            rows.add(String.join("\t", cells));
+        }
+        out.println("topic\tstarterSelector\tsolutionSelector");
+        rows.forEach(out::println);
+    }
+
     private static String selector(Module module, Map<String, Integer> idCounts) {
         return idCounts.get(module.artifactId()) == 1 ? ":" + module.artifactId() : module.directory().toString();
     }
 
     private static boolean matches(Module module, String term) {
-        String path = module.directory().toString().replace(File.separatorChar, '/');
+        String path = portablePath(module.directory());
         return module.artifactId().toLowerCase(Locale.ROOT).contains(term)
                 || path.toLowerCase(Locale.ROOT).contains(term);
+    }
+
+    private static String portablePath(Path path) {
+        return path.toString().replace(File.separatorChar, '/');
     }
 
     private static List<Module> scan(Path root) throws IOException {

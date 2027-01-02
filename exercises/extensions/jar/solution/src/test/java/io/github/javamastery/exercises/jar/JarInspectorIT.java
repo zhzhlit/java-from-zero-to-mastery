@@ -84,6 +84,11 @@ class JarInspectorIT {
                 pair.out().lines().toList());
         assertEquals("", pair.err());
 
+        var inventory = launch("--reactor", "--list-pairs", repo.getFileName().toString());
+        assertEquals(0, inventory.exit(), inventory.err());
+        assertEquals(List.of("topic\tstarterSelector\tsolutionSelector",
+                ".\t:example-starter\t:example-solution"), inventory.out().lines().toList());
+
         var missing = launch("--reactor", repo.getFileName().toString(), "absent");
         assertEquals(3, missing.exit(), missing.err());
         assertEquals("", missing.out());

@@ -24,6 +24,8 @@
 
 已有工具 JAR 时，可用 [`--reactor` 入口](../docs/zh-CN/guide/09-extensions/40-reactor-delivery.md)查询指定仓库，不需要工具源码。
 
+想浏览整个阶段时，用 [`--list-pairs`](../docs/zh-CN/guide/09-extensions/41-reactor-inventory.md)输出按主题排序的配对清单。
+
 在仓库根目录验证全部 Java 模块：
 
 ```bash

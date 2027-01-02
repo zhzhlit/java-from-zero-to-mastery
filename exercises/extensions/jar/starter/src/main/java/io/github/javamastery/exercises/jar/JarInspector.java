@@ -27,6 +27,7 @@ public final class JarInspector {
         if (file.isBlank() || file.equals("--boot-libs") || file.equals("--release") || (args.length != 1 && !check)) {
             err.println("Usage: java -jar jar-inspector.jar [--release 8..21 [--boot-libs]] <archive>");
             err.println("   or: java -jar jar-inspector.jar --reactor [--pair] <repo-root> <keyword>");
+            err.println("   or: java -jar jar-inspector.jar --reactor --list-pairs <repo-root> [keyword]");
             return 2;
         }
         try {

@@ -104,6 +104,18 @@ class ReactorLookupTest {
         assertEquals(List.of("Multiple matching starter/solution pairs:", "network-basics", "network-review"),
                 ambiguous.stderr().lines().toList());
         assertEquals(3, run("--pair", work.toString(), "partial").code());
+
+        var inventory = run("--list-pairs", work.toString(), "network");
+        assertEquals(0, inventory.code(), inventory.stderr());
+        assertEquals(List.of("topic\tstarterSelector\tsolutionSelector",
+                "network-basics\t:network-basic-starter\t:network-basic-solution",
+                "network-review\t:network-review-starter\t:network-review-solution"),
+                inventory.stdout().lines().toList());
+        assertEquals(inventory, run("--list-pairs", work.toString()));
+        var absent = run("--list-pairs", work.toString(), "partial");
+        assertEquals(3, absent.code());
+        assertEquals("", absent.stdout());
+        assertEquals(2, run("--list-pairs", work.toString(), " ").code());
     }
 
     private void exercise(String topic, String starter, String solution) throws IOException {

@@ -61,3 +61,5 @@ mvn -B -pl exercises/extensions/jar/solution -am clean verify
 [第 161 课](../../../docs/zh-CN/guide/09-extensions/39-reactor-pairs.md)增加 `--pair`，成对报告同一主题的模块选择器并拒绝模糊结果。
 
 [第 162 课](../../../docs/zh-CN/guide/09-extensions/40-reactor-delivery.md)通过同一个工具 JAR 的 `--reactor` 入口查询工作区之外的仓库。
+
+[第 163 课](../../../docs/zh-CN/guide/09-extensions/41-reactor-inventory.md)用 `--reactor --list-pairs` 导出完整或按关键词筛选的配对清单。
